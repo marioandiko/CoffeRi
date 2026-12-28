@@ -3,38 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CoffeRi — Robusta Empat Lawang Autentik | Satu Teguk, Sejuta Cerita</title>
-  <meta name="description" content="CoffeRi — brand kopi lokal oleh Mario Andiko Dwi Saputra (Bengkulu) dari kebun sendiri di Empat Lawang, Sumatra Selatan. Pesan biji kopi, minuman kopi & matcha, panduan seduh, dan kuis selera via WhatsApp.">
-  <meta name="theme-color" content="#514240">
+  <title>CoffeRi — Robusta Empat Lawang | Satu Teguk, Sejuta Cerita</title>
+  <meta name="description" content="CoffeRi menghadirkan Robusta Empat Lawang single-estate dari kebun sendiri dan racikan kopi autentik. Pesan mudah dan cepat langsung lewat WhatsApp.">
+  <meta name="theme-color" content="#F3EFE7">
 
-  <!-- Open Graph / SEO -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CoffeRi — Robusta Empat Lawang Autentik">
-  <meta property="og:description" content="Satu tegukan, sejuta dedikasi dari kebun sendiri. Kopi sangrai Empat Lawang & Nusantara, minuman racikan custom, dan pemesanan cepat via WhatsApp.">
-  <meta property="og:image" content="./assets/images/kebun-empat-lawang.webp">
-  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="CoffeRi — Satu Teguk, Sejuta Cerita">
+  <meta property="og:description" content="Robusta Empat Lawang autentik dari kebun sendiri. Disangrai segar dalam batch kecil untuk kehangatan di setiap tegukan.">
+  <meta property="og:image" content="./assets/images/hero-burlap-cup.webp">
 
-  <!-- PWA & Icon (Logo Kucing Resmi CoffeRi) -->
-  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./assets/icons/favicon-cofferi.png">
   <link rel="apple-touch-icon" href="./assets/icons/favicon-cofferi.png">
+  <link rel="manifest" href="./manifest.webmanifest">
 
-  <!-- Preload Hero Image -->
-  <link rel="preload" as="image" href="./assets/images/hero-burlap-cup.webp" fetchpriority="high">
-
-  <!-- Fonts: Portfolio v7 (Anton & Figtree) + Brief Accent (Bebas Neue, Caveat Brush, Allura, Barlow) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Barlow:wght@500;700&family=Bebas+Neue&family=Caveat+Brush&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Instant Dark Mode restore (persis kode Portofolio v7) -->
+  <!-- Instant Dark Mode restore -->
   <script>try{if(localStorage.getItem('cofferi_tema')==='gelap')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 
-  <link rel="stylesheet" href="./css/tokens.css?v=11">
-  <link rel="stylesheet" href="./css/base.css?v=11">
-  <link rel="stylesheet" href="./css/sections.css?v=11">
-  <link rel="stylesheet" href="./css/modals.css?v=11">
-  <link rel="stylesheet" href="./css/flagship.css?v=11">
+  <link rel="stylesheet" href="./css/luxury.css?v=13">
 
   <script type="application/ld+json">
   {
@@ -42,7 +31,7 @@
     "@type": "CafeOrCoffeeShop",
     "name": "CoffeRi",
     "founder": { "@type": "Person", "name": "Mario Andiko Dwi Saputra" },
-    "description": "Robusta Empat Lawang Autentik hasil kebun sendiri — Roastery & Kedai Kopi.",
+    "description": "Robusta Empat Lawang autentik hasil kebun sendiri — Roastery & Kedai Kopi.",
     "servesCuisine": "Indonesian Specialty Coffee & Matcha",
     "priceRange": "Rp 15.000 - Rp 315.000",
     "openingHours": "Mo-Su 08:00-22:00"
@@ -51,1004 +40,376 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
-  <div class="xprog" id="scrollProgress" aria-hidden="true"></div>
+  <div class="lux-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Ikon SVG berulang -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="ico-bean" viewBox="0 0 24 24">
-      <ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(-24 12 12)" fill="none" stroke="currentColor" stroke-width="2.1"/>
-      <path d="M9.5 4.2 C8 10, 16 14, 14.5 19.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="ico-spark" viewBox="0 0 24 24">
-      <path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="currentColor"/>
-    </symbol>
-  </svg>
-
-  <!-- ==================== PRELOADER CANGKIR 0–100% (MAKS 2 DETIK, BISA DILEWATI) ==================== -->
-  <div class="preloader" id="preloader" role="status" aria-label="Memuat website CoffeRi">
-    <div class="preloader__box">
-      <svg viewBox="0 0 120 120" width="98" height="98" fill="none" aria-hidden="true">
-        <defs>
-          <clipPath id="cupFillClip">
-            <path d="M22 36 H86 L80 94 C79 102 72 106 64 106 H44 C36 106 29 102 28 94 Z"/>
-          </clipPath>
-        </defs>
-        <path d="M40 24 C37 18, 43 13, 40 7" stroke="#646556" stroke-width="3" stroke-linecap="round"/>
-        <path d="M54 22 C51 15, 58 10, 54 4" stroke="#514240" stroke-width="3" stroke-linecap="round"/>
-        <path d="M68 24 C65 18, 71 13, 68 7" stroke="#646556" stroke-width="2.6" stroke-linecap="round"/>
-        <g clip-path="url(#cupFillClip)">
-          <rect id="preloaderLiquid" x="18" y="108" width="74" height="0" fill="#514240"/>
-          <rect id="preloaderCrema" x="18" y="108" width="74" height="7" fill="#646556"/>
-        </g>
-        <path d="M22 36 H86 L80 94 C79 102 72 106 64 106 H44 C36 106 29 102 28 94 Z" stroke="#514240" stroke-width="4" fill="none"/>
-        <path d="M85 48 H96 C103 48 107 54 107 62 C107 71 102 77 94 77 H82" stroke="#514240" stroke-width="4" fill="none" stroke-linecap="round"/>
-      </svg>
-      <img src="./assets/images/logo-cofferi-full-dark.png" alt="Logo CoffeRi — Coffee for Fellowship, Energy, and Relaxing Ideas" class="brand-logo-img brand-logo--dark" style="height:auto;max-width:210px" width="210" height="122">
-      <img src="./assets/images/logo-cofferi-full-light.png" alt="Logo CoffeRi — Coffee for Fellowship, Energy, and Relaxing Ideas" class="brand-logo-img brand-logo--light" style="height:auto;max-width:210px" width="210" height="122">
-      <div class="preloader__pct" id="preloaderPct">0%</div>
-      <div class="preloader__bar" aria-hidden="true"><div class="preloader__bar-fill" id="preloaderBarFill"></div></div>
-      <button type="button" class="btn btn--outline btn--sm" id="preloaderSkip">Lewati</button>
+  <!-- ==================== SILK CURTAIN PRELOADER ==================== -->
+  <div class="lux-preloader" id="preloader" role="status" aria-label="Memuat CoffeRi">
+    <div class="lux-preloader__inner">
+      <img src="./assets/images/logo-cofferi-cat-dark.png" alt="CoffeRi" class="lux-preloader__logo logo-dark" width="120" height="58">
+      <img src="./assets/images/logo-cofferi-cat-light.png" alt="CoffeRi" class="lux-preloader__logo logo-light" width="120" height="58">
+      <div class="lux-preloader__line" aria-hidden="true"><div class="lux-preloader__fill" id="preloaderFill"></div></div>
+      <button type="button" class="lux-preloader__skip" id="preloaderSkip">Lewati</button>
     </div>
   </div>
 
-  <!-- ==================== BINGKAI UTAMA HALAMAN (.wrap — PERSIS PORTOFOLIO V7) ==================== -->
-  <div class="wrap">
+  <!-- Optional Context Notices (Hidden by default; shown only if ?meja= or Temp Closed active) -->
+  <div class="lux-notice" id="tableBanner" hidden>
+    <span id="tableBannerText">Mode Makan di Tempat aktif.</span>
+    <button type="button" id="clearTableBtn">Ganti Mode</button>
+  </div>
+  <div class="lux-notice lux-notice--warn" id="tempClosedBanner" hidden role="alert">
+    <span id="tempClosedText">Kedai CoffeRi sedang tutup sementara.</span>
+  </div>
 
-    <!-- Banner QR Meja Aktif (?meja=XX) -->
-    <div class="table-banner" id="tableBanner" hidden>
-      <span id="tableBannerText">Mode Makan di Tempat aktif — Nomor Meja terisi otomatis.</span>
-      <button type="button" class="btn btn--outline btn--sm" id="clearTableBtn">Ganti Mode</button>
-    </div>
-
-    <!-- Banner Tutup Sementara (Live dari Panel Admin Owner) -->
-    <div class="temp-closed-banner" id="tempClosedBanner" hidden role="alert">
-      <span id="tempClosedText">Kedai CoffeRi sedang tutup sementara.</span>
-    </div>
-
-    <!-- Bilah Atas Editorial (persis .topbar Portofolio v7) -->
-    <header class="topbar" id="beranda">
-      <p class="topbar__label topbar__label--left">Robusta Empat Lawang<br>Kebun Sendiri</p>
-      <div class="topbar__mid">
-        <a href="#beranda" aria-label="Beranda CoffeRi">
-          <img src="./assets/images/logo-cofferi-cat-dark.png" alt="Logo Kucing CoffeRi" class="brand-logo-img brand-logo--dark" style="height:48px" width="100" height="48">
-          <img src="./assets/images/logo-cofferi-cat-light.png" alt="Logo Kucing CoffeRi" class="brand-logo-img brand-logo--light" style="height:48px" width="100" height="48">
-        </a>
-      </div>
-      <p class="topbar__label topbar__label--right">Satu Teguk,<br>Sejuta Cerita</p>
-    </header>
-
-    <!-- Sticky Navigation Pill Bar -->
-    <div class="sticky-nav" id="siteHeader">
-      <a href="#beranda" class="sticky-nav__brand-mob" aria-label="CoffeRi Beranda">
-        <img src="./assets/images/logo-cofferi-dark.png" alt="CoffeRi" class="brand-logo-img brand-logo--dark" style="height:24px" width="102" height="24">
-        <img src="./assets/images/logo-cofferi-light.png" alt="CoffeRi" class="brand-logo-img brand-logo--light" style="height:24px" width="102" height="24">
+  <!-- ==================== ARCHITECTURAL HEADER (1 CLEAN ROW) ==================== -->
+  <header class="lux-header" id="siteHeader">
+    <div class="lux-container lux-header__inner">
+      <a href="#beranda" class="lux-brand" aria-label="CoffeRi Beranda">
+        <img src="./assets/images/logo-cofferi-dark.png" alt="CoffeRi" class="logo-dark" width="114" height="27">
+        <img src="./assets/images/logo-cofferi-light.png" alt="CoffeRi" class="logo-light" width="114" height="27">
       </a>
 
-      <nav class="jump" aria-label="Pintasan bagian">
-        <a href="#proses">Dari Biji</a>
-        <a href="#menu">Menu</a>
-        <a href="#racikan">Racikan</a>
-        <a href="#seduh">Seduh</a>
-        <a href="#nusantara">Nusantara</a>
+      <nav class="lux-nav" aria-label="Navigasi utama">
         <a href="#cerita">Cerita</a>
-        <a href="#lokasi">Lokasi</a>
-        <a href="#faq">FAQ</a>
+        <a href="#menu">Menu</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#kunjungi">Kunjungi</a>
       </nav>
 
-      <div class="sticky-nav__right">
-        <div class="status-chip" id="navOpenStatus" title="Status otomatis berdasarkan WIB">
-          <span class="status-dot" id="navStatusDot"></span>
-          <span id="navStatusText">Cek WIB...</span>
-        </div>
-
-        <button type="button" class="nav-tahap2-btn" id="openTrackBtn" title="Lacak status pesanan secara langsung">Lacak</button>
-        <button type="button" class="nav-tahap2-btn" id="openAuthBtn" title="Masuk opsional via Email OTP"><span class="auth-btn-label">Masuk</span></button>
-        <button type="button" class="nav-tahap2-btn" id="langToggleBtn" title="Switch language Indonesian / English">ID | en</button>
-
-        <button type="button" class="icon-btn nav-theme-mob" id="themeToggleMobBtn" aria-label="Ganti mode terang atau gelap" title="Mode Terang / Gelap">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="themeIconMobSvg">
+      <div class="lux-header__actions">
+        <button type="button" class="lux-icon-btn" id="themeToggleBtn" aria-label="Ganti mode terang atau gelap" title="Mode Terang / Gelap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="themeIconSvg">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
           </svg>
         </button>
 
-        <button type="button" class="icon-btn nav-fav-btn" id="openFavBtn" aria-label="Daftar favorit">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M12 21s-7-4.5-9.2-8.7C1 8.9 3.2 5 7 5c2.2 0 3.9 1.2 5 2.8C13.1 6.2 14.8 5 17 5c3.8 0 6 3.9 4.2 7.3C19 16.5 12 21 12 21z"/>
+        <button type="button" class="lux-bag-btn" id="openCartBtn" aria-label="Buka keranjang belanja">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7a3 3 0 0 1 6 0"/>
           </svg>
-          <span class="badge-count" id="favCountBadge">0</span>
+          <span class="lux-bag-btn__label">Keranjang</span>
+          <span class="lux-bag-count" id="cartCountBadge">0</span>
         </button>
 
-        <button type="button" class="nav-cart-btn" id="openCartBtn" aria-label="Buka keranjang belanja">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3">
-            <circle cx="9" cy="20" r="1.5"/>
-            <circle cx="18" cy="20" r="1.5"/>
-            <path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/>
-          </svg>
-          <span class="badge-count" id="cartCountBadge">0</span>
-        </button>
-
-        <button type="button" class="icon-btn nav-burger" id="openMobileNavBtn" aria-label="Buka menu navigasi" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
+        <button type="button" class="lux-icon-btn lux-burger" id="openMobileNavBtn" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 8h16M4 16h16"/>
           </svg>
         </button>
       </div>
     </div>
+  </header>
 
-    <!-- ==================== JUDUL BESAR (.title — PORTOFOLIO V7 + INTERACTIVE CAT LOGO) ==================== -->
-    <section class="title" aria-labelledby="judul">
-      <span class="title__circle" aria-hidden="true"></span>
-      <span class="title__burst" aria-hidden="true"><svg width="46" height="46"><use href="#ico-bean"/></svg></span>
-      <div class="title__emblem">
-        <p class="cat-greet-bubble" id="catGreetBubble" aria-live="polite">Segar dari Kebun Empat Lawang!</p>
-        <button type="button" class="cat-emblem-btn" id="catEmblemBtn" aria-label="Sapa maskot kucing CoffeRi">
-          <img src="./assets/images/logo-cofferi-cat-dark.png" alt="Logo Resmi Kucing CoffeRi" class="brand-logo--dark" width="190" height="104">
-          <img src="./assets/images/logo-cofferi-cat-light.png" alt="Logo Resmi Kucing CoffeRi" class="brand-logo--light" width="190" height="104">
-        </button>
+  <main id="main-content">
+
+    <!-- ==================== 1. CINEMATIC EDITORIAL HERO ==================== -->
+    <section class="lux-hero" id="beranda" aria-labelledby="heroHeading">
+      <div class="lux-container lux-hero__grid">
+        <div class="lux-hero__content">
+          <span class="lux-eyebrow">Robusta Empat Lawang · Kebun Sendiri</span>
+          <h1 class="lux-hero__title" id="heroHeading">
+            Satu Teguk,<br>Sejuta <em>Cerita.</em>
+          </h1>
+          <p class="lux-hero__lead">
+            Dipetik dari kebun keluarga kami di lereng Empat Lawang, disangrai perlahan dalam batch kecil untuk karakter cokelat pekat yang lembut, rendah asam, dan hangat di setiap tegukan.
+          </p>
+          <div class="lux-hero__ctas">
+            <a href="#menu" class="lux-btn lux-btn--solid">Jelajahi Menu</a>
+            <a href="https://wa.me/6282282154003?text=Halo%20CoffeRi%2C%20saya%20ingin%20memesan%20kopi." target="_blank" rel="noopener noreferrer" class="lux-btn lux-btn--outline">Pesan via WhatsApp →</a>
+          </div>
+
+          <div class="lux-hero__meta" aria-label="Keunggulan CoffeRi">
+            <div>
+              <strong>Single Estate</strong>
+              <span>Empat Lawang</span>
+            </div>
+            <div>
+              <strong>Fresh Roast</strong>
+              <span>Batch Kecil</span>
+            </div>
+            <div>
+              <strong>Rendah Asam</strong>
+              <span>Lembut &amp; Bold</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lux-hero__media">
+          <div class="lux-hero__frame">
+            <img src="./assets/images/hero-burlap-cup.webp" alt="Biji kopi Robusta Empat Lawang dan secangkir kopi hangat CoffeRi" width="800" height="1000" fetchpriority="high" id="heroImg">
+            <div class="lux-hero__plate">
+              <div>
+                <span>Signature House</span>
+                <strong>Coffee for Fellowship, Energy &amp; Relaxing Ideas</strong>
+              </div>
+              <img src="./assets/images/logo-cofferi-cat-light.png" alt="" class="lux-hero__catmark" aria-hidden="true" width="62" height="30">
+            </div>
+          </div>
+        </div>
       </div>
-      <h1 id="judul" class="sr-only">CoffeRi</h1>
-      <p class="tags">Coffee for Fellowship, Energy, and Relaxing Ideas</p>
     </section>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main id="main-content" style="display:flex;flex-direction:column;gap:24px">
-
-      <!-- ==================== HERO (PERSIS TATA LETAK PORTOFOLIO V7) ==================== -->
-      <section class="hero" id="heroSection" aria-label="Perkenalan CoffeRi">
-        <!-- Biji kopi melayang lembut mengikuti kursor -->
-        <div class="floating-beans-layer" id="floatingBeansLayer" aria-hidden="true">
-          <svg class="float-bean" data-depth="0.03" style="top:4%;left:44%;--sz:36px"><use href="#ico-bean"/></svg>
-          <svg class="float-bean" data-depth="0.05" style="bottom:8%;left:38%;--sz:42px"><use href="#ico-bean"/></svg>
-        </div>
-
-        <div class="hero__text">
-          <p class="hello"><svg width="16" height="16"><use href="#ico-spark"/></svg> Halo, selamat datang di CoffeRi</p>
-          <h2 class="name">Satu Teguk,<br>Sejuta <span>Cerita</span></h2>
-          <p class="tagline">Satu tegukan, sejuta dedikasi dari kebun sendiri di Empat Lawang.</p>
-          <p class="intro">
-            Menghadirkan harmoni sempurna cita rasa <strong>Robusta Empat Lawang</strong> autentik yang bold, harum cokelat alami, rendah asam, serta koleksi kopi Nusantara &amp; Matcha — siap pesan cepat lewat WhatsApp tanpa wajib daftar akun.
+    <!-- ==================== 2. DARI KEBUN KE CANGKIR (DARK OBSIDIAN BAND) ==================== -->
+    <section class="lux-craft" id="cerita" aria-labelledby="craftHeading">
+      <div class="lux-container">
+        <div class="lux-craft__head reveal">
+          <div>
+            <span class="lux-eyebrow lux-eyebrow--light">01 — Filosofi</span>
+            <h2 class="lux-h2" id="craftHeading" style="margin-top:16px">
+              Kesabaran dari Kebun<br>hingga <em>Cangkir Anda.</em>
+            </h2>
+          </div>
+          <p class="lux-lead">
+            Kami percaya kopi yang berkelas tidak perlu rumit. Cukup bahan terbaik dari tanah sendiri, sangraian yang jujur, dan seduhan penuh ketelitian.
           </p>
+        </div>
 
-          <div class="pills">
-            <span class="pill pill--line">Empat Lawang &amp; Bengkulu</span>
-            <span class="pill pill--sand">Fresh Roast Mingguan</span>
-            <span class="pill pill--line">Mulai Rp 15.000</span>
+        <div class="lux-craft__grid">
+          <article class="lux-chapter reveal">
+            <div class="lux-chapter__img">
+              <img src="./assets/images/kebun-empat-lawang.webp" alt="Kebun kopi Robusta Empat Lawang milik keluarga CoffeRi" loading="lazy" width="600" height="750">
+            </div>
+            <div class="lux-chapter__num">I · Kebun Sendiri</div>
+            <h3>Petik Merah Empat Lawang</h3>
+            <p>Biji Robusta pilihan dipanen langsung dari kebun kami di Empat Lawang, Sumatra Selatan — terjaga keasliannya sejak dari pohon.</p>
+          </article>
+
+          <article class="lux-chapter reveal">
+            <div class="lux-chapter__img">
+              <img src="./assets/images/stage-roast.webp" alt="Proses sangrai biji kopi batch kecil CoffeRi" loading="lazy" width="600" height="750">
+            </div>
+            <div class="lux-chapter__num">II · Sangrai Presisi</div>
+            <h3>Profil Kakao &amp; Karamel</h3>
+            <p>Disangrai perlahan dalam jumlah terbatas agar aroma cokelat hitam, kacang panggang, dan manis alaminya keluar utuh tanpa pahit berlebih.</p>
+          </article>
+
+          <article class="lux-chapter reveal">
+            <div class="lux-chapter__img">
+              <img src="./assets/images/stage-pack.webp" alt="Kemasan kopi matte CoffeRi dan penyajian barista" loading="lazy" width="600" height="750">
+            </div>
+            <div class="lux-chapter__num">III · Seduhan Segar</div>
+            <h3>Siap Seduh &amp; Siap Antar</h3>
+            <p>Diracik segar oleh barista kami untuk dinikmati hari ini, atau dikemas katup aroma satu arah untuk menemani ritual seduh di rumah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MENU KURASI COFFERI ==================== -->
+    <section class="lux-menu" id="menu" aria-labelledby="menuHeading">
+      <div class="lux-container">
+        <div class="lux-section-head reveal">
+          <div>
+            <span class="lux-eyebrow">02 — Koleksi</span>
+            <h2 class="lux-h2" id="menuHeading" style="margin-top:14px">Menu Pilihan <em>CoffeRi</em></h2>
+          </div>
+          <p class="lux-lead" style="max-width:40ch">
+            Pilih menu favorit Anda untuk menyesuaikan racikan panas atau dingin, tingkat gula, hingga jenis gilingan biji kopi.
+          </p>
+        </div>
+
+        <div class="lux-tabs" role="tablist" aria-label="Kategori menu CoffeRi" id="menuTabs">
+          <button type="button" class="lux-tab is-active" role="tab" aria-selected="true" data-cat="semua">Semua</button>
+          <button type="button" class="lux-tab" role="tab" aria-selected="false" data-cat="minuman">Minuman</button>
+          <button type="button" class="lux-tab" role="tab" aria-selected="false" data-cat="kopi-kemasan">Kopi Kemasan</button>
+          <button type="button" class="lux-tab" role="tab" aria-selected="false" data-cat="lainnya">Camilan &amp; Paket</button>
+        </div>
+
+        <div class="lux-product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SIGNATURE LOOKBOOK & HERITAGE ==================== -->
+    <section class="lux-lookbook" id="galeri" aria-labelledby="lookbookHeading">
+      <div class="lux-container">
+        <div class="lux-section-head reveal">
+          <div>
+            <span class="lux-eyebrow">03 — Signature Lookbook</span>
+            <h2 class="lux-h2" id="lookbookHeading" style="margin-top:14px">Lima Racikan <em>Ikonik</em></h2>
+          </div>
+          <p class="lux-lead" style="max-width:38ch">
+            Ketuk salah satu edisi signature kami untuk langsung menyesuaikan takaran dan memesan.
+          </p>
+        </div>
+
+        <div class="lux-posters reveal" id="lookbookGrid"></div>
+
+        <div class="lux-heritage reveal">
+          <div class="lux-heritage__img">
+            <img src="./assets/images/story-roastery.webp" alt="Suasana ruang sangrai dan kedai CoffeRi" loading="lazy" width="800" height="600">
+          </div>
+          <div>
+            <span class="lux-eyebrow">Tentang Pendiri</span>
+            <blockquote class="lux-heritage__quote">
+              “CoffeRi lahir dari keinginan sederhana: membawa hasil kebun kopi keluarga di Empat Lawang ke cangkir yang terasa hangat, jujur, dan berkesan di setiap pertemuan.”
+            </blockquote>
+            <div class="lux-heritage__sig">Mario Andiko</div>
+            <div class="lux-heritage__by">Mario Andiko Dwi Saputra · Founder CoffeRi, Bengkulu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. NIGHT CLOSING BANNER ==================== -->
+    <section class="lux-night" aria-labelledby="nightHeading">
+      <img src="./assets/images/night-banner.webp" alt="" class="lux-night__bg" loading="lazy" aria-hidden="true">
+      <div class="lux-night__veil" aria-hidden="true"></div>
+      <div class="lux-night__inner reveal">
+        <span class="lux-eyebrow lux-eyebrow--light">Malam &amp; Inspirasi</span>
+        <h2 class="lux-h2" id="nightHeading">Teman Setia di Setiap <em>Begadangmu.</em></h2>
+        <p>
+          Untuk malam panjang mengejar karya, percakapan hangat bersama sahabat, dan ide-ide tenang yang lahir ditemani aroma kopi segar.
+        </p>
+        <a href="#menu" class="lux-btn lux-btn--gold" style="margin-top:8px">Pesan Sekarang</a>
+      </div>
+    </section>
+
+    <!-- ==================== 6. KUNJUNGI COFFERI ==================== -->
+    <section class="lux-visit" id="kunjungi" aria-labelledby="visitHeading">
+      <div class="lux-container lux-visit__grid">
+        <div class="reveal">
+          <span class="lux-eyebrow">04 — Kunjungi Kami</span>
+          <h2 class="lux-h2" id="visitHeading" style="margin-top:14px">Ruang Tenang untuk <em>Berbagi Cerita</em></h2>
+
+          <div class="lux-visit__details">
+            <div class="lux-visit__row">
+              <span>Jam Buka</span>
+              <div>
+                <div id="visitHours">Setiap Hari · 08.00 – 22.00 WIB</div>
+                <div class="lux-visit__status">
+                  <i class="lux-visit__dot" id="visitStatusDot"></i>
+                  <em id="visitStatusText" style="font-style:normal">Memeriksa jam WIB...</em>
+                </div>
+              </div>
+            </div>
+            <div class="lux-visit__row">
+              <span>Alamat</span>
+              <div id="visitAddress">Kota Bengkulu</div>
+            </div>
+            <div class="lux-visit__row">
+              <span>Fasilitas</span>
+              <div>Wi-Fi Cepat · Colokan Tiap Meja · Parkir Luas · Mushola</div>
+            </div>
+            <div class="lux-visit__row">
+              <span>Kontak</span>
+              <div>
+                <a href="https://wa.me/6282282154003" target="_blank" rel="noopener noreferrer">+62 822-8215-4003 (WhatsApp)</a>
+                &nbsp;·&nbsp;
+                <a href="https://instagram.com/cofferi.id" target="_blank" rel="noopener noreferrer">@cofferi.id</a>
+              </div>
+            </div>
           </div>
 
-          <div class="hero__ctas">
-            <button type="button" class="btn btn--primary" id="heroOrderBtn">Pesan Sekarang</button>
-            <a href="#menu" class="btn btn--olive">Lihat Menu</a>
-            <button type="button" class="btn btn--outline" id="heroQuizBtn">Kuis Selera Kopi</button>
-            <button type="button" class="btn btn--outline" id="heroClubBtn">Club 9+1 &amp; Langganan</button>
+          <div class="lux-visit__ctas">
+            <a href="https://maps.google.com/?q=-3.7928,102.2608" target="_blank" rel="noopener noreferrer" class="lux-btn lux-btn--solid">Petunjuk Arah</a>
+            <a href="https://wa.me/6282282154003?text=Halo%20CoffeRi%2C%20saya%20ingin%20bertanya%20atau%20reservasi%20tempat." target="_blank" rel="noopener noreferrer" class="lux-btn lux-btn--outline">Hubungi WhatsApp</a>
           </div>
         </div>
 
-        <!-- Panggung Kanan 3D Fanned Polaroid Deck (Flagship Interactive) -->
-        <div class="stage">
-          <div class="stage__panel" id="heroVisualCard">
-            <div class="stamp" aria-hidden="true">
-              <span>100%</span>
-              <svg width="24" height="24"><use href="#ico-bean"/></svg>
-              <span>Kebun Sendiri</span>
-            </div>
+        <div class="lux-visit__img reveal">
+          <img src="./assets/images/prod-v60-croissant.webp" alt="Sajian kopi seduh manual dan croissant hangat di CoffeRi" loading="lazy" width="800" height="640">
+        </div>
+      </div>
+    </section>
 
-            <div class="deck3d-wrap" id="heroDeck3d" aria-label="Tumpukan foto 3D CoffeRi — klik untuk memutar">
-              <figure class="deck3d-card" data-idx="0" data-pos="0">
-                <svg class="deck-steam" viewBox="0 0 80 60" aria-hidden="true"><path d="M22 52 C14 36, 30 24, 20 8"/><path d="M40 54 C32 34, 48 22, 38 4"/><path d="M58 50 C50 36, 66 26, 56 10"/></svg>
-                <span class="tape tape--l" aria-hidden="true"></span>
-                <span class="tape tape--r" aria-hidden="true"></span>
-                <img src="./assets/images/hero-burlap-cup.webp" alt="Karung goni menumpahkan biji kopi sangrai di samping cangkir espresso beruap CoffeRi" width="1344" height="756" fetchpriority="high">
-                <figcaption>Karung Goni &amp; Espresso · CoffeRi</figcaption>
-              </figure>
-              <figure class="deck3d-card" data-idx="1" data-pos="1">
-                <span class="tape tape--l" aria-hidden="true"></span>
-                <span class="tape tape--r" aria-hidden="true"></span>
-                <img src="./assets/images/kebun-empat-lawang.webp" alt="Ceri kopi matang dari kebun sendiri CoffeRi di Empat Lawang" width="1280" height="661" loading="lazy">
-                <figcaption>Kebun Sendiri · Empat Lawang</figcaption>
-              </figure>
-              <figure class="deck3d-card" data-idx="2" data-pos="2">
-                <span class="tape tape--l" aria-hidden="true"></span>
-                <span class="tape tape--r" aria-hidden="true"></span>
-                <img src="./assets/images/menu-gula-aren.webp" alt="Poster resmi Kopi Gula Aren CoffeRi Super Smooth" width="760" height="1074" loading="lazy">
-                <figcaption>Kopi Gula Aren · Super Smooth</figcaption>
-              </figure>
-              <figure class="deck3d-card" data-idx="3" data-pos="3">
-                <span class="tape tape--l" aria-hidden="true"></span>
-                <span class="tape tape--r" aria-hidden="true"></span>
-                <img src="./assets/images/prod-empat-lawang.webp" alt="Kemasan Robusta Empat Lawang Kebun Sendiri 250g berlogo kucing" width="900" height="900" loading="lazy">
-                <figcaption>Robusta Empat Lawang · 250G</figcaption>
-              </figure>
-            </div>
+  </main>
 
-            <svg class="orbit" id="heroOrbitSeal" viewBox="0 0 120 120" aria-hidden="true">
-              <defs><path id="lingkar-cofferi" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-              <g class="orbit__ring" id="orbitRingGroup"><text><textPath href="#lingkar-cofferi" textLength="272" lengthAdjust="spacing">ROBUSTA EMPAT LAWANG • KEBUN SENDIRI •</textPath></text></g>
-              <use href="#ico-bean" x="42" y="42" width="36" height="36"/>
-            </svg>
+  <!-- ==================== ARCHITECTURAL FOOTER ==================== -->
+  <footer class="lux-footer">
+    <div class="lux-container">
+      <div class="lux-footer__top">
+        <div>
+          <img src="./assets/images/logo-cofferi-light.png" alt="CoffeRi" class="lux-footer__logo" width="136" height="32">
+          <p class="lux-footer__desc">
+            Coffee for Fellowship, Energy, and Relaxing Ideas. Robusta Empat Lawang single-estate dari kebun sendiri, disangrai dan disajikan dengan sepenuh hati.
+          </p>
+        </div>
 
-            <div class="stage__controls" aria-label="Ganti foto panggung hero CoffeRi">
-              <div class="stage__dots" id="heroDots">
-                <button type="button" class="stage__dot is-active" data-slide="0">Cangkir</button>
-                <button type="button" class="stage__dot" data-slide="1">Kebun</button>
-                <button type="button" class="stage__dot" data-slide="2">Gula Aren</button>
-                <button type="button" class="stage__dot" data-slide="3">Kemasan</button>
-              </div>
-              <div style="display:flex;gap:6px">
-                <button type="button" class="icon-btn" id="heroPrevBtn" aria-label="Foto sebelumnya">←</button>
-                <button type="button" class="icon-btn" id="heroNextBtn" aria-label="Foto berikutnya">→</button>
-              </div>
-            </div>
+        <div>
+          <h4>Navigasi</h4>
+          <div class="lux-footer__links">
+            <a href="#cerita">Filosofi &amp; Kebun</a>
+            <a href="#menu">Menu Pilihan</a>
+            <a href="#galeri">Signature Lookbook</a>
+            <a href="#kunjungi">Lokasi &amp; Jam Buka</a>
           </div>
         </div>
 
-        <ul class="stats" aria-label="Ringkasan CoffeRi">
-          <li><b data-count="100" data-suffix="%">100%</b><span>Kebun sendiri<br>Empat Lawang</span></li>
-          <li><b data-count="20">20</b><span>Pilihan kopi,<br>matcha &amp; alat</span></li>
-          <li><b data-count="6">6</b><span>Dataran tinggi<br>Nusantara</span></li>
-          <li><b data-count="0">0</b><span>Wajib daftar<br>pesan via WA</span></li>
-        </ul>
-      </section>
-
-      <!-- ==================== KINETIC EDITORIAL MARQUEE TICKER ==================== -->
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track">
-          <span class="ticker__item"><span class="ticker__star">★</span> 100% ROBUSTA EMPAT LAWANG KEBUN SENDIRI</span>
-          <span class="ticker__item"><span class="ticker__star">★</span> COFFEE FOR FELLOWSHIP, ENERGY &amp; RELAXING IDEAS</span>
-          <span class="ticker__item"><span class="ticker__star">★</span> ROASTED FRESH WEEKLY</span>
-          <span class="ticker__item"><span class="ticker__star">★</span> AROMA COKELAT ALAMI &amp; RENDAH ASAM</span>
-          <span class="ticker__item"><span class="ticker__star">★</span> GRATIS ONGKIR MIN. RP 150.000</span>
-          <span class="ticker__item"><span class="ticker__star">★</span> 100% ROBUSTA EMPAT LAWANG KEBUN SENDIRI</span>
-          <span class="ticker__item"><span class="ticker__star">★</span> COFFEE FOR FELLOWSHIP, ENERGY &amp; RELAXING IDEAS</span>
-          <span class="ticker__item"><span class="ticker__star">★</span> ROASTED FRESH WEEKLY</span>
-          <span class="ticker__item"><span class="ticker__star">★</span> AROMA COKELAT ALAMI &amp; RENDAH ASAM</span>
-          <span class="ticker__item"><span class="ticker__star">★</span> GRATIS ONGKIR MIN. RP 150.000</span>
+        <div>
+          <h4>Layanan</h4>
+          <div class="lux-footer__links">
+            <button type="button" id="openTrackerFooterBtn">Lacak Status Pesanan</button>
+            <a href="https://wa.me/6282282154003" target="_blank" rel="noopener noreferrer">WhatsApp · +62 822-8215-4003</a>
+            <a href="https://instagram.com/cofferi.id" target="_blank" rel="noopener noreferrer">Instagram · @cofferi.id</a>
+            <a href="./admin.html">Panel Admin</a>
+          </div>
         </div>
       </div>
 
-      <!-- ==================== KOLASE FOTO BERJALAN 2 BARIS (PERSIS TEMA.CSS) ==================== -->
-      <section class="collage" aria-label="Kolase foto kopi CoffeRi">
-        <div class="collage__label"><span>Kolase</span><b>CoffeRi</b></div>
-        <div class="collage__row" aria-hidden="true"><div class="collage__track" id="collageTrack1"></div></div>
-        <div class="collage__row collage__row--rev" aria-hidden="true"><div class="collage__track" id="collageTrack2"></div></div>
-      </section>
-
-      <!-- ==================== PANEL 01: DARI BIJI KE CANGKIR (PANEL BROWN) ==================== -->
-      <section class="panel panel--brown" id="proses" aria-labelledby="prosesTitle">
-        <div class="panel__head">
-          <span class="secno">01</span>
-          <h2 id="prosesTitle">Dari Biji ke Cangkir</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-          <span class="hand-accent">Perjalanan Rasa Kebun Sendiri</span>
-        </div>
-        <p class="panel__sub">
-          Gulir perlahan atau ketuk tiap tahap untuk menyaksikan proses sangrai yang mengubah warna biji, gilingan presisi, hingga masuk ke kemasan matte CoffeRi.
-        </p>
-
-        <div class="journey-stage" id="journeyStage">
-          <div class="journey-visual">
-            <div class="journey-visual__media">
-              <img src="./assets/images/stage-roast.webp" alt="Tahap Sangrai: biji kopi berubah warna hingga karamelisasi" class="journey-img is-active" data-stage="0" loading="lazy" width="483" height="756">
-              <img src="./assets/images/stage-grind.webp" alt="Tahap Giling: biji pecah menjadi bubuk kopi aromatik" class="journey-img" data-stage="1" loading="lazy" width="511" height="756">
-              <img src="./assets/images/prod-empat-lawang.webp" alt="Tahap Kemas: Robusta Empat Lawang masuk kemasan CoffeRi" class="journey-img" data-stage="2" loading="lazy" width="900" height="900">
-            </div>
-
-            <div class="roast-morph-bar">
-              <div class="roast-morph-bar__top">
-                <span id="journeyMeterTitle">Spektrum Sangrai: 196°C – 214°C</span>
-                <span class="hand-accent" id="journeyMeterBadge">Batch Kecil Mingguan</span>
-              </div>
-              <div class="roast-beans-row">
-                <div class="roast-bean-swatch is-lit"><span class="roast-bean-oval" style="background:#8D9468"></span><span>Green Bean</span></div>
-                <div class="roast-bean-swatch is-lit"><span class="roast-bean-oval" style="background:#B57B42"></span><span>Light · 196°C</span></div>
-                <div class="roast-bean-swatch is-lit"><span class="roast-bean-oval" style="background:#6F4431"></span><span>Medium · 205°C</span></div>
-                <div class="roast-bean-swatch"><span class="roast-bean-oval" style="background:#2B1710"></span><span>Bold · 214°C</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="journey-steps" role="tablist" aria-label="Tahapan Dari Biji ke Cangkir">
-            <button type="button" class="journey-step is-active" data-stage="0" role="tab" aria-selected="true">
-              <div class="journey-step__head"><span class="journey-step__num">01</span><h3>Disangrai Hingga Harum Cokelat</h3></div>
-              <p>Biji petik merah kebun Empat Lawang &amp; Nusantara disangrai terkontrol — berubah warna dari hijau zaitun ke cokelat keemasan hingga cokelat tua pekat yang rendah asam.</p>
-            </button>
-            <button type="button" class="journey-step" data-stage="1" role="tab" aria-selected="false">
-              <div class="journey-step__head"><span class="journey-step__num">02</span><h3>Digiling Sesuai Alat Seduhmu</h3></div>
-              <p>Baru digiling sesaat sebelum dikemas atau diseduh: tersedia biji utuh, giling kasar (French Press), sedang (V60), halus (Espresso), dan ekstra halus (Tubruk).</p>
-            </button>
-            <button type="button" class="journey-step" data-stage="2" role="tab" aria-selected="false">
-              <div class="journey-step__head"><span class="journey-step__num">03</span><h3>Masuk Kemasan CoffeRi Ber-QR</h3></div>
-              <p>Dikemas dalam pouch katup satu arah lengkap dengan tanggal sangrai dan QR asal biji, siap menemani pagimu hingga begadang malam.</p>
-            </button>
-          </div>
-        </div>
-
-        <!-- INTERACTIVE ROAST CURVE TELEMETRY & EXPLORER LAB (ALA ONYX COFFEE LAB) -->
-        <div class="roast-lab" id="roastLab" aria-label="Roast Explorer Lab Interaktif">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-              <strong style="font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:0.04em;text-transform:uppercase">Interactive Roast Curve Telemetry</strong>
-              <span class="hand-accent" style="font-size:1.05rem">Geser untuk eksplorasi profil sangrai</span>
-            </div>
-            <svg class="roast-curve-svg" viewBox="0 0 460 175" role="img" aria-label="Kurva suhu sangrai kopi CoffeRi">
-              <g stroke="#F1ECE2" stroke-opacity="0.14" stroke-width="1">
-                <line x1="42" y1="28" x2="438" y2="28"/><line x1="42" y1="68" x2="438" y2="68"/>
-                <line x1="42" y1="108" x2="438" y2="108"/><line x1="42" y1="146" x2="438" y2="146"/>
-              </g>
-              <g fill="#E3DBCC" font-family="Figtree,sans-serif" font-size="10" font-weight="700" opacity="0.8">
-                <text x="8" y="32">220°C</text><text x="8" y="72">205°C</text><text x="8" y="112">185°C</text><text x="8" y="150">155°C</text>
-                <text x="58" y="164">Drying</text><text x="158" y="164">Maillard</text><text x="262" y="164">First Crack</text><text x="364" y="164">Development</text>
-              </g>
-              <!-- Roast curve path -->
-              <path id="roastCurveBase" d="M46,144 C112,138 168,108 232,78 C295,48 355,34 432,26" fill="none" stroke="#E3DBCC" stroke-opacity="0.32" stroke-width="3" stroke-dasharray="6 5"/>
-              <path id="roastCurveActive" d="M46,144 C112,138 168,108 232,78 C295,48 355,34 432,26" fill="none" stroke="#E2A34C" stroke-width="4" stroke-linecap="round"/>
-              <!-- Sweet spot indicator -->
-              <circle id="roastMarkerHalo" cx="335" cy="41" r="13" fill="#E2A34C" opacity="0.28"/>
-              <circle id="roastMarkerDot" cx="335" cy="41" r="6.5" fill="#F1ECE2" stroke="#2B2220" stroke-width="2.5"/>
-            </svg>
-
-            <div class="roast-slider-wrap">
-              <label for="roastLabSlider" class="sr-only">Geser tingkat sangrai</label>
-              <input type="range" id="roastLabSlider" class="roast-slider" min="0" max="100" value="72">
-              <div class="roast-presets" id="roastPresetBtns">
-                <button type="button" class="roast-preset-btn" data-roast-val="18">Light · 196°C</button>
-                <button type="button" class="roast-preset-btn" data-roast-val="46">Medium · 203°C</button>
-                <button type="button" class="roast-preset-btn is-active" data-roast-val="72">Empat Lawang · 208°C</button>
-                <button type="button" class="roast-preset-btn" data-roast-val="96">Bold · 215°C</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="roast-readout-card" aria-live="polite">
-            <div class="roast-live-head">
-              <svg class="roast-live-bean" viewBox="0 0 60 76" aria-hidden="true">
-                <ellipse id="roastLiveBeanFill" cx="30" cy="38" rx="23" ry="32" fill="#513123" stroke="#F1ECE2" stroke-width="3" transform="rotate(-14 30 38)"/>
-                <path d="M26 10 C19 30, 41 44, 34 66" fill="none" stroke="#E3DBCC" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-              <div>
-                <div style="font-family:var(--display);font-size:2.1rem;line-height:1" id="roastLabTemp">208°C</div>
-                <strong id="roastLabName" style="font-size:0.9rem;display:block">Medium-Dark · Empat Lawang Sweet Spot</strong>
-              </div>
-            </div>
-            <p id="roastLabDesc" style="font-size:0.84rem;opacity:0.92"></p>
-            <div style="font-size:0.8rem;font-weight:700;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.2)">
-              Aroma: <span id="roastLabAroma">Cokelat Hitam Murni, Kacang Panggang, Rendah Asam</span>
-            </div>
-            <div class="roast-meter-bars">
-              <div class="roast-bar-row"><span>Body</span><div class="roast-bar-track"><div class="roast-bar-fill" id="roastBarBody" style="width:92%"></div></div><span id="roastValBody">92%</span></div>
-              <div class="roast-bar-row"><span>Keasaman</span><div class="roast-bar-track"><div class="roast-bar-fill" id="roastBarAcid" style="width:22%"></div></div><span id="roastValAcid">22%</span></div>
-              <div class="roast-bar-row"><span>Manis</span><div class="roast-bar-track"><div class="roast-bar-fill" id="roastBarSweet" style="width:80%"></div></div><span id="roastValSweet">80%</span></div>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed rgba(241,236,226,0.28)">
-              <small>Cocok: <strong id="roastLabBeanName">Robusta Empat Lawang</strong></small>
-              <button type="button" class="btn btn--olive btn--sm" id="roastLabBeanBtn">Lihat Biji Ini</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 02: SIGNATURE POSTER LOOKBOOK & PROMO (PANEL SAND NOTCHED) ==================== -->
-      <section class="panel panel--sand panel--notched" id="andalan" aria-labelledby="andalanTitle">
-        <div class="panel__head">
-          <span class="secno">02</span>
-          <h2 id="andalanTitle">Signature Lookbook &amp; Promo</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-          <button type="button" class="btn btn--olive btn--sm" id="openSamplerQuickBtn">Paket Coba 3 Kopi</button>
-        </div>
-        <p class="panel__sub">
-          Etalase kampanye 5 minuman resmi CoffeRi (klik untuk langsung racik atau bagikan ke teman) beserta promo voucher aktif hari ini.
-        </p>
-
-        <!-- Asymmetric Editorial Bento Lookbook (5 Official Posters) -->
-        <div class="bento-lookbook" id="bentoLookbook" style="margin-bottom:22px"></div>
-
-        <div class="promo-ribbon" aria-label="Promo aktif CoffeRi">
-          <div>
-            <span class="bubble-tag bubble-tag--olive" style="margin-bottom:8px">Promo Aktif · Ketuk Kode untuk Salin</span>
-            <h3 style="font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.5vw,2.1rem);text-transform:uppercase">Gratis Ongkir Belanja Minimal Rp 150.000</h3>
-            <p style="font-size:0.88rem;opacity:0.9;margin-top:4px">Salin salah satu kode voucher berikut untuk potongan langsung saat checkout WhatsApp.</p>
-          </div>
-          <div class="promo-codes" id="promoVoucherStrip"></div>
-        </div>
-
-        <div class="featured-grid" id="featuredGrid"></div>
-      </section>
-
-      <!-- ==================== PANEL 03: MENU LENGKAP, FILTER & BANDINGKAN (PANEL PAPER) ==================== -->
-      <section class="panel panel--paper" id="menu" aria-labelledby="menuTitle">
-        <div class="panel__head">
-          <span class="secno">03</span>
-          <h2 id="menuTitle">Menu Koleksi CoffeRi</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-          <button type="button" class="btn btn--primary btn--sm" id="openQuizFromMenuBtn">Bingung? Ikut Kuis</button>
-        </div>
-        <p class="panel__sub">
-          Mencakup seluruh menu resmi CoffeRi (Espresso, Americano, Cappuccino, Latte, Pure Matcha, Matcha Latte), Robusta Empat Lawang kebun sendiri, kopi Nusantara, camilan, alat seduh, hingga paket hemat.
-        </p>
-
-        <div class="menu-controls">
-          <div class="cat-tabs" id="categoryTabs" role="tablist" aria-label="Kategori produk">
-            <button type="button" class="cat-tab is-active" data-cat="semua" role="tab" aria-selected="true">Semua Menu</button>
-            <button type="button" class="cat-tab" data-cat="kopi-kemasan" role="tab" aria-selected="false">Kopi Kemasan</button>
-            <button type="button" class="cat-tab" data-cat="minuman" role="tab" aria-selected="false">Minuman &amp; Matcha</button>
-            <button type="button" class="cat-tab" data-cat="camilan" role="tab" aria-selected="false">Camilan</button>
-            <button type="button" class="cat-tab" data-cat="alat-seduh" role="tab" aria-selected="false">Alat Seduh</button>
-            <button type="button" class="cat-tab" data-cat="paket-hadiah" role="tab" aria-selected="false">Paket Hadiah</button>
-          </div>
-
-          <div class="filter-grid">
-            <label class="sr-only" for="menuSearch">Cari menu CoffeRi</label>
-            <input type="search" id="menuSearch" class="field-input" placeholder="Cari Empat Lawang, Matcha, Latte, V60...">
-
-            <label class="sr-only" for="filterFlavor">Filter rasa</label>
-            <select id="filterFlavor" class="field-select" aria-label="Filter rasa">
-              <option value="semua">Semua Rasa</option>
-              <option value="cokelat">Rasa: Cokelat</option>
-              <option value="kacang">Rasa: Kacang</option>
-              <option value="buah">Rasa: Buah / Teh</option>
-              <option value="manis">Rasa: Manis / Creamy</option>
-            </select>
-
-            <label class="sr-only" for="filterRoast">Filter sangrai</label>
-            <select id="filterRoast" class="field-select" aria-label="Filter tingkat sangrai">
-              <option value="semua">Semua Sangrai</option>
-              <option value="Light">Light Roast</option>
-              <option value="Medium">Medium Roast</option>
-              <option value="Medium-Dark">Medium-Dark</option>
-              <option value="Non-Kopi">Non-Kopi (Matcha)</option>
-            </select>
-
-            <label class="sr-only" for="filterOrigin">Filter asal kopi</label>
-            <select id="filterOrigin" class="field-select" aria-label="Filter asal kopi">
-              <option value="semua">Semua Asal</option>
-              <option value="Empat Lawang">Empat Lawang (Kebun Sendiri)</option>
-              <option value="Kepahiang">Kepahiang Bengkulu</option>
-              <option value="Gayo">Aceh Gayo</option>
-              <option value="Kintamani">Bali Kintamani</option>
-              <option value="Toraja">Toraja Sapan</option>
-              <option value="Flores">Flores Bajawa</option>
-            </select>
-
-            <label class="sr-only" for="filterPrice">Filter harga</label>
-            <select id="filterPrice" class="field-select" aria-label="Filter harga">
-              <option value="semua">Semua Harga</option>
-              <option value="under-35">Di bawah Rp 35.000</option>
-              <option value="35-100">Rp 35.000 – Rp 100.000</option>
-              <option value="over-100">Di atas Rp 100.000</option>
-            </select>
-
-            <label class="sr-only" for="sortMenu">Urutkan produk</label>
-            <select id="sortMenu" class="field-select" aria-label="Urutkan produk">
-              <option value="terlaris">Urut: Terlaris</option>
-              <option value="termurah">Urut: Termurah</option>
-              <option value="terbaru">Urut: Terbaru</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="menu-meta-bar">
-          <div id="menuResultCount">Menampilkan seluruh menu CoffeRi</div>
-          <div class="compare-bar">
-            <button type="button" class="btn btn--sm btn--outline" id="resetFiltersBtn" hidden>Reset Filter</button>
-            <button type="button" class="btn btn--sm btn--olive" id="openCompareBtn" disabled>
-              Bandingkan Kopi (<span id="compareCount">0</span>/3)
-            </button>
-          </div>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-      </section>
-
-      <!-- ==================== PANEL 04: KENALI RACIKANMU + KUIS SELERA (PANEL SAND) ==================== -->
-      <section class="panel panel--sand" id="racikan" aria-labelledby="racikanTitle">
-        <div class="panel__head">
-          <span class="secno">04</span>
-          <h2 id="racikanTitle">Kenali Racikanmu</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-          <button type="button" class="btn btn--primary btn--sm" id="openQuizFromRacikanBtn">Kuis: Kopi Apa yang Kamu Banget?</button>
-        </div>
-        <p class="panel__sub">
-          Pilih jenis racikan untuk melihat animasi cangkir kaca tampak samping yang lapisannya terisi satu per satu beserta takaran dan karakternya.
-        </p>
-
-        <div class="racikan-tabs" id="racikanTabs" role="tablist" aria-label="Pilihan racikan kopi klasik"></div>
-
-        <div class="racikan-grid">
-          <div class="racikan-stage">
-            <div class="racikan-svg-stage">
-              <div id="racikanSvgMount" aria-hidden="true"></div>
-              <div class="barista-temp-toggle" id="racikanTempToggle" role="group" aria-label="Mode suhu tampilan gelas">
-                <button type="button" class="is-active" data-rtemp="hot">Panas (Uap)</button>
-                <button type="button" data-rtemp="iced">Dingin (Es)</button>
-              </div>
-            </div>
-            <div class="racikan-legend" id="racikanLegend" aria-live="polite"></div>
-          </div>
-
-          <div class="racikan-info-card">
-            <div><span class="bubble-tag bubble-tag--olive" id="racikanStrengthBadge">Kuat &amp; Bold</span></div>
-            <h3 id="racikanName" style="font-family:var(--display);font-weight:400;font-size:2.2rem;text-transform:uppercase;line-height:1">Espresso</h3>
-            <p class="hand-accent" id="racikanTagline">Inti sari Robusta Empat Lawang bertekanan tinggi</p>
-            <p id="racikanDesc" style="font-size:0.92rem;opacity:0.9"></p>
-            <div class="pd-spec">
-              <small>Perbandingan Lapisan</small>
-              <strong id="racikanRatio">30 ml Espresso + Crema</strong>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
-              <button type="button" class="btn btn--primary btn--sm" id="racikanOrderBtn">Racik &amp; Pesan Menu Ini</button>
-              <button type="button" class="btn btn--outline btn--sm" id="racikanReplayBtn">Putar Ulang Lapisan</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 05: PANDUAN SEDUH & TIMER (PANEL OLIVE) ==================== -->
-      <section class="panel panel--olive" id="seduh" aria-labelledby="seduhTitle">
-        <div class="panel__head">
-          <span class="secno">05</span>
-          <h2 id="seduhTitle">Panduan Seduh &amp; Timer</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-          <span class="hand-accent">Presisi di Rumah</span>
-        </div>
-        <p class="panel__sub">
-          Pilih metode seduh favoritmu (Tubruk, V60, French Press, atau Cold Brew), atur jumlah cangkir, lalu tekan Mulai Timer.
-        </p>
-
-        <div class="brew-tabs" id="brewTabs" role="tablist" aria-label="Metode seduh kopi"></div>
-
-        <div class="brew-board">
-          <div class="brew-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-              <h3 id="brewName" style="font-family:var(--display);font-weight:400;font-size:1.85rem;text-transform:uppercase">Kopi Tubruk</h3>
-              <div style="display:inline-flex;align-items:center;gap:6px">
-                <label for="brewServings" style="font-size:0.76rem;font-weight:800">Porsi:</label>
-                <select id="brewServings" class="field-select" style="width:auto;min-height:44px;padding:6px 10px">
-                  <option value="1">1 Cangkir</option>
-                  <option value="2">2 Cangkir</option>
-                  <option value="3">3 Cangkir</option>
-                </select>
-              </div>
-            </div>
-            <p id="brewCharacter" style="margin-top:6px;font-size:0.88rem;opacity:0.88"></p>
-
-            <div class="brew-specs">
-              <div class="brew-spec"><small>Takaran Kopi</small><strong id="brewDose">12 gram</strong></div>
-              <div class="brew-spec"><small>Volume Air</small><strong id="brewWater">180 ml</strong></div>
-              <div class="brew-spec"><small>Suhu Air</small><strong id="brewTemp">93°C</strong></div>
-              <div class="brew-spec"><small>Ukuran Giling</small><strong id="brewGrind" style="font-family:var(--body);font-size:0.88rem">Halus / Tubruk</strong></div>
-            </div>
-
-            <div class="timer-box">
-              <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;opacity:0.88" id="timerPhaseLabel">Siap Menyeduh</div>
-              <div class="timer-readout" id="timerDisplay">00:00 / 03:00</div>
-              <div class="timer-progress" aria-hidden="true"><div class="timer-progress__fill" id="timerProgressFill"></div></div>
-              <div class="timer-controls">
-                <button type="button" class="btn btn--olive btn--sm" id="timerStartBtn">Mulai Timer</button>
-                <button type="button" class="btn btn--ghost-light btn--sm" id="timerResetBtn">Reset</button>
-              </div>
-              <p id="brewLongNote" style="font-size:0.76rem;text-align:center;opacity:0.9" hidden></p>
-            </div>
-          </div>
-
-          <div class="brew-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-              <h3 style="font-family:var(--display);font-weight:400;font-size:1.6rem;text-transform:uppercase">Langkah Tuangan</h3>
-              <span class="bubble-tag" id="brewRatioBadge">Rasio 1 : 15</span>
-            </div>
-            <ol class="brew-steps-list" id="brewStepsList"></ol>
-            <div style="margin-top:16px;padding-top:14px;border-top:2px dashed var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-              <div>
-                <small style="display:block;font-weight:800;text-transform:uppercase;font-size:0.7rem;color:var(--olive)">Rekomendasi Biji CoffeRi</small>
-                <strong id="brewRecBeanName">Robusta Empat Lawang</strong>
-              </div>
-              <button type="button" class="btn btn--primary btn--sm" id="brewRecBeanBtn">Lihat Biji Ini</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 06: KEBANGGAAN NUSANTARA (PETA INTERAKTIF) ==================== -->
-      <section class="panel panel--paper" id="nusantara" aria-labelledby="nusantaraTitle">
-        <div class="panel__head">
-          <span class="secno">06</span>
-          <h2 id="nusantaraTitle">Kebanggaan Nusantara</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-          <span class="script-accent">Dari Empat Lawang ke Nusantara</span>
-        </div>
-        <p class="panel__sub">
-          Klik titik asal kopi di peta Indonesia — dimulai dari kebun sendiri kami di <strong>Empat Lawang, Sumatra Selatan</strong> — untuk melihat rasa, proses, ketinggian, foto kebun, dan Paspor QR Kemasan.
-        </p>
-
-        <div class="map-layout">
-          <div class="map-canvas-card">
-            <svg class="indonesia-map-svg" viewBox="0 0 1000 420" role="img" aria-label="Peta interaktif asal biji kopi Nusantara CoffeRi">
-              <g stroke="#514240" stroke-opacity="0.1" stroke-width="1">
-                <line x1="0" y1="105" x2="1000" y2="105"/><line x1="0" y1="210" x2="1000" y2="210"/><line x1="0" y1="315" x2="1000" y2="315"/>
-                <line x1="250" y1="0" x2="250" y2="420"/><line x1="500" y1="0" x2="500" y2="420"/><line x1="750" y1="0" x2="750" y2="420"/>
-              </g>
-              <path class="map-island" d="M84,82 L126,96 L166,142 L205,194 L245,256 L236,284 L208,278 L172,232 L134,174 L92,126 Z"/>
-              <path class="map-island" d="M258,296 L326,304 L394,312 L438,324 L434,340 L376,336 L306,326 L254,316 Z"/>
-              <path class="map-island" d="M446,328 L468,330 L466,342 L446,340 Z"/>
-              <path class="map-island" d="M476,332 L528,336 L526,347 L476,344 Z"/>
-              <path class="map-island" d="M542,334 L616,338 L614,352 L540,348 Z"/>
-              <path class="map-island" d="M628,350 L682,340 L680,356 L626,362 Z"/>
-              <path class="map-island" d="M368,146 L422,116 L478,128 L508,162 L494,228 L452,256 L392,250 L362,210 Z"/>
-              <path class="map-island" d="M544,180 L578,150 L626,154 L622,172 L584,174 L582,202 L614,220 L598,258 L576,248 L574,218 L556,264 L536,258 L544,212 Z"/>
-              <path class="map-island" d="M674,176 L696,172 L704,214 L682,218 Z"/>
-              <path class="map-island" d="M680,256 L726,254 L728,270 L682,272 Z"/>
-              <path class="map-island" d="M756,214 L806,204 L858,224 L936,246 L948,306 L888,314 L828,292 L784,264 L752,238 Z"/>
-              <g id="mapArcsGroup"></g>
-              <g id="mapPinsGroup"></g>
-            </svg>
-            <div class="origin-pills-mobile" id="originPills" role="tablist" aria-label="Pilih asal kopi Nusantara"></div>
-          </div>
-
-          <article class="origin-detail-card" id="originDetailCard" aria-live="polite">
-            <img id="originImg" src="./assets/images/kebun-empat-lawang.webp" alt="Kebun kopi CoffeRi Empat Lawang" loading="lazy" width="1280" height="661">
-            <div class="origin-detail-card__body">
-              <span class="bubble-tag bubble-tag--olive" id="originRegionTag">Empat Lawang, Sumatra Selatan</span>
-              <h3 id="originName" style="font-family:var(--display);font-weight:400;font-size:1.95rem;text-transform:uppercase;margin-top:12px">Empat Lawang (Kebun Sendiri)</h3>
-              <div class="origin-meta-grid">
-                <div class="origin-meta-box"><small>Ketinggian</small><strong id="originElevation">800 – 1.100 mdpl</strong></div>
-                <div class="origin-meta-box"><small>Proses</small><strong id="originProcess">Petik Merah · Kebun Sendiri</strong></div>
-              </div>
-              <div class="origin-meta-box" style="margin-bottom:10px"><small>Karakter Rasa</small><strong id="originNotes">Cokelat Murni Bold, Kacang Panggang, Rendah Asam</strong></div>
-              <p id="originStory" style="font-size:0.88rem;opacity:0.9;margin-bottom:14px"></p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <button type="button" class="btn btn--primary btn--sm" id="originOrderBtn">Pesan Biji Ini</button>
-                <button type="button" class="btn btn--outline btn--sm" id="originQrBtn">Halaman QR Kemasan</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 07: CERITA COFFERI, ARTIKEL & INSTAGRAM (PANEL SAND) ==================== -->
-      <section class="panel panel--sand" id="cerita" aria-labelledby="ceritaTitle">
-        <div class="panel__head">
-          <span class="secno">07</span>
-          <h2 id="ceritaTitle">Cerita CoffeRi · Brewed for the Bold</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-          <span class="hand-accent">Oleh Mario Andiko Dwi Saputra</span>
-        </div>
-
-        <div class="story-grid">
-          <div class="story-photo-frame">
-            <img src="./assets/images/kebun-empat-lawang.webp" alt="Ceri kopi matang dari kebun sendiri CoffeRi di Empat Lawang" loading="lazy" width="1280" height="661">
-            <div class="story-photo-caption">Buah ceri kopi matang dari kebun sendiri — Empat Lawang, Sumatra Selatan.</div>
-          </div>
-
-          <div>
-            <p style="margin-bottom:10px">
-              Selamat datang di dunia <strong>CoffeRi</strong>, brand kopi lokal yang lahir dari ketulusan dan kecintaan mendalam terhadap cita rasa kopi Nusantara.
-            </p>
-            <p style="margin-bottom:12px">
-              Didirikan oleh <strong>Mario Andiko Dwi Saputra</strong>, pemuda asal <strong>Bengkulu</strong>. Berbeda dengan kebanyakan kedai kopi lainnya, CoffeRi membawa kebanggaan tersendiri: produk utama yang kami sajikan adalah <strong>hasil kebun kami sendiri</strong> yang ditanam langsung di tanah kelahiran di daerah <strong>Empat Lawang, Sumatra Selatan</strong>.
-            </p>
-            <div class="pillars-grid">
-              <div class="pillar-box">
-                <strong>Karakter Kuat &amp; Bold</strong>
-                <p>Body pekat alami yang pas sebagai pembakar semangat aktivitas harian maupun teman nongkrong.</p>
-              </div>
-              <div class="pillar-box">
-                <strong>Aroma Alami &amp; Rendah Asam</strong>
-                <p>Didominasi aroma cokelat murni pegunungan Empat Lawang dengan tingkat keasaman rendah sehingga aman di lambung.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Artikel Tips Kopi -->
-        <div style="margin-top:34px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-            <h3 style="font-family:var(--display);font-weight:400;font-size:1.75rem;text-transform:uppercase">Artikel Tips Kopi</h3>
-            <span class="hand-accent">Catatan Seduh &amp; Penyimpanan</span>
-          </div>
-          <div class="articles-grid" id="articlesGrid"></div>
-        </div>
-
-        <!-- Galeri Instagram -->
-        <div style="margin-top:34px">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-            <h3 style="font-family:var(--display);font-weight:400;font-size:1.75rem;text-transform:uppercase">Galeri <span id="igHandleHeading">@cofferi.id</span></h3>
-            <a href="https://instagram.com/cofferi.id" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" id="igProfileLink">Ikuti di Instagram</a>
-          </div>
-          <div class="ig-grid" id="igGrid"></div>
-        </div>
-      </section>
-
-      <!-- ==================== BANNER MALAM HANGAT ==================== -->
-      <section class="panel panel--brown night-panel" aria-labelledby="nightTitle">
-        <div class="night-panel__inner">
-          <span class="script-accent">Hangat Hingga Larut</span>
-          <h2 id="nightTitle" style="font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,5.5vw,3.5rem);line-height:0.98;text-transform:uppercase">
-            Teman setia di setiap begadangmu
-          </h2>
-          <p style="font-size:0.96rem;opacity:0.92">
-            Lembur proyek, skripsian, atau sekadar menenangkan pikiran setelah hari panjang — seduh Robusta Empat Lawang di rumah atau pesan kopi hangat sebelum jam 22.00 WIB.
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px">
-            <a href="#menu" class="btn btn--olive">Pilih Kopi Begadangmu</a>
-            <button type="button" class="btn btn--ghost-light" id="nightReorderBtn">Pesan Lagi Terakhir</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 08: LOKASI, FASILITAS, MARKETPLACE & B2B (PANEL OLIVE) ==================== -->
-      <section class="panel panel--olive" id="lokasi" aria-labelledby="lokasiTitle">
-        <div class="panel__head">
-          <span class="secno">08</span>
-          <h2 id="lokasiTitle">Lokasi, Marketplace &amp; Layanan</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-          <span class="hand-accent">Mampir atau Pesan Online</span>
-        </div>
-
-        <div class="location-grid">
-          <div class="info-panel">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-              <span class="bubble-tag" id="locStatusBadge">Memeriksa jam WIB...</span>
-              <span style="font-size:0.8rem;font-weight:800;color:var(--olive)" id="locWibClock">WIB</span>
-            </div>
-
-            <h3 style="font-family:var(--display);font-weight:400;font-size:1.7rem;text-transform:uppercase">Kedai &amp; Roastery CoffeRi</h3>
-            <p id="locAddress" style="margin:6px 0 3px;font-weight:700"></p>
-            <p id="locHours" style="font-size:0.86rem;opacity:0.85;margin-bottom:14px"></p>
-
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
-              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" id="locMapsBtn">Petunjuk Arah (Google Maps)</a>
-              <button type="button" class="btn btn--olive btn--sm" id="openReserveBtn">Reservasi Meja / Sewa</button>
-              <button type="button" class="btn btn--outline btn--sm" id="demoQrTableBtn">Simulasi QR Meja 05</button>
-            </div>
-
-            <h4 style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--olive)">Fasilitas Kedai</h4>
-            <div class="facilities-grid" id="facilitiesGrid"></div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:16px">
-            <div class="info-panel">
-              <h3 style="font-family:var(--display);font-weight:400;font-size:1.55rem;text-transform:uppercase">Pesan Lewat Marketplace</h3>
-              <div class="marketplace-grid" id="marketplaceGrid"></div>
-            </div>
-
-            <div class="info-panel">
-              <h3 style="font-family:var(--display);font-weight:400;font-size:1.55rem;text-transform:uppercase">Pesanan Kantor, Acara &amp; Reseller</h3>
-              <p style="font-size:0.88rem;opacity:0.88;margin:6px 0 12px">
-                Butuh kopi literan rapat kantor, coffee bar acara, suplai grosir Robusta Empat Lawang, atau ingin menyampaikan laporan kendala pesanan?
-              </p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <button type="button" class="btn btn--primary btn--sm" id="openB2bBtn">Pesanan Kantor &amp; Acara</button>
-                <button type="button" class="btn btn--outline btn--sm" id="openResellerBtn">Reseller / Grosir</button>
-                <button type="button" class="btn btn--outline btn--sm" id="openComplaintBtn">Formulir Komplain</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== COFFERI CLUB · RETENSI, HADIAH, GRUP & LANGGANAN (PANEL OLIVE) ==================== -->
-      <section class="panel panel--olive" id="clubSection" aria-labelledby="clubTitle">
-        <div class="panel__head">
-          <span class="secno">★</span>
-          <h2 id="clubTitle">CoffeRi Club · Retensi &amp; Langganan</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-          <span class="hand-accent">Beli 9 Gratis 1 &amp; Kirim Rutin</span>
-        </div>
-        <p class="panel__sub">
-          Kumpulkan stempel digital beli 9 gratis 1, naik level member, bagikan kartu hadiah, pesan bareng 1 tautan, atau langganan biji kopi sangrai segar tiap 1–4 minggu.
-        </p>
-
-        <div class="club-grid">
-          <article class="club-card">
-            <span class="bubble-tag bubble-tag--olive">Stempel 9+1 &amp; Poin</span>
-            <h3>Member, Ulang Tahun &amp; Referral</h3>
-            <p>Beli 9 gratis 1 minuman, kumpulkan poin Seed → Roast → Reserve, bonus ulang tahun Rp 20.000, Happy Hour WIB, dan Ajak Teman.</p>
-            <button type="button" class="btn btn--primary btn--sm" data-open-club="member">Buka Kartu Member</button>
-          </article>
-
-          <article class="club-card">
-            <span class="bubble-tag bubble-tag--brown">Kartu Hadiah Digital</span>
-            <h3>Kirim Saldo Kopi CoffeRi</h3>
-            <p>Hadiahkan nominal Rp 50rb–300rb lengkap dengan kartu ucapan editorial &amp; tautan pribadi siap tebus di checkout.</p>
-            <button type="button" class="btn btn--olive btn--sm" data-open-club="gift">Buat / Cek Kartu Hadiah</button>
-          </article>
-
-          <article class="club-card">
-            <span class="bubble-tag bubble-tag--olive">Realtime 1 Tautan</span>
-            <h3>Pesanan Grup Kantor &amp; Teman</h3>
-            <p>Buat 1 tautan bersama — semua teman memilih racikan sendiri secara live, rekap patungan otomatis per orang, lalu checkout sekali klik.</p>
-            <button type="button" class="btn btn--primary btn--sm" data-open-club="group">Mulai Pesanan Grup</button>
-          </article>
-
-          <article class="club-card">
-            <span class="bubble-tag bubble-tag--brown">Hemat 10% · Fleksibel</span>
-            <h3>Langganan Biji Kopi 1–4 Minggu</h3>
-            <p>Fresh roast Empat Lawang &amp; Nusantara dikirim rutin sesuai jadwalmu. Bebas dilewati, dijeda, diganti biji/gilingan, atau dibatalkan kapan saja.</p>
-            <button type="button" class="btn btn--olive btn--sm" data-open-club="subs">Atur Langganan Biji</button>
-          </article>
-        </div>
-      </section>
-
-      <!-- ==================== PANEL 09: FAQ & TRANSPARANSI TAHAP (PANEL PAPER) ==================== -->
-      <section class="panel panel--paper" id="faq" aria-labelledby="faqTitle">
-        <div class="panel__head">
-          <span class="secno">09</span>
-          <h2 id="faqTitle">Tanya Jawab &amp; Tahapan Sistem</h2>
-          <span class="panel__rule" aria-hidden="true"></span>
-        </div>
-
-        <div class="faq-list" id="faqList"></div>
-
-        <div style="margin-top:28px">
-          <h3 style="font-family:var(--display);font-weight:400;font-size:1.55rem;text-transform:uppercase;margin-bottom:12px">Transparansi Tahapan Fitur CoffeRi</h3>
-          <div class="roadmap-grid">
-            <div class="roadmap-card roadmap-card--active">
-              <span class="pbadge pbadge--terlaris">Tahap 1 · Aktif Sekarang</span>
-              <h4 style="margin:10px 0 4px;font-family:var(--display);font-weight:400;font-size:1.3rem">Tanpa Server · Pesan via WA</h4>
-              <ul>
-                <li>Desain Jotun Portofolio v7 + Mode Gelap, Dari Biji ke Cangkir, &amp; kolase</li>
-                <li>Menu resmi + Robusta Empat Lawang, customizer, kuis, racikan, timer, &amp; peta QR</li>
-                <li>Keranjang persisten, voucher, ongkir zona/ekspedisi, QRIS &amp; struk WA</li>
-              </ul>
-            </div>
-            <div class="roadmap-card roadmap-card--active">
-              <span class="pbadge pbadge--terlaris">Tahap 2 · Aktif Sekarang</span>
-              <h4 style="margin:10px 0 4px;font-family:var(--display);font-weight:400;font-size:1.3rem">Supabase, Admin &amp; Midtrans</h4>
-              <ul>
-                <li>Database PostgreSQL Supabase (RLS ketat UU PDP) untuk katalog, stok &amp; harga real-time</li>
-                <li>Panel admin Pemilik &amp; Kasir (<code>admin.html</code>: notifikasi bunyi, cetak struk, habis 1-klik, ekspor Excel)</li>
-                <li>Lacak pesanan live, ulasan pembeli asli terverifikasi, login Email OTP, &amp; Midtrans Snap (server-side)</li>
-              </ul>
-            </div>
-            <div class="roadmap-card roadmap-card--active">
-              <span class="pbadge pbadge--terlaris">Tahap 3 · Aktif Sekarang</span>
-              <h4 style="margin:10px 0 4px;font-family:var(--display);font-weight:400;font-size:1.3rem">Member, Langganan &amp; 2 Bahasa</h4>
-              <ul>
-                <li>Stempel digital (beli 9 gratis 1), poin, level Seed/Roast/Reserve, Happy Hour &amp; bonus ulang tahun</li>
-                <li>Langganan biji 1–4 minggu (lewati/jeda/ganti/batal), kartu hadiah digital &amp; pesanan grup realtime</li>
-                <li>Dukungan Dwibahasa Indonesia &amp; English (<code>ID | EN</code>)</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== FOOTER (PANEL BROWN) ==================== -->
-      <footer class="panel panel--brown">
-        <div class="footer-grid">
-          <div class="footer-col">
-            <img src="./assets/images/logo-cofferi-full-light.png" alt="Logo CoffeRi — Coffee for Fellowship, Energy, and Relaxing Ideas" style="height:auto;max-width:210px;margin-bottom:12px" width="210" height="122">
-            <p id="footerAddress"></p>
-            <p id="footerHours"></p>
-            <p id="footerCertNote" style="font-size:0.76rem;opacity:0.78;margin-top:8px"></p>
-          </div>
-          <div class="footer-col">
-            <h4>Eksplorasi</h4>
-            <ul class="footer-links">
-              <li><a href="#menu">Menu CoffeRi</a></li>
-              <li><a href="#racikan">Kenali Racikanmu</a></li>
-              <li><a href="#seduh">Panduan Seduh &amp; Timer</a></li>
-              <li><a href="#nusantara">Peta Kopi Nusantara</a></li>
-              <li><a href="#faq">Tanya Jawab (FAQ)</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Layanan</h4>
-            <ul class="footer-links">
-              <li><button type="button" data-open-modal="track">Lacak Pesanan Live</button></li>
-              <li><button type="button" data-open-modal="auth">Akun &amp; Riwayat Pesanan</button></li>
-              <li><button type="button" data-open-modal="quiz">Kuis Selera Kopi</button></li>
-              <li><button type="button" data-open-modal="b2b">Pesanan Kantor &amp; Acara</button></li>
-              <li><button type="button" data-open-modal="reseller">Reseller &amp; Grosir</button></li>
-              <li><button type="button" data-open-modal="reserve">Reservasi / Sewa Tempat</button></li>
-              <li><button type="button" data-open-modal="complaint">Formulir Komplain</button></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Kontak &amp; Legal</h4>
-            <ul class="footer-links">
-              <li><a href="#" target="_blank" rel="noopener noreferrer" id="footerWaLink">WhatsApp CoffeRi</a></li>
-              <li><a href="#" target="_blank" rel="noopener noreferrer" id="footerIgLink">Instagram @cofferi.id</a></li>
-              <li><button type="button" data-open-modal="privacy">Kebijakan Privasi (UU PDP)</button></li>
-              <li><button type="button" data-open-modal="terms">Syarat Layanan</button></li>
-              <li><a href="./admin.html">Panel Admin (Pemilik &amp; Kasir)</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© <span id="footerYear">2026</span> CoffeRi — Robusta Empat Lawang Autentik. Crafted by Mario Andiko Dwi Saputra.</span>
-          <span>Palet Cat Jotun: 1875 Sense · 2149 Coffee · 8494 Organic Green.</span>
-        </div>
-      </footer>
-    </main>
-  </div>
-
-  <!-- ==================== DOCK ALAT MELAYANG (PERSIS PORTOFOLIO V7) ==================== -->
-  <div class="dock" aria-label="Alat cepat">
-    <button type="button" class="dock__btn" id="themeToggleBtn" aria-label="Ganti mode terang atau gelap" title="Mode Terang / Gelap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="themeIconSvg">
-        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-      </svg>
-    </button>
-    <button type="button" class="dock__btn" id="dockCartBtn" aria-label="Buka keranjang" title="Keranjang Belanja">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
-        <path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/>
-      </svg>
-      <span class="dock__badge" id="dockCartBadge">0</span>
-    </button>
-    <a href="#" target="_blank" rel="noopener noreferrer" class="dock__btn dock__btn--wa" id="floatingWaBtn" aria-label="Chat WhatsApp CoffeRi" title="Chat WhatsApp CoffeRi">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.6.3.7.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.3.4-.5.6-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.5 1.4 1.2 2.5 1.6 2.9 1.8.3.1.5.1.7-.1.2-.2.8-.9 1-1.3.2-.3.5-.3.8-.2.3.1 2 .9 2.3 1.1.3.2.6.3.6.4.1.2.1.9-.1 1.6z"/></svg>
-    </a>
-    <button type="button" class="dock__btn dock__btn--top" id="dockTopBtn" aria-label="Kembali ke atas" title="Ke Atas">↑</button>
-  </div>
-
-  <!-- Mobile Sticky Cart Bar -->
-  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
-    <div>
-      <strong id="mobileCartQty" style="display:block;font-size:0.84rem">0 Item di Keranjang</strong>
-      <small id="mobileCartTotal" style="font-weight:800;opacity:0.92">Rp 0</small>
+      <div class="lux-footer__bottom">
+        <span>© <span id="footerYear">2026</span> CoffeRi · Mario Andiko Dwi Saputra</span>
+        <span>Privasi data pesanan dijaga sesuai UU PDP</span>
+      </div>
     </div>
-    <button type="button" class="btn btn--olive btn--sm" id="mobileCartOpenBtn">Lihat Keranjang</button>
-  </div>
+  </footer>
 
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <!-- Mobile Sticky Cart Pill (appears ONLY when cart has items) -->
+  <button type="button" class="lux-mob-bar" id="mobCartBar" hidden aria-label="Lihat keranjang belanja">
+    <strong id="mobCartSummary">1 Item · Rp 24.000</strong>
+    <span>Lihat Keranjang →</span>
+  </button>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav" id="mobileNav" hidden>
-    <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Menu navigasi">
-      <div class="mobile-nav__head">
-        <strong style="font-family:var(--display);font-size:1.5rem">Menu CoffeRi</strong>
-        <button type="button" class="icon-btn" id="closeMobileNavBtn" aria-label="Tutup menu">✕</button>
+  <div class="lux-drawer-backdrop" id="mobileNavBackdrop" hidden>
+    <aside class="lux-drawer" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+      <div class="lux-dialog__head">
+        <h3>CoffeRi</h3>
+        <button type="button" class="lux-icon-btn" id="closeMobileNavBtn" aria-label="Tutup menu">✕</button>
       </div>
-      <nav class="mobile-nav__links" id="mobileNavLinks">
-        <a href="#beranda">Beranda <span>→</span></a>
-        <a href="#proses">Dari Biji ke Cangkir <span>→</span></a>
-        <a href="#menu">Menu &amp; Filter <span>→</span></a>
-        <a href="#racikan">Kenali Racikanmu <span>→</span></a>
-        <a href="#seduh">Panduan Seduh &amp; Timer <span>→</span></a>
-        <a href="#nusantara">Kebanggaan Nusantara <span>→</span></a>
-        <a href="#cerita">Cerita &amp; Tips Kopi <span>→</span></a>
-        <a href="#lokasi">Lokasi &amp; FAQ <span>→</span></a>
-      </nav>
-      <div style="margin-top:auto;padding-top:14px;border-top:2px solid var(--line);display:flex;flex-direction:column;gap:8px">
-        <button type="button" class="btn btn--primary" id="mobileNavClubBtn">★ Club 9+1, Hadiah, Grup &amp; Langganan</button>
-        <button type="button" class="btn btn--olive" id="mobileNavTrackBtn">Lacak Pesanan Live</button>
-        <button type="button" class="btn btn--outline" id="mobileNavAuthBtn">Masuk / Riwayat Pesanan</button>
-        <button type="button" class="btn btn--outline" id="mobileNavLangBtn">Bahasa: Indonesia (Ganti ke EN)</button>
-        <button type="button" class="btn btn--outline" id="mobileNavQuizBtn">Kuis Selera Kopi</button>
-        <button type="button" class="btn btn--outline" id="mobileNavFavBtn">Favorit Tersimpan</button>
-        <button type="button" class="btn btn--outline" id="mobileNavCartBtn">Buka Keranjang</button>
-        <a href="./admin.html" class="btn btn--outline" style="text-align:center">Panel Admin (Owner / Kasir)</a>
+      <div class="lux-dialog__body">
+        <nav class="lux-mob-links" id="mobileNavLinks">
+          <a href="#cerita">Cerita <span>→</span></a>
+          <a href="#menu">Menu <span>→</span></a>
+          <a href="#galeri">Galeri <span>→</span></a>
+          <a href="#kunjungi">Kunjungi <span>→</span></a>
+          <button type="button" id="mobTrackBtn">Lacak Pesanan <span>→</span></button>
+        </nav>
       </div>
-    </div>
-  </div>
-
-  <!-- Universal Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head">
-        <h3 id="modalTitle">Detail</h3>
-        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Tutup jendela">✕</button>
+      <div class="lux-dialog__foot">
+        <a href="./admin.html" style="font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-muted)">Panel Admin</a>
+        <a href="https://wa.me/6282282154003" target="_blank" rel="noopener noreferrer" class="lux-btn lux-btn--solid lux-btn--sm">WhatsApp</a>
       </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-foot" id="modalFoot" hidden></div>
-    </div>
-  </div>
-
-  <!-- Cart Drawer -->
-  <div class="drawer-backdrop" id="cartDrawerBackdrop" hidden>
-    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
-      <div class="modal-head">
-        <h3 id="cartDrawerTitle">Keranjang CoffeRi</h3>
-        <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Tutup keranjang">✕</button>
-      </div>
-      <div class="free-ship-banner" id="freeShipBanner"></div>
-      <div class="modal-body" id="cartDrawerBody"></div>
-      <div class="modal-foot" id="cartDrawerFoot" style="flex-direction:column;align-items:stretch"></div>
     </aside>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script type="module" src="./js/main.js?v=11"></script>
+  <!-- Slide-Over Cart Drawer -->
+  <div class="lux-drawer-backdrop" id="cartBackdrop" hidden>
+    <aside class="lux-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="lux-dialog__head">
+        <h3 id="cartTitle">Keranjang</h3>
+        <button type="button" class="lux-icon-btn" id="closeCartBtn" aria-label="Tutup keranjang">✕</button>
+      </div>
+      <div class="lux-ship-strip" id="freeShipStrip"></div>
+      <div class="lux-dialog__body" id="cartBody"></div>
+      <div class="lux-dialog__foot" id="cartFoot" style="flex-direction:column;align-items:stretch"></div>
+    </aside>
+  </div>
+
+  <!-- Universal Luxury Modal (Product Customize / Checkout / Order Tracker) -->
+  <div class="lux-backdrop" id="modalBackdrop" hidden>
+    <div class="lux-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="lux-dialog__head">
+        <h3 id="modalTitle">Detail</h3>
+        <button type="button" class="lux-icon-btn" id="closeModalBtn" aria-label="Tutup jendela">✕</button>
+      </div>
+      <div class="lux-dialog__body" id="modalBody"></div>
+      <div class="lux-dialog__foot" id="modalFoot" hidden></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/luxury-app.js?v=13"></script>
 </body>
 </html>
