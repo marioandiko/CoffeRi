@@ -24,8 +24,13 @@ const HERO_STAGE_PHOTOS = [
     caption: 'Kebun Sendiri · Empat Lawang'
   },
   {
+    src: './assets/images/menu-gula-aren.webp',
+    alt: 'Poster resmi Kopi Gula Aren CoffeRi Super Smooth',
+    caption: 'Kopi Gula Aren · Signature CoffeRi'
+  },
+  {
     src: './assets/images/prod-empat-lawang.webp',
-    alt: 'Kemasan Robusta Empat Lawang Kebun Sendiri CoffeRi 250g',
+    alt: 'Kemasan Robusta Empat Lawang Kebun Sendiri CoffeRi 250g berlogo kucing',
     caption: 'Robusta Empat Lawang · 250G'
   }
 ];

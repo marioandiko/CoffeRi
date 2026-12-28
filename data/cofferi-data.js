@@ -1,13 +1,13 @@
 /**
  * ============================================================================
  * DATA PUSAT COFFERI — ROBUSTA EMPAT LAWANG AUTENTIK (KEBUN SENDIRI)
+ * Coffee for Fellowship, Energy, and Relaxing Ideas
  * ============================================================================
- * Satu tempat untuk semua data usaha, produk, harga, voucher, zona ongkir,
- * asal kopi Nusantara, resep racikan, panduan seduh, artikel, dan FAQ.
  */
 
 export const COFFERI_CONFIG = {
   brandName: 'CoffeRi',
+  brandMeaning: 'Coffee for Fellowship, Energy, and Relaxing Ideas',
   founder: 'Mario Andiko Dwi Saputra',
   founderCity: 'Bengkulu',
   originHome: 'Empat Lawang, Sumatra Selatan',
@@ -15,15 +15,15 @@ export const COFFERI_CONFIG = {
   subTagline: 'Satu Teguk, Sejuta Cerita',
   businessType: 'Kedai Kopi & Roastery Robusta Empat Lawang (Kebun Sendiri)',
 
-  // Kontak & Media Sosial [PLACEHOLDER — ganti dengan nomor & akun resmi Anda]
-  whatsappNumber: '6281234567890',
-  whatsappDisplay: '+62 812-3456-7890 [Placeholder]',
+  // Kontak & Media Sosial Resmi CoffeRi
+  whatsappNumber: '6282282154003',
+  whatsappDisplay: '+62 822-8215-4003',
   instagramHandle: '@cofferi.id',
   instagramUrl: 'https://instagram.com/cofferi.id',
   email: 'halo@cofferi.id [Placeholder]',
 
   // Lokasi & Jam Operasional (otomatis cek status Buka/Tutup dalam WIB)
-  address: 'Jl. Kopi Nusantara No. 18, Kota Bengkulu [Placeholder — isi alamat lengkap CoffeRi]',
+  address: 'Kota Bengkulu [Placeholder — isi alamat jalan lengkap kedai CoffeRi]',
   mapsUrl: 'https://maps.google.com/?q=-3.7928,102.2608',
   hours: {
     openHour: 8,
@@ -53,21 +53,21 @@ export const COFFERI_CONFIG = {
       label: 'QRIS CoffeRi',
       image: './assets/images/qris-placeholder.svg',
       nmid: '[Isi NMID QRIS Resmi CoffeRi]',
-      note: 'Scan QRIS lalu lampirkan bukti transfer di WhatsApp. Pada Tahap 1, pembayaran diverifikasi lewat cek mutasi rekening oleh tim CoffeRi (pembayaran otomatis Midtrans/Xendit disiapkan untuk Tahap 2).'
+      note: 'Scan QRIS lalu kirim bukti transfer ke WhatsApp CoffeRi (+62 822-8215-4003). Pada Tahap 1, pembayaran diverifikasi lewat cek mutasi rekening oleh tim CoffeRi (verifikasi otomatis Midtrans/Xendit disiapkan untuk Tahap 2).'
     },
     bank: [
-      { bank: 'BCA', number: '1234 5678 90 [Placeholder]', holder: 'a.n. Mario Andiko / CoffeRi' },
-      { bank: 'BRI', number: '0987 6543 21 [Placeholder]', holder: 'a.n. Mario Andiko / CoffeRi' }
+      { bank: 'BCA', number: '[Isi No. Rekening BCA CoffeRi]', holder: 'a.n. Mario Andiko Dwi Saputra' },
+      { bank: 'BRI', number: '[Isi No. Rekening BRI CoffeRi]', holder: 'a.n. Mario Andiko Dwi Saputra' }
     ],
     ewallets: [
-      { name: 'GoPay', number: '0812-3456-7890 [Placeholder]' },
-      { name: 'OVO', number: '0812-3456-7890 [Placeholder]' },
-      { name: 'DANA', number: '0812-3456-7890 [Placeholder]' },
-      { name: 'ShopeePay', number: '0812-3456-7890 [Placeholder]' }
+      { name: 'GoPay', number: '0822-8215-4003' },
+      { name: 'OVO', number: '0822-8215-4003' },
+      { name: 'DANA', number: '0822-8215-4003' },
+      { name: 'ShopeePay', number: '0822-8215-4003' }
     ]
   },
 
-  // Voucher Aktif [PLACEHOLDER — ubah atau tambah sesuai promo]
+  // Voucher Aktif
   vouchers: [
     { code: 'COFFERI10', type: 'percent', value: 10, maxDiscount: 25000, minSpend: 50000, label: 'Diskon 10% (min. Rp 50.000, maks. Rp 25.000)' },
     { code: 'NGOPIHEMAT', type: 'fixed', value: 15000, maxDiscount: 15000, minSpend: 100000, label: 'Potongan Rp 15.000 (min. Rp 100.000)' },
@@ -90,7 +90,7 @@ export const COFFERI_CONFIG = {
     { icon: 'mosque', title: 'Mushola Nyaman', detail: 'Bersih lengkap dengan tempat wudhu' }
   ],
 
-  // Izin Usaha & Halal — Dibiarkan jujur sebagai placeholder (tidak mengarang nomor izin)
+  // Izin Usaha & Halal — Jujur sebagai placeholder sampai nomor resmi terbit
   certifications: {
     pirt: null,
     halal: null,
@@ -98,9 +98,6 @@ export const COFFERI_CONFIG = {
   }
 };
 
-/**
- * Opsi Racikan Minuman (Harga berubah otomatis)
- */
 export const COFFERI_DRINK_OPTIONS = {
   temps: [
     { id: 'dingin', label: 'Dingin (Iced)', delta: 0 },
@@ -142,9 +139,6 @@ export const COFFERI_DRINK_OPTIONS = {
   ]
 };
 
-/**
- * Opsi Gilingan Kopi Kemasan
- */
 export const COFFERI_BEAN_OPTIONS = {
   grinds: [
     { id: 'biji-utuh', label: 'Biji Utuh (Whole Bean)' },
@@ -156,9 +150,227 @@ export const COFFERI_BEAN_OPTIONS = {
 };
 
 /**
- * KATALOG PRODUK COFFERI (Menggabungkan Menu Asli config.js + Robusta Empat Lawang Kebun Sendiri + Nusantara)
+ * KATALOG PRODUK RESMI COFFERI (20 Produk — termasuk 5 Poster Menu Asli + Robusta Empat Lawang)
  */
 export const COFFERI_PRODUCTS = [
+  // ==================== MINUMAN RESMI COFFERI (POSTER ASLI KARYA MARIO!) ====================
+  {
+    id: 'kopi-gula-aren',
+    slug: 'kopi-gula-aren',
+    name: 'Kopi Gula Aren CoffeRi',
+    category: 'minuman',
+    categoryLabel: 'Minuman',
+    badge: 'Terlaris',
+    isPoster: true,
+    price: 24000,
+    origin: 'Empat Lawang',
+    originFull: 'Espresso Robusta Empat Lawang + Susu + Gula Aren Asli',
+    process: 'Super Smooth · Signature Aren',
+    roastLevel: 'Medium-Dark',
+    roastScore: 4,
+    roastDate: 'Fresh Brew Harian',
+    flavors: ['manis', 'cokelat'],
+    flavorNotes: [
+      { name: 'Gula Aren Harum', icon: 'caramel' },
+      { name: 'Super Smooth Milk', icon: 'milk' },
+      { name: 'Espresso Bold', icon: 'cocoa' }
+    ],
+    brewMethods: ['Siap Minum (Dingin / Panas)'],
+    allergens: ['Susu'],
+    stock: 50,
+    popularity: 100,
+    createdOrder: 22,
+    images: ['./assets/images/menu-gula-aren.webp', './assets/images/prod-aren-latte.webp'],
+    shortDesc: 'Signature terlaris CoffeRi: perpaduan espresso Robusta Empat Lawang kebun sendiri, susu lembut super smooth, dan sirup gula aren pekat yang pas di setiap tegukan.',
+    pairings: ['butter-croissant', 'almond-brownies'],
+    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '75%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
+    quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['manis', 'cokelat'], milk: ['ya'], strength: ['ringan', 'sedang'] }
+  },
+  {
+    id: 'cappuccino-cofferi',
+    slug: 'cappuccino-cofferi',
+    name: 'Cappuccino CoffeRi',
+    category: 'minuman',
+    categoryLabel: 'Minuman',
+    badge: 'Terlaris',
+    isPoster: true,
+    price: 23000,
+    origin: 'Empat Lawang',
+    originFull: 'Espresso Empat Lawang + Microfoam Tebal',
+    process: 'Super Smooth · 1/3 Busa Tebal',
+    roastLevel: 'Medium-Dark',
+    roastScore: 4,
+    roastDate: 'Fresh Brew Harian',
+    flavors: ['cokelat', 'manis'],
+    flavorNotes: [
+      { name: 'Foam Susu Tebal', icon: 'milk' },
+      { name: 'Cokelat & Espresso', icon: 'cocoa' }
+    ],
+    brewMethods: ['Siap Minum (Dingin / Panas)'],
+    allergens: ['Susu'],
+    stock: 44,
+    popularity: 97,
+    createdOrder: 21,
+    images: ['./assets/images/menu-cappuccino.webp', './assets/images/prod-espresso-cup.webp'],
+    shortDesc: 'Racikan klasik Cappuccino ala CoffeRi dengan karakter bold Robusta Empat Lawang yang lembut berpadu foam susu tebal bertabur cokelat.',
+    pairings: ['butter-croissant'],
+    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '50%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
+    quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['cokelat', 'manis'], milk: ['ya'], strength: ['sedang', 'kuat'] }
+  },
+  {
+    id: 'artisan-caffe-latte',
+    slug: 'artisan-caffe-latte',
+    name: 'Coffee Latte CoffeRi',
+    category: 'minuman',
+    categoryLabel: 'Minuman',
+    badge: null,
+    isPoster: true,
+    price: 24000,
+    origin: 'Empat Lawang',
+    originFull: 'Espresso Kebun Sendiri + Silky Fresh Milk',
+    process: 'Super Smooth · Creamy Latte',
+    roastLevel: 'Medium-Dark',
+    roastScore: 3,
+    roastDate: 'Fresh Brew Harian',
+    flavors: ['manis', 'kacang'],
+    flavorNotes: [
+      { name: 'Susu Creamy', icon: 'milk' },
+      { name: 'Aftertaste Halus', icon: 'nut' }
+    ],
+    brewMethods: ['Siap Minum (Dingin / Panas)'],
+    allergens: ['Susu'],
+    stock: 46,
+    popularity: 95,
+    createdOrder: 20,
+    images: ['./assets/images/menu-coffee-latte.webp', './assets/images/prod-espresso-cup.webp'],
+    shortDesc: 'Lapisan espresso dan susu creamy yang harmonis, lembut, dan cocok jadi teman santai maupun fokus kerja seharian.',
+    pairings: ['butter-croissant', 'almond-brownies'],
+    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '50%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
+    quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['manis', 'kacang'], milk: ['ya'], strength: ['ringan', 'sedang'] }
+  },
+  {
+    id: 'americano-nusantara',
+    slug: 'americano-nusantara',
+    name: 'Americano CoffeRi',
+    category: 'minuman',
+    categoryLabel: 'Minuman',
+    badge: null,
+    isPoster: true,
+    price: 18000,
+    origin: 'Empat Lawang',
+    originFull: 'Robusta Empat Lawang · Super Smooth Black',
+    process: 'Super Smooth · Espresso + Air',
+    roastLevel: 'Medium-Dark',
+    roastScore: 4,
+    roastDate: 'Fresh Brew Harian',
+    flavors: ['cokelat', 'kacang'],
+    flavorNotes: [
+      { name: 'Cokelat Alami', icon: 'cocoa' },
+      { name: 'Rendah Asam', icon: 'leaf' }
+    ],
+    brewMethods: ['Siap Minum (Dingin / Panas)'],
+    allergens: [],
+    stock: 55,
+    popularity: 93,
+    createdOrder: 19,
+    images: ['./assets/images/menu-americano.webp', './assets/images/prod-black-mug.webp'],
+    shortDesc: 'Kopi hitam jernih super smooth dengan aroma cokelat alami pegunungan Empat Lawang dan keasaman rendah sehingga aman di lambung.',
+    pairings: ['almond-brownies', 'butter-croissant'],
+    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '0%', ice: 'normal', milk: 'none', shot: 'normal', toppings: [] },
+    quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['cokelat', 'kacang'], milk: ['tidak'], strength: ['kuat', 'sedang'] }
+  },
+  {
+    id: 'matcha-latte',
+    slug: 'matcha-latte',
+    name: 'Matcha Latte CoffeRi',
+    category: 'minuman',
+    categoryLabel: 'Minuman',
+    badge: 'Baru',
+    isPoster: true,
+    price: 26000,
+    origin: 'Non-Coffee Series',
+    originFull: 'Ceremonial Matcha + Fresh / Oat Milk',
+    process: 'Whisked Matcha · Creamy',
+    roastLevel: 'Non-Kopi',
+    roastScore: 2,
+    roastDate: 'Diseduh Segar Per Pesanan',
+    flavors: ['manis', 'buah'],
+    flavorNotes: [
+      { name: 'Matcha Earthy', icon: 'leaf' },
+      { name: 'Susu Lembut', icon: 'milk' }
+    ],
+    brewMethods: ['Siap Minum (Dingin / Panas)'],
+    allergens: ['Susu'],
+    stock: 36,
+    popularity: 96,
+    createdOrder: 21,
+    images: ['./assets/images/menu-matcha-latte.webp', './assets/images/prod-matcha.webp'],
+    shortDesc: 'Favorit non-kopi CoffeRi: matcha hijau autentik berpadu susu lembut pilihanmu — bisa tambah espresso jadi Dirty Matcha atau ganti Oat Milk!',
+    pairings: ['butter-croissant', 'almond-brownies'],
+    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '50%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
+    quizProfile: { brew: ['siap-minum'], taste: ['manis', 'buah'], milk: ['ya'], strength: ['ringan', 'sedang'] }
+  },
+  {
+    id: 'espresso-cofferi',
+    slug: 'espresso-cofferi',
+    name: 'Espresso Empat Lawang',
+    category: 'minuman',
+    categoryLabel: 'Minuman',
+    badge: null,
+    price: 15000,
+    origin: 'Empat Lawang',
+    originFull: '100% Robusta Empat Lawang Kebun Sendiri',
+    process: 'Single / Double Ristretto',
+    roastLevel: 'Medium-Dark',
+    roastScore: 5,
+    roastDate: 'Fresh Brew Harian',
+    flavors: ['cokelat', 'kacang'],
+    flavorNotes: [
+      { name: 'Bold & Pekat', icon: 'cocoa' },
+      { name: 'Crema Tebal', icon: 'caramel' }
+    ],
+    brewMethods: ['Siap Minum (Panas / Dingin)'],
+    allergens: [],
+    stock: 60,
+    popularity: 91,
+    createdOrder: 14,
+    images: ['./assets/images/prod-espresso-cup.webp', './assets/images/hero-burlap-cup.webp'],
+    shortDesc: 'Inti sari Robusta Empat Lawang dengan crema tebal dan karakter cokelat pekat — pembakar semangat harian ramah di kantong.',
+    pairings: ['butter-croissant', 'almond-brownies'],
+    defaultDrink: { temp: 'panas', size: 'reguler', sugar: '0%', ice: 'tanpa', milk: 'none', shot: 'normal', toppings: [] },
+    quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['cokelat', 'kacang'], milk: ['tidak'], strength: ['kuat'] }
+  },
+  {
+    id: 'pure-matcha',
+    slug: 'pure-matcha',
+    name: 'Pure Matcha',
+    category: 'minuman',
+    categoryLabel: 'Minuman',
+    badge: 'Baru',
+    price: 22000,
+    origin: 'Non-Coffee Series',
+    originFull: 'Ceremonial Grade Matcha Whisked Fresh',
+    process: 'Hand-Whisked Pure Green Tea',
+    roastLevel: 'Non-Kopi',
+    roastScore: 2,
+    roastDate: 'Diseduh Segar Per Pesanan',
+    flavors: ['buah', 'manis'],
+    flavorNotes: [
+      { name: 'Umami Teh Hijau', icon: 'leaf' },
+      { name: 'Segar & Tenang', icon: 'flower' }
+    ],
+    brewMethods: ['Siap Minum (Dingin / Panas)'],
+    allergens: [],
+    stock: 30,
+    popularity: 86,
+    createdOrder: 18,
+    images: ['./assets/images/prod-matcha.webp', './assets/images/menu-matcha-latte.webp'],
+    shortDesc: 'Matcha murni tanpa susu untuk rasa teh hijau yang jernih, segar, dan menenangkan pikiran saat mencari ide.',
+    pairings: ['butter-croissant'],
+    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '25%', ice: 'normal', milk: 'none', shot: 'normal', toppings: [] },
+    quizProfile: { brew: ['siap-minum', 'cold-brew'], taste: ['buah', 'manis'], milk: ['tidak'], strength: ['ringan'] }
+  },
+
   // ==================== KOPI KEMASAN (KEBUN SENDIRI & NUSANTARA) ====================
   {
     id: 'robusta-empat-lawang',
@@ -176,7 +388,7 @@ export const COFFERI_PRODUCTS = [
     ],
     origin: 'Empat Lawang',
     originFull: 'Kebun Sendiri CoffeRi · Empat Lawang, Sumatra Selatan (950 mdpl)',
-    process: 'Petik Merah · Natural Kebun Sendiri',
+    process: 'Petik Merah · Kebun Sendiri',
     roastLevel: 'Medium-Dark',
     roastScore: 4,
     roastDate: '26 Des 2026',
@@ -189,8 +401,8 @@ export const COFFERI_PRODUCTS = [
     brewMethods: ['Tubruk', 'Espresso', 'Moka Pot', 'Kopi Susu'],
     allergens: [],
     stock: 36,
-    popularity: 100,
-    createdOrder: 20,
+    popularity: 99,
+    createdOrder: 23,
     images: ['./assets/images/prod-empat-lawang.webp', './assets/images/kebun-empat-lawang.webp', './assets/images/stage-roast.webp'],
     shortDesc: 'Kebanggaan utama CoffeRi hasil panen kebun sendiri di Empat Lawang, Sumatra Selatan. Body pekat, aroma cokelat alami, dan rendah asam sehingga aman di lambung.',
     pairings: ['butter-croissant', 'moka-pot-matte'],
@@ -225,7 +437,7 @@ export const COFFERI_PRODUCTS = [
     brewMethods: ['Espresso', 'Moka Pot', 'Tubruk', 'Kopi Susu'],
     allergens: [],
     stock: 24,
-    popularity: 95,
+    popularity: 94,
     createdOrder: 12,
     images: ['./assets/images/prod-gayo.webp', './assets/images/stage-roast.webp', './assets/images/nusantara-farm.webp'],
     shortDesc: 'Body penuh dengan manis cokelat hitam dan sentuhan rempah khas Gayo. Sangat serasi untuk espresso maupun kopi susu.',
@@ -260,7 +472,7 @@ export const COFFERI_PRODUCTS = [
     brewMethods: ['V60', 'Tubruk', 'Cold Brew', 'Espresso'],
     allergens: [],
     stock: 11,
-    popularity: 91,
+    popularity: 90,
     createdOrder: 15,
     images: ['./assets/images/prod-kepahiang.webp', './assets/images/kebun-empat-lawang.webp', './assets/images/nusantara-farm.webp'],
     shortDesc: 'Kebanggaan pegunungan Bengkulu dengan proses Red Honey yang menghadirkan manis gula aren alami dan body lembut.',
@@ -295,7 +507,7 @@ export const COFFERI_PRODUCTS = [
     brewMethods: ['V60', 'French Press', 'Tubruk'],
     allergens: [],
     stock: 18,
-    popularity: 89,
+    popularity: 88,
     createdOrder: 9,
     images: ['./assets/images/prod-toraja.webp', './assets/images/stage-grind.webp', './assets/images/nusantara-farm.webp'],
     shortDesc: 'Rasa bersih dan seimbang dengan karakter kacang panggang, kakao, serta aftertaste manis yang bertahan lama.',
@@ -330,7 +542,7 @@ export const COFFERI_PRODUCTS = [
     brewMethods: ['V60', 'Cold Brew', 'Japanese Iced'],
     allergens: [],
     stock: 15,
-    popularity: 88,
+    popularity: 87,
     createdOrder: 16,
     images: ['./assets/images/prod-kintamani.webp', './assets/images/stage-roast.webp', './assets/images/nusantara-farm.webp'],
     shortDesc: 'Segar dari kebun tumpang sari jeruk di lereng Gunung Batur. Ringan, harum bunga, dan cerah seperti teh buah.',
@@ -398,193 +610,11 @@ export const COFFERI_PRODUCTS = [
     brewMethods: ['V60', 'Cold Brew'],
     allergens: [],
     stock: 0,
-    popularity: 92,
+    popularity: 82,
     createdOrder: 11,
     images: ['./assets/images/prod-gayo.webp', './assets/images/stage-roast.webp'],
     shortDesc: 'Edisi panen terbatas dengan fermentasi alami. Stok batch ini telah habis — nantikan panen berikutnya.',
     pairings: ['v60-dripper-kit']
-  },
-
-  // ==================== MINUMAN RESMI COFFERI (HARGA DARI WEB LAMA + CUSTOMIZER) ====================
-  {
-    id: 'espresso-cofferi',
-    slug: 'espresso-cofferi',
-    name: 'Espresso Empat Lawang',
-    category: 'minuman',
-    categoryLabel: 'Minuman',
-    badge: 'Terlaris',
-    price: 15000,
-    origin: 'Empat Lawang',
-    originFull: '100% Robusta Empat Lawang Kebun Sendiri',
-    process: 'Single / Double Ristretto',
-    roastLevel: 'Medium-Dark',
-    roastScore: 5,
-    roastDate: 'Fresh Brew Harian',
-    flavors: ['cokelat', 'kacang'],
-    flavorNotes: [
-      { name: 'Bold & Pekat', icon: 'cocoa' },
-      { name: 'Crema Tebal', icon: 'caramel' }
-    ],
-    brewMethods: ['Siap Minum (Panas / Dingin)'],
-    allergens: [],
-    stock: 60,
-    popularity: 94,
-    createdOrder: 14,
-    images: ['./assets/images/prod-espresso-cup.webp', './assets/images/hero-burlap-cup.webp'],
-    shortDesc: 'Inti sari Robusta Empat Lawang dengan crema tebal dan karakter cokelat pekat — pembakar semangat harian yang ramah di kantong.',
-    pairings: ['butter-croissant', 'almond-brownies'],
-    defaultDrink: { temp: 'panas', size: 'reguler', sugar: '0%', ice: 'tanpa', milk: 'none', shot: 'normal', toppings: [] },
-    quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['cokelat', 'kacang'], milk: ['tidak'], strength: ['kuat'] }
-  },
-  {
-    id: 'americano-nusantara',
-    slug: 'americano-nusantara',
-    name: 'Americano CoffeRi',
-    category: 'minuman',
-    categoryLabel: 'Minuman',
-    badge: null,
-    price: 18000,
-    origin: 'Empat Lawang',
-    originFull: 'Robusta Empat Lawang / Single Origin',
-    process: 'Espresso + Air Mineral',
-    roastLevel: 'Medium-Dark',
-    roastScore: 4,
-    roastDate: 'Fresh Brew Harian',
-    flavors: ['cokelat', 'kacang'],
-    flavorNotes: [
-      { name: 'Cokelat Alami', icon: 'cocoa' },
-      { name: 'Rendah Asam', icon: 'leaf' }
-    ],
-    brewMethods: ['Siap Minum (Panas / Dingin)'],
-    allergens: [],
-    stock: 55,
-    popularity: 90,
-    createdOrder: 13,
-    images: ['./assets/images/prod-black-mug.webp', './assets/images/prod-espresso-cup.webp'],
-    shortDesc: 'Kopi hitam jernih bertenaga dengan aroma cokelat alami pegunungan Empat Lawang dan tingkat keasaman rendah yang nyaman di lambung.',
-    pairings: ['almond-brownies', 'butter-croissant'],
-    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '0%', ice: 'normal', milk: 'none', shot: 'normal', toppings: [] },
-    quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['cokelat', 'kacang'], milk: ['tidak'], strength: ['kuat', 'sedang'] }
-  },
-  {
-    id: 'cappuccino-cofferi',
-    slug: 'cappuccino-cofferi',
-    name: 'Cappuccino CoffeRi',
-    category: 'minuman',
-    categoryLabel: 'Minuman',
-    badge: 'Terlaris',
-    price: 23000,
-    origin: 'Empat Lawang',
-    originFull: 'Espresso Empat Lawang + Microfoam Susu',
-    process: '1/3 Espresso · 1/3 Susu · 1/3 Busa',
-    roastLevel: 'Medium-Dark',
-    roastScore: 4,
-    roastDate: 'Fresh Brew Harian',
-    flavors: ['cokelat', 'manis'],
-    flavorNotes: [
-      { name: 'Busa Tebal Lembut', icon: 'milk' },
-      { name: 'Kopi Tegas', icon: 'cocoa' }
-    ],
-    brewMethods: ['Siap Minum (Panas / Dingin)'],
-    allergens: ['Susu'],
-    stock: 42,
-    popularity: 96,
-    createdOrder: 17,
-    images: ['./assets/images/prod-espresso-cup.webp', './assets/images/prod-aren-latte.webp'],
-    shortDesc: 'Keseimbangan klasik antara espresso bold khas CoffeRi dengan lapisan microfoam susu tebal yang lembut di setiap tegukan.',
-    pairings: ['butter-croissant'],
-    defaultDrink: { temp: 'panas', size: 'reguler', sugar: '50%', ice: 'tanpa', milk: 'fresh', shot: 'normal', toppings: [] },
-    quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['cokelat', 'manis'], milk: ['ya'], strength: ['sedang', 'kuat'] }
-  },
-  {
-    id: 'artisan-caffe-latte',
-    slug: 'artisan-caffe-latte',
-    name: 'Caffè Latte & Gula Aren',
-    category: 'minuman',
-    categoryLabel: 'Minuman',
-    badge: 'Terlaris',
-    price: 24000,
-    origin: 'Empat Lawang',
-    originFull: 'House Blend Empat Lawang & Gayo',
-    process: 'Espresso + Silky Milk (Opsional Aren)',
-    roastLevel: 'Medium-Dark',
-    roastScore: 4,
-    roastDate: 'Fresh Brew Harian',
-    flavors: ['manis', 'cokelat'],
-    flavorNotes: [
-      { name: 'Susu Creamy', icon: 'milk' },
-      { name: 'Manis Karamel', icon: 'caramel' }
-    ],
-    brewMethods: ['Siap Minum (Panas / Dingin)'],
-    allergens: ['Susu'],
-    stock: 48,
-    popularity: 98,
-    createdOrder: 18,
-    images: ['./assets/images/prod-aren-latte.webp', './assets/images/prod-espresso-cup.webp'],
-    shortDesc: 'Menu paling disukai di CoffeRi: susu lembut menyatu dengan espresso kebun sendiri. Bebas atur gula 0–100%, es, Oat Milk, hingga extra shot.',
-    pairings: ['butter-croissant', 'almond-brownies'],
-    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '75%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
-    quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['manis', 'cokelat'], milk: ['ya'], strength: ['ringan', 'sedang'] }
-  },
-  {
-    id: 'pure-matcha',
-    slug: 'pure-matcha',
-    name: 'Pure Matcha',
-    category: 'minuman',
-    categoryLabel: 'Minuman',
-    badge: 'Baru',
-    price: 22000,
-    origin: 'Non-Coffee Series',
-    originFull: 'Ceremonial Grade Matcha Whisked Fresh',
-    process: 'Hand-Whisked Pure Green Tea',
-    roastLevel: 'Non-Kopi',
-    roastScore: 2,
-    roastDate: 'Diseduh Segar Per Pesanan',
-    flavors: ['manis', 'buah'],
-    flavorNotes: [
-      { name: 'Umami Teh Hijau', icon: 'leaf' },
-      { name: 'Segar & Tenang', icon: 'flower' }
-    ],
-    brewMethods: ['Siap Minum (Panas / Dingin)'],
-    allergens: [],
-    stock: 30,
-    popularity: 86,
-    createdOrder: 19,
-    images: ['./assets/images/prod-matcha.webp', './assets/images/kebun-empat-lawang.webp'],
-    shortDesc: 'Pilihan non-kopi murni dari bubuk matcha berkualitas tanpa campuran susu: wangi teh hijau alami, jernih, dan menyegarkan fokus.',
-    pairings: ['butter-croissant'],
-    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '25%', ice: 'normal', milk: 'none', shot: 'normal', toppings: [] },
-    quizProfile: { brew: ['siap-minum', 'cold-brew'], taste: ['buah', 'manis'], milk: ['tidak'], strength: ['ringan'] }
-  },
-  {
-    id: 'matcha-latte',
-    slug: 'matcha-latte',
-    name: 'Matcha Latte',
-    category: 'minuman',
-    categoryLabel: 'Minuman',
-    badge: 'Baru',
-    price: 26000,
-    origin: 'Non-Coffee Series',
-    originFull: 'Ceremonial Matcha + Fresh / Oat Milk',
-    process: 'Whisked Matcha + Creamy Milk',
-    roastLevel: 'Non-Kopi',
-    roastScore: 2,
-    roastDate: 'Diseduh Segar Per Pesanan',
-    flavors: ['manis', 'kacang'],
-    flavorNotes: [
-      { name: 'Matcha Earthy', icon: 'leaf' },
-      { name: 'Susu Lembut', icon: 'milk' }
-    ],
-    brewMethods: ['Siap Minum (Panas / Dingin)'],
-    allergens: ['Susu'],
-    stock: 32,
-    popularity: 92,
-    createdOrder: 19,
-    images: ['./assets/images/prod-matcha.webp', './assets/images/prod-aren-latte.webp'],
-    shortDesc: 'Perpaduan matcha wangi berwarna hijau zaitun alami dengan susu creamy pilihanmu (bisa diganti Oat Milk atau ditambah espresso jadi Dirty Matcha!).',
-    pairings: ['butter-croissant', 'almond-brownies'],
-    defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '50%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
-    quizProfile: { brew: ['siap-minum'], taste: ['manis', 'kacang'], milk: ['ya'], strength: ['ringan', 'sedang'] }
   },
 
   // ==================== CAMILAN ====================
@@ -610,11 +640,11 @@ export const COFFERI_PRODUCTS = [
     brewMethods: ['Nikmat dicelup Cappuccino / Latte'],
     allergens: ['Gluten', 'Susu'],
     stock: 14,
-    popularity: 90,
+    popularity: 89,
     createdOrder: 6,
     images: ['./assets/images/prod-croissant.webp', './assets/images/prod-v60-croissant.webp'],
-    shortDesc: 'Pastry renyah berlapis dengan aroma mentega murni yang pas dipadukan dengan Cappuccino atau Matcha Latte.',
-    pairings: ['cappuccino-cofferi', 'matcha-latte']
+    shortDesc: 'Pastry renyah berlapis dengan aroma mentega murni yang pas dipadukan dengan Cappuccino, Kopi Gula Aren, atau Matcha Latte.',
+    pairings: ['kopi-gula-aren', 'matcha-latte']
   },
   {
     id: 'almond-brownies',
@@ -727,7 +757,7 @@ export const COFFERI_PRODUCTS = [
     brewMethods: ['Bebas pilih gilingan'],
     allergens: [],
     stock: 16,
-    popularity: 97,
+    popularity: 95,
     createdOrder: 15,
     images: ['./assets/images/prod-sampler-3.webp', './assets/images/prod-empat-lawang.webp', './assets/images/prod-gayo.webp'],
     shortDesc: 'Cicipi Robusta Empat Lawang kebun sendiri bersama Gayo & Bali Kintamani ukuran 100g dalam satu paket hemat.',
@@ -757,17 +787,14 @@ export const COFFERI_PRODUCTS = [
     brewMethods: ['Langsung seduh di rumah atau kantor'],
     allergens: [],
     stock: 8,
-    popularity: 90,
-    createdOrder: 18,
+    popularity: 88,
+    createdOrder: 17,
     images: ['./assets/images/prod-bundle-brew.webp', './assets/images/prod-empat-lawang.webp', './assets/images/prod-moka-gear.webp'],
     shortDesc: 'Paket kado sekaligus starter kit seduh rumahan: kopi kebun sendiri 250g + alat seduh lengkap dengan kartu ucapan CoffeRi.',
     pairings: ['almond-brownies']
   }
 ];
 
-/**
- * KENALI RACIKANMU — 6 Racikan Klasik Cangkir Kaca Tampak Samping
- */
 export const COFFERI_RECIPES = [
   {
     id: 'espresso',
@@ -785,7 +812,7 @@ export const COFFERI_RECIPES = [
   {
     id: 'americano',
     name: 'Americano',
-    tagline: 'Kopi hitam bersih, rendah asam, dan segar',
+    tagline: 'Kopi hitam bersih, rendah asam, dan super smooth',
     ratio: '1 bagian Espresso : 3 bagian Air',
     strength: 'Bold & Nyaman di Lambung · Rp 18.000',
     linkedProductId: 'americano-nusantara',
@@ -811,7 +838,7 @@ export const COFFERI_RECIPES = [
   },
   {
     id: 'latte',
-    name: 'Caffè Latte',
+    name: 'Coffee Latte',
     tagline: 'Creamy, lembut, dan ramah dinikmati kapan saja',
     ratio: '1/4 Espresso · 3/4 Susu Steamed · Tipis Foam',
     strength: 'Lembut & Creamy · Rp 24.000',
@@ -829,7 +856,7 @@ export const COFFERI_RECIPES = [
     tagline: 'Susu hangat “ditandai” espresso di tengahnya',
     ratio: 'Susu Steamed + Espresso Mengapung + Foam',
     strength: 'Halus & Berlapis · Rp 24.000',
-    linkedProductId: 'artisan-caffe-latte',
+    linkedProductId: 'kopi-gula-aren',
     description: 'Kebalikan dari Latte: susu dituang lebih dulu lalu espresso dituang perlahan dari atas menciptakan gradasi tiga lapis cantik.',
     layers: [
       { label: 'Susu Steamed Hangat', color: '#EAE2D3', pct: 44 },
@@ -843,7 +870,7 @@ export const COFFERI_RECIPES = [
     tagline: 'Pelukan manis cokelat hitam & espresso',
     ratio: 'Cokelat + Espresso + Susu + Busa Susu',
     strength: 'Manis & Kaya Rasa · Rp 26.000',
-    linkedProductId: 'artisan-caffe-latte',
+    linkedProductId: 'kopi-gula-aren',
     description: 'Pilihan favorit pecinta cokelat: saus dark cocoa menyatu dengan espresso Empat Lawang dan susu hangat.',
     layers: [
       { label: 'Saus Dark Chocolate', color: '#2F211E', pct: 18 },
@@ -854,9 +881,6 @@ export const COFFERI_RECIPES = [
   }
 ];
 
-/**
- * PANDUAN SEDUH & TIMER INTERAKTIF
- */
 export const COFFERI_BREW_GUIDES = [
   {
     id: 'tubruk',
@@ -928,9 +952,6 @@ export const COFFERI_BREW_GUIDES = [
   }
 ];
 
-/**
- * KEBANGGAAN NUSANTARA — Peta Asal Kopi Indonesia (Empat Lawang Kebun Sendiri sebagai #1!)
- */
 export const COFFERI_ORIGINS = [
   {
     id: 'empat-lawang',
@@ -1012,9 +1033,6 @@ export const COFFERI_ORIGINS = [
   }
 ];
 
-/**
- * KUIS SELERA: "Kopi Apa yang Kamu Banget?"
- */
 export const COFFERI_QUIZ = [
   {
     id: 'brew',
@@ -1032,7 +1050,7 @@ export const COFFERI_QUIZ = [
     options: [
       { value: 'cokelat', title: 'Cokelat Pekat & Bold', desc: 'Kaya, hangat, ciri khas Robusta Empat Lawang & Gayo' },
       { value: 'kacang', title: 'Kacang Panggang & Seimbang', desc: 'Gurih lembut, rendah asam, nyaman di perut' },
-      { value: 'manis', title: 'Manis Creamy / Matcha / Aren', desc: 'Comforting, manis pas, mudah dinikmati semua kalangan' },
+      { value: 'manis', title: 'Manis Gula Aren / Latte / Matcha', desc: 'Comforting, super smooth, mudah dinikmati semua kalangan' },
       { value: 'buah', title: 'Segar Buah & Teh Hijau', desc: 'Ringan seperti sitrus Bali atau Pure Matcha' }
     ]
   },
@@ -1040,7 +1058,7 @@ export const COFFERI_QUIZ = [
     id: 'milk',
     question: 'Suka pakai susu atau murni tanpa susu?',
     options: [
-      { value: 'ya', title: 'Pakai Susu / Creamy', desc: 'Cappuccino, Latte, atau Matcha Latte' },
+      { value: 'ya', title: 'Pakai Susu / Creamy', desc: 'Kopi Gula Aren, Cappuccino, Coffee Latte, atau Matcha Latte' },
       { value: 'tidak', title: 'Murni Tanpa Susu', desc: 'Espresso, Americano, Pure Matcha, atau kopi hitam' },
       { value: 'bebas', title: 'Dua-duanya Suka!', desc: 'Tergantung suasana hati dan jam ngopi' }
     ]
@@ -1057,34 +1075,31 @@ export const COFFERI_QUIZ = [
 ];
 
 /**
- * KOLASE FOTO BERJALAN (2 BARIS ALA PORTOFOLIO V7)
+ * KOLASE 2 BARIS — MENAMPILKAN 5 POSTER RESMI COFFERI + KEBUN + KEMASAN!
  */
 export const COFFERI_COLLAGE = {
   row1: [
-    './assets/images/kebun-empat-lawang.webp',
+    './assets/images/menu-gula-aren.webp',
     './assets/images/prod-empat-lawang.webp',
-    './assets/images/prod-aren-latte.webp',
+    './assets/images/menu-cappuccino.webp',
+    './assets/images/kebun-empat-lawang.webp',
+    './assets/images/menu-matcha-latte.webp',
     './assets/images/hero-burlap-cup.webp',
-    './assets/images/prod-matcha.webp',
-    './assets/images/story-roastery.webp',
-    './assets/images/prod-v60-croissant.webp',
-    './assets/images/prod-gayo.webp'
+    './assets/images/menu-coffee-latte.webp',
+    './assets/images/menu-americano.webp'
   ],
   row2: [
+    './assets/images/story-roastery.webp',
     './assets/images/prod-sampler-3.webp',
     './assets/images/stage-roast.webp',
     './assets/images/stage-grind.webp',
-    './assets/images/prod-toraja.webp',
+    './assets/images/prod-gayo.webp',
     './assets/images/nusantara-farm.webp',
-    './assets/images/prod-kintamani.webp',
     './assets/images/night-banner.webp',
     './assets/images/prod-bundle-brew.webp'
   ]
 };
 
-/**
- * ARTIKEL TIPS KOPI
- */
 export const COFFERI_ARTICLES = [
   {
     id: 'kenapa-empat-lawang',
@@ -1127,25 +1142,19 @@ export const COFFERI_ARTICLES = [
   }
 ];
 
-/**
- * GALERI INSTAGRAM
- */
 export const COFFERI_IG_GALLERY = [
-  { image: './assets/images/kebun-empat-lawang.webp', caption: 'Panen petik merah langsung dari kebun sendiri CoffeRi di Empat Lawang, Sumatra Selatan.' },
-  { image: './assets/images/prod-empat-lawang.webp', caption: 'Robusta Empat Lawang 250g — bold, cokelat alami, rendah asam.' },
-  { image: './assets/images/prod-matcha.webp', caption: 'Matcha Latte & Pure Matcha segar buat kamu pencinta teh hijau.' },
-  { image: './assets/images/prod-aren-latte.webp', caption: 'Latte creamy CoffeRi — bebas atur gula, es, susu, dan extra shot.' },
-  { image: './assets/images/story-roastery.webp', caption: 'Sangrai batch kecil mingguan menjaga dedikasi rasa dari kebun sendiri.' },
-  { image: './assets/images/night-banner.webp', caption: 'Teman setia di setiap begadangmu — seduhan hangat sampai jam 22.00 WIB.' }
+  { image: './assets/images/menu-gula-aren.webp', caption: 'Kopi Gula Aren CoffeRi — super smooth, manis aren pas, espresso Empat Lawang tetap terasa.' },
+  { image: './assets/images/menu-cappuccino.webp', caption: 'Cappuccino CoffeRi dengan microfoam tebal dan karakter cokelat alami.' },
+  { image: './assets/images/menu-matcha-latte.webp', caption: 'Matcha Latte CoffeRi — hijau earthy segar berpadu susu creamy.' },
+  { image: './assets/images/menu-coffee-latte.webp', caption: 'Coffee Latte CoffeRi — teman akrab untuk fellowship, energy, and relaxing ideas.' },
+  { image: './assets/images/menu-americano.webp', caption: 'Americano CoffeRi — kopi hitam super smooth rendah asam.' },
+  { image: './assets/images/kebun-empat-lawang.webp', caption: 'Panen petik merah langsung dari kebun sendiri di Empat Lawang, Sumatra Selatan.' }
 ];
 
-/**
- * TANYA JAWAB (FAQ)
- */
 export const COFFERI_FAQ = [
   {
-    q: 'Apa yang membedakan kopi CoffeRi dari kedai lain?',
-    a: 'Biji utama kami adalah Robusta Empat Lawang autentik hasil kebun sendiri di Sumatra Selatan, didirikan oleh Mario Andiko Dwi Saputra (Bengkulu). Selain itu kami juga mengurasi single-origin Nusantara pilihan dan menu non-kopi seperti Pure Matcha & Matcha Latte.'
+    q: 'Apa arti nama CoffeRi dan apa keunggulannya?',
+    a: 'CoffeRi adalah singkatan dari "Coffee for Fellowship, Energy, and Relaxing Ideas". Didirikan oleh Mario Andiko Dwi Saputra (Bengkulu), biji kopi utama kami adalah Robusta Empat Lawang autentik hasil kebun sendiri di Sumatra Selatan yang bold, wangi cokelat alami, dan rendah asam.'
   },
   {
     q: 'Bagaimana sistem pengiriman untuk minuman dan kopi kemasan?',
@@ -1161,6 +1170,6 @@ export const COFFERI_FAQ = [
   },
   {
     q: 'Bagaimana aturan tukar atau retur jika pesanan rusak / salah racikan?',
-    a: 'Hubungi kami maksimal 2 jam (minuman) atau 2×24 jam (ekspedisi) disertai foto/video lewat Formulir Komplain atau WhatsApp. Pesanan salah/rusak akan kami ganti baru tanpa biaya tambahan.'
+    a: 'Hubungi WhatsApp CoffeRi (+62 822-8215-4003) maksimal 2 jam (minuman) atau 2×24 jam (ekspedisi) disertai foto/video. Pesanan salah/rusak akan kami ganti baru tanpa biaya tambahan.'
   }
 ];

@@ -1,18 +1,18 @@
 {
-  "name": "CoffeRi — Satu Teguk, Sejuta Cerita",
+  "name": "CoffeRi — Coffee for Fellowship, Energy, and Relaxing Ideas",
   "short_name": "CoffeRi",
-  "description": "Specialty coffee roastery & kedai kopi Nusantara. Pesan biji kopi pilihan, minuman racikan, panduan seduh, dan kuis selera kopi.",
+  "description": "Robusta Empat Lawang Autentik hasil kebun sendiri — kopi kemasan, minuman kopi & matcha, panduan seduh, dan pesan cepat via WhatsApp.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#2B1710",
+  "background_color": "#CFC5B4",
   "theme_color": "#514240",
   "lang": "id-ID",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./assets/icons/icon-cofferi.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./assets/icons/favicon-cofferi.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

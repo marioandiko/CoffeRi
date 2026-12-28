@@ -8,7 +8,7 @@
 
 import { store, showToast } from './store.js';
 import { initPreloader, initHero, initThemeToggle, initScrollAnimations } from './animations.js';
-import { initCatalog, setCatalogModalController, openBeanQrPage } from './catalog.js';
+import { initCatalog, setCatalogModalController, openBeanQrPage, openFavoritesModal } from './catalog.js';
 import {
   initKenaliRacikan,
   initBrewGuide,
@@ -120,6 +120,10 @@ document.querySelectorAll('#mobileNavLinks a').forEach((a) => {
 document.getElementById('mobileNavQuizBtn')?.addEventListener('click', () => {
   closeMobileNav();
   openTasteQuiz();
+});
+document.getElementById('mobileNavFavBtn')?.addEventListener('click', () => {
+  closeMobileNav();
+  openFavoritesModal();
 });
 document.getElementById('mobileNavCartBtn')?.addEventListener('click', () => {
   closeMobileNav();

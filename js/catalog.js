@@ -90,8 +90,8 @@ function renderProductCard(product, { compact = false } = {}) {
 
   return `
     <article class="pcard" data-product-id="${product.id}">
-      <div class="pcard__media" data-action="detail" data-id="${product.id}" role="button" tabindex="0" aria-label="Lihat detail ${product.name}">
-        <img src="${product.images[0]}" alt="${product.name} — ${product.originFull}" loading="lazy" width="600" height="450">
+      <div class="pcard__media ${product.isPoster ? 'pcard__media--poster' : ''}" data-action="detail" data-id="${product.id}" role="button" tabindex="0" aria-label="Lihat detail ${product.name}">
+        <img src="${product.images[0]}" alt="${product.name} — ${product.originFull}" loading="lazy" width="600" height="750">
         <div class="pcard__badges">
           ${product.badge ? `<span class="pbadge ${badgeClass(product.badge)}">${product.badge}</span>` : ''}
         </div>
@@ -176,12 +176,12 @@ function getFilteredProducts() {
 }
 
 export function renderCatalog() {
-  // Featured strip (3 andalan utama: Robusta Empat Lawang Kebun Sendiri, Latte, Matcha Latte)
+  // Featured strip (3 andalan utama: Kopi Gula Aren poster, Robusta Empat Lawang Kebun Sendiri, Matcha Latte poster)
   const featuredEl = document.getElementById('featuredGrid');
   if (featuredEl) {
     const featured = [
+      getProductById('kopi-gula-aren'),
       getProductById('robusta-empat-lawang'),
-      getProductById('artisan-caffe-latte'),
       getProductById('matcha-latte')
     ].filter(Boolean);
     featuredEl.innerHTML = featured.map((p) => renderProductCard(p, { compact: true })).join('');
@@ -486,7 +486,7 @@ export function openProductDetail(productId) {
     const bodyHtml = `
       <div class="pd-grid">
         <div>
-          <img class="pd-main-img" src="${p.images[state.imgIdx]}" alt="${p.name}">
+          <img class="pd-main-img ${p.isPoster && state.imgIdx === 0 ? 'pd-main-img--poster' : ''}" src="${p.images[state.imgIdx]}" alt="${p.name}">
           ${thumbsHtml}
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
             <button type="button" class="btn btn--outline btn--sm" id="pdFavBtn">

@@ -14,10 +14,10 @@
   <meta property="og:image" content="./assets/images/kebun-empat-lawang.webp">
   <meta property="og:locale" content="id_ID">
 
-  <!-- PWA & Icon -->
+  <!-- PWA & Icon (Logo Kucing Resmi CoffeRi) -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon-cofferi.svg">
-  <link rel="apple-touch-icon" href="./assets/icons/icon-cofferi.svg">
+  <link rel="icon" type="image/png" href="./assets/icons/favicon-cofferi.png">
+  <link rel="apple-touch-icon" href="./assets/icons/favicon-cofferi.png">
 
   <!-- Preload Hero Image -->
   <link rel="preload" as="image" href="./assets/images/hero-burlap-cup.webp" fetchpriority="high">
@@ -30,10 +30,10 @@
   <!-- Instant Dark Mode restore (persis kode Portofolio v7) -->
   <script>try{if(localStorage.getItem('cofferi_tema')==='gelap')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 
-  <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/base.css">
-  <link rel="stylesheet" href="./css/sections.css">
-  <link rel="stylesheet" href="./css/modals.css">
+  <link rel="stylesheet" href="./css/tokens.css?v=5">
+  <link rel="stylesheet" href="./css/base.css?v=5">
+  <link rel="stylesheet" href="./css/sections.css?v=5">
+  <link rel="stylesheet" href="./css/modals.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -82,8 +82,8 @@
         <path d="M22 36 H86 L80 94 C79 102 72 106 64 106 H44 C36 106 29 102 28 94 Z" stroke="#514240" stroke-width="4" fill="none"/>
         <path d="M85 48 H96 C103 48 107 54 107 62 C107 71 102 77 94 77 H82" stroke="#514240" stroke-width="4" fill="none" stroke-linecap="round"/>
       </svg>
-      <img src="./assets/images/logo-cofferi-dark.png" alt="Logo CoffeRi" class="brand-logo-img brand-logo--dark" width="140" height="33">
-      <img src="./assets/images/logo-cofferi-light.png" alt="Logo CoffeRi" class="brand-logo-img brand-logo--light" width="140" height="33">
+      <img src="./assets/images/logo-cofferi-full-dark.png" alt="Logo CoffeRi — Coffee for Fellowship, Energy, and Relaxing Ideas" class="brand-logo-img brand-logo--dark" style="height:auto;max-width:210px" width="210" height="122">
+      <img src="./assets/images/logo-cofferi-full-light.png" alt="Logo CoffeRi — Coffee for Fellowship, Energy, and Relaxing Ideas" class="brand-logo-img brand-logo--light" style="height:auto;max-width:210px" width="210" height="122">
       <div class="preloader__pct" id="preloaderPct">0%</div>
       <div class="preloader__bar" aria-hidden="true"><div class="preloader__bar-fill" id="preloaderBarFill"></div></div>
       <button type="button" class="btn btn--outline btn--sm" id="preloaderSkip">Lewati</button>
@@ -104,8 +104,8 @@
       <p class="topbar__label topbar__label--left">Robusta Empat Lawang<br>Kebun Sendiri</p>
       <div class="topbar__mid">
         <a href="#beranda" aria-label="Beranda CoffeRi">
-          <img src="./assets/images/logo-cofferi-dark.png" alt="Logo CoffeRi" class="brand-logo-img brand-logo--dark" width="136" height="32">
-          <img src="./assets/images/logo-cofferi-light.png" alt="Logo CoffeRi" class="brand-logo-img brand-logo--light" width="136" height="32">
+          <img src="./assets/images/logo-cofferi-cat-dark.png" alt="Logo Kucing CoffeRi" class="brand-logo-img brand-logo--dark" style="height:48px" width="100" height="48">
+          <img src="./assets/images/logo-cofferi-cat-light.png" alt="Logo Kucing CoffeRi" class="brand-logo-img brand-logo--light" style="height:48px" width="100" height="48">
         </a>
       </div>
       <p class="topbar__label topbar__label--right">Satu Teguk,<br>Sejuta Cerita</p>
@@ -165,12 +165,16 @@
       </div>
     </div>
 
-    <!-- ==================== JUDUL BESAR (.title — PERSIS PORTOFOLIO V7) ==================== -->
+    <!-- ==================== JUDUL BESAR (.title — PERSIS PORTOFOLIO V7 + LOGO KUCING COFFERI) ==================== -->
     <section class="title" aria-labelledby="judul">
       <span class="title__circle" aria-hidden="true"></span>
       <span class="title__burst" aria-hidden="true"><svg width="46" height="46"><use href="#ico-bean"/></svg></span>
-      <h1 id="judul">Coffe<span>Ri</span></h1>
-      <p class="tags">Robusta Empat Lawang <i>•</i> Kebun Sendiri <i>•</i> Roastery &amp; Kedai</p>
+      <div class="title__emblem">
+        <img src="./assets/images/logo-cofferi-cat-dark.png" alt="Logo Resmi Kucing CoffeRi" class="brand-logo--dark" width="190" height="104">
+        <img src="./assets/images/logo-cofferi-cat-light.png" alt="Logo Resmi Kucing CoffeRi" class="brand-logo--light" width="190" height="104">
+      </div>
+      <h1 id="judul" class="sr-only">CoffeRi</h1>
+      <p class="tags">Coffee for Fellowship, Energy, and Relaxing Ideas</p>
     </section>
 
     <!-- ==================== MAIN CONTENT ==================== -->
@@ -233,7 +237,8 @@
               <div class="stage__dots" id="heroDots">
                 <button type="button" class="stage__dot is-active" data-slide="0">Cangkir</button>
                 <button type="button" class="stage__dot" data-slide="1">Kebun</button>
-                <button type="button" class="stage__dot" data-slide="2">Kemasan</button>
+                <button type="button" class="stage__dot" data-slide="2">Gula Aren</button>
+                <button type="button" class="stage__dot" data-slide="3">Kemasan</button>
               </div>
               <div style="display:flex;gap:6px">
                 <button type="button" class="icon-btn" id="heroPrevBtn" aria-label="Foto sebelumnya">←</button>
@@ -245,7 +250,7 @@
 
         <ul class="stats" aria-label="Ringkasan CoffeRi">
           <li><b>100%</b><span>Kebun sendiri<br>Empat Lawang</span></li>
-          <li><b>19</b><span>Pilihan kopi,<br>matcha &amp; alat</span></li>
+          <li><b>20</b><span>Pilihan kopi,<br>matcha &amp; alat</span></li>
           <li><b>6</b><span>Dataran tinggi<br>Nusantara</span></li>
           <li><b>0</b><span>Wajib daftar<br>pesan via WA</span></li>
         </ul>
@@ -745,7 +750,7 @@
       <footer class="panel panel--brown">
         <div class="footer-grid">
           <div class="footer-col">
-            <img src="./assets/images/logo-cofferi-light.png" alt="Logo CoffeRi" style="height:34px;width:auto;margin-bottom:10px" width="144" height="34">
+            <img src="./assets/images/logo-cofferi-full-light.png" alt="Logo CoffeRi — Coffee for Fellowship, Energy, and Relaxing Ideas" style="height:auto;max-width:210px;margin-bottom:12px" width="210" height="122">
             <p id="footerAddress"></p>
             <p id="footerHours"></p>
             <p id="footerCertNote" style="font-size:0.76rem;opacity:0.78;margin-top:8px"></p>
@@ -838,6 +843,7 @@
       </nav>
       <div style="margin-top:auto;padding-top:14px;border-top:2px solid var(--line);display:flex;flex-direction:column;gap:8px">
         <button type="button" class="btn btn--primary" id="mobileNavQuizBtn">Kuis Selera Kopi</button>
+        <button type="button" class="btn btn--olive" id="mobileNavFavBtn">Favorit Tersimpan</button>
         <button type="button" class="btn btn--outline" id="mobileNavCartBtn">Buka Keranjang</button>
       </div>
     </div>
@@ -870,6 +876,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/main.js?v=5"></script>
 </body>
 </html>

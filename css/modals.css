@@ -34,6 +34,7 @@
 .pd-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
 @media (min-width: 760px) { .pd-grid { grid-template-columns: 0.92fr 1.08fr; } }
 .pd-main-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px; border: 2.5px solid var(--brown); background: var(--sand-soft); }
+.pd-main-img--poster { aspect-ratio: 3 / 4; max-height: 460px; object-fit: contain; background: #261813; }
 .pd-thumbs { display: flex; gap: 8px; margin-top: 10px; }
 .pd-thumb { width: 60px; height: 60px; padding: 0; border-radius: 10px; border: 2.5px solid var(--line); overflow: hidden; cursor: pointer; background: var(--sand-soft); }
 .pd-thumb.is-active { border-color: var(--brown); box-shadow: 2px 2px 0 var(--olive); }

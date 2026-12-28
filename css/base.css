@@ -248,13 +248,17 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   width: auto;
   max-width: none;
 }
-@media (max-width: 420px) {
+@media (max-width: 440px) {
   .sticky-nav {
     padding: 6px 8px;
     gap: 6px;
   }
-  .sticky-nav__right { gap: 4px; }
-  .nav-cart-btn { padding: 0 10px; }
+  .sticky-nav__brand-mob img {
+    height: 18px !important;
+  }
+  .sticky-nav__right { gap: 5px; }
+  .nav-fav-btn { display: none; }
+  .nav-cart-btn { padding: 0 11px; }
 }
 @media (min-width: 960px) {
   .sticky-nav__brand-mob { display: none; }
@@ -807,7 +811,7 @@ body.has-mobile-cart .dock {
     display: none;
   }
   body.has-mobile-cart .dock {
-    bottom: 78px;
+    bottom: 90px;
   }
 }
 
