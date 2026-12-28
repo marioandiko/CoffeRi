@@ -1,7 +1,7 @@
 /**
  * ============================================================================
- * COFFERI — QUIET LUXURY APPLICATION ENGINE
- * - Ringkas, cepat, elegan, tanpa clutter fitur opsional
+ * COFFERI — DARK ESPRESSO LUXURY ENGINE
+ * - 3D Dark-Studio Hero Switcher (01 / 02 / 03 + circular cup thumbnails)
  * - Terhubung penuh ke Supabase Live Catalog, create-order & Lacak Pesanan
  * - Checkout 1 halaman tanpa login -> tersimpan ke Panel Admin & kirim ke WA
  * ============================================================================
@@ -22,6 +22,36 @@ import {
 
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let activeCategory = 'semua';
+
+const HERO_SLIDES = [
+  {
+    eyebrow: 'Robusta Empat Lawang',
+    line1: 'Satu',
+    line2: 'Teguk,',
+    line3: 'Sejuta Cerita.',
+    desc: 'Dipetik dari kebun sendiri di Empat Lawang, disangrai presisi untuk cita rasa kopi yang lebih kaya, lembut, dan berkesan.',
+    ctaLabel: 'Pesan Kopi',
+    productId: 'cappuccino-cofferi'
+  },
+  {
+    eyebrow: 'Single Estate Roastery',
+    line1: 'Biji',
+    line2: 'Pilihan',
+    line3: 'Empat Lawang.',
+    desc: 'Robusta petik merah dari kebun keluarga sendiri. Aroma cokelat pekat, body penuh, rendah asam — segar dalam kemasan matte CoffeRi.',
+    ctaLabel: 'Pesan Biji Kopi',
+    productId: 'robusta-empat-lawang'
+  },
+  {
+    eyebrow: 'Signature Gula Aren',
+    line1: 'Dingin',
+    line2: 'Lembut',
+    line3: 'Gula Aren.',
+    desc: 'Perpaduan espresso bold Robusta Empat Lawang, susu super smooth, dan sirup gula aren asli — favorit pelanggan setiap hari.',
+    ctaLabel: 'Racik Gula Aren',
+    productId: 'kopi-gula-aren'
+  }
+];
 
 function esc(str) {
   return String(str ?? '')
@@ -69,19 +99,79 @@ function initPreloader() {
   skip?.addEventListener('click', dismiss);
 
   const start = performance.now();
-  const dur = 950;
+  const dur = 850;
   function tick(now) {
     if (done) return;
     const p = Math.min(1, (now - start) / dur);
     if (fill) fill.style.width = `${Math.round(p * 100)}%`;
     if (p < 1) requestAnimationFrame(tick);
-    else setTimeout(dismiss, 140);
+    else setTimeout(dismiss, 120);
   }
   requestAnimationFrame(tick);
-  setTimeout(dismiss, 1600);
+  setTimeout(dismiss, 1400);
 }
 
-/* ==================== THEME TOGGLE (LIGHT JOTUN SENSE <-> DARK ESPRESSO) ==================== */
+/* ==================== 3D HERO STAGE SWITCHER (01 / 02 / 03) ==================== */
+let activeHeroIdx = 0;
+
+function initHeroStage() {
+  const slides = Array.from(document.querySelectorAll('.lux-hero__slide'));
+  const nums = Array.from(document.querySelectorAll('.lux-rail-num'));
+  const thumbs = Array.from(document.querySelectorAll('.lux-rail-thumb'));
+  const ey = document.getElementById('heroEyebrow');
+  const l1 = document.getElementById('heroLine1');
+  const l2 = document.getElementById('heroLine2');
+  const l3 = document.getElementById('heroLine3');
+  const desc = document.getElementById('heroDesc');
+  const cta = document.getElementById('heroOrderCta');
+
+  let autoTimer = null;
+
+  function selectSlide(idx) {
+    activeHeroIdx = ((idx % HERO_SLIDES.length) + HERO_SLIDES.length) % HERO_SLIDES.length;
+    const meta = HERO_SLIDES[activeHeroIdx];
+
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === activeHeroIdx));
+    nums.forEach((n, i) => {
+      const on = i === activeHeroIdx;
+      n.classList.toggle('is-active', on);
+      n.setAttribute('aria-selected', String(on));
+    });
+    thumbs.forEach((t, i) => t.classList.toggle('is-active', i === activeHeroIdx));
+
+    if (ey) ey.textContent = meta.eyebrow;
+    if (l1) l1.textContent = meta.line1;
+    if (l2) l2.textContent = meta.line2;
+    if (l3) l3.textContent = meta.line3;
+    if (desc) desc.textContent = meta.desc;
+    if (cta) cta.innerHTML = `${esc(meta.ctaLabel)} <span aria-hidden="true">→</span>`;
+  }
+
+  function resetAuto() {
+    if (prefersReduced) return;
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = setInterval(() => selectSlide(activeHeroIdx + 1), 6800);
+  }
+
+  document.querySelectorAll('[data-hero-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectSlide(Number(btn.dataset.heroIdx || 0));
+      resetAuto();
+    });
+  });
+
+  cta?.addEventListener('click', () => {
+    const pid = HERO_SLIDES[activeHeroIdx]?.productId;
+    const found = COFFERI_PRODUCTS.find((p) => p.id === pid);
+    if (found) openProductModal(found.id);
+    else document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  selectSlide(0);
+  resetAuto();
+}
+
+/* ==================== THEME TOGGLE (DEFAULT DARK ESPRESSO <-> LIGHT JOTUN SENSE) ==================== */
 function initTheme() {
   const btn = document.getElementById('themeToggleBtn');
   const icon = document.getElementById('themeIconSvg');
@@ -91,32 +181,46 @@ function initTheme() {
   const moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
 
   const paint = () => {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    icon.innerHTML = dark ? sun : moon;
-    btn.setAttribute('aria-pressed', String(dark));
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    icon.innerHTML = isLight ? moon : sun;
+    btn.setAttribute('aria-pressed', String(isLight));
   };
   paint();
 
   btn.addEventListener('click', () => {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (dark) {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) {
       document.documentElement.removeAttribute('data-theme');
-      try { localStorage.setItem('cofferi_tema', 'terang'); } catch {}
+      try { localStorage.setItem('cofferi_tema_lux', 'gelap'); } catch {}
     } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      try { localStorage.setItem('cofferi_tema', 'gelap'); } catch {}
+      document.documentElement.setAttribute('data-theme', 'light');
+      try { localStorage.setItem('cofferi_tema_lux', 'terang'); } catch {}
     }
     paint();
   });
 }
 
-/* ==================== SCROLL PROGRESS & SILKY REVEALS ==================== */
+/* ==================== SCROLL PROGRESS, HEADER STATE & REVEALS ==================== */
 function initMotion() {
   const bar = document.getElementById('scrollProgress');
+  const header = document.getElementById('siteHeader');
+  const navLinks = Array.from(document.querySelectorAll('#mainNav a'));
+  const sections = ['beranda', 'menu', 'cerita', 'kunjungi']
+    .map((id) => ({ id, el: document.getElementById(id) }))
+    .filter((s) => s.el);
+
   window.addEventListener('scroll', () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
     if (bar) bar.style.transform = `scaleX(${ratio})`;
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 40);
+
+    const probe = window.scrollY + 220;
+    let cur = 'beranda';
+    for (const s of sections) {
+      if (s.el.offsetTop <= probe) cur = s.id;
+    }
+    navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${cur}`));
   }, { passive: true });
 
   const reveals = document.querySelectorAll('.reveal');
@@ -131,7 +235,7 @@ function initMotion() {
         io.unobserve(en.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   reveals.forEach((r) => io.observe(r));
 }
 
@@ -306,7 +410,7 @@ function renderCatalog() {
           <p class="lux-card__notes">${esc(notes)}</p>
           <div class="lux-card__foot">
             <span class="lux-card__price">${prefix}${formatRp(displayPrice)}</span>
-            <span class="lux-card__action">${soldOut ? 'Stok Habis' : (p.category === 'minuman' ? 'Racik +' : 'Pesan +')}</span>
+            <span class="lux-card__cta">${soldOut ? 'Habis' : (p.category === 'minuman' ? 'Racik +' : 'Pesan +')}</span>
           </div>
         </div>
       </article>
@@ -330,7 +434,7 @@ function renderLookbook() {
   wrap.innerHTML = posters.map((p) => `
     <button type="button" class="lux-poster-card" data-pid="${esc(p.id)}">
       <div class="lux-poster-card__img">
-        <img src="${esc(p.images?.[0] || '')}" alt="${esc(p.name)}" loading="lazy" width="360" height="480">
+        <img src="${esc(p.images?.[0] || '')}" alt="${esc(p.name)}" loading="lazy" width="360" height="508">
       </div>
       <div class="lux-poster-card__meta">
         <strong>${esc(p.name.replace(/\s+CoffeRi$/i, ''))}</strong>
@@ -370,14 +474,12 @@ function openProductModal(productId) {
 
   const st = {
     qty: 1,
-    // Drink options
     temp: p.defaultDrink?.temp || 'dingin',
     size: p.defaultDrink?.size || 'reguler',
     sugar: p.defaultDrink?.sugar || '75%',
     ice: p.defaultDrink?.ice || 'normal',
     milk: p.defaultDrink?.milk || 'fresh',
     shot: p.defaultDrink?.shot || 'normal',
-    // Bean options
     packIdx: 0,
     grind: 'biji-utuh'
   };
@@ -492,9 +594,7 @@ function openProductModal(productId) {
 
     const bodyHtml = `
       <div class="lux-pd">
-        <div>
-          <img src="${esc(img)}" alt="${esc(p.name)}" class="lux-pd__img">
-        </div>
+        <div><img src="${esc(img)}" alt="${esc(p.name)}" class="lux-pd__img"></div>
         <div>
           <span class="lux-eyebrow">${esc(p.origin || p.categoryLabel)}</span>
           <p class="lux-pd__desc">${esc(p.shortDesc)}</p>
@@ -515,7 +615,7 @@ function openProductModal(productId) {
         <span id="pdQtyVal">${st.qty}</span>
         <button type="button" id="pdQtyPlus" aria-label="Tambah">+</button>
       </div>
-      <button type="button" class="lux-btn lux-btn--solid" id="pdAddBtn" ${soldOut ? 'disabled' : ''}>
+      <button type="button" class="lux-btn lux-btn--pill" id="pdAddBtn" ${soldOut ? 'disabled' : ''}>
         ${soldOut ? 'Stok Sedang Habis' : `Tambah ke Keranjang · ${formatRp(subtotal)}`}
       </button>
     `;
@@ -533,14 +633,8 @@ function openProductModal(productId) {
             paint();
           });
         });
-        fEl.querySelector('#pdQtyMinus')?.addEventListener('click', () => {
-          st.qty = Math.max(1, st.qty - 1);
-          paint();
-        });
-        fEl.querySelector('#pdQtyPlus')?.addEventListener('click', () => {
-          st.qty = Math.min(20, st.qty + 1);
-          paint();
-        });
+        fEl.querySelector('#pdQtyMinus')?.addEventListener('click', () => { st.qty = Math.max(1, st.qty - 1); paint(); });
+        fEl.querySelector('#pdQtyPlus')?.addEventListener('click', () => { st.qty = Math.min(20, st.qty + 1); paint(); });
         fEl.querySelector('#pdAddBtn')?.addEventListener('click', () => {
           if (soldOut) return;
           const v = buildVariantInfo();
@@ -586,9 +680,7 @@ function syncCartIndicators(eventName) {
     mobSum.textContent = `${count} Item · ${formatRp(subtotal)}`;
   }
 
-  if (cartBackdrop && !cartBackdrop.hidden) {
-    renderCart();
-  }
+  if (cartBackdrop && !cartBackdrop.hidden) renderCart();
 }
 
 function renderCart() {
@@ -612,12 +704,12 @@ function renderCart() {
   if (!store.cart.length) {
     body.innerHTML = `
       <div style="text-align:center;padding:48px 16px">
-        <p style="font-family:var(--serif);font-size:1.55rem">Keranjang masih kosong.</p>
+        <p style="font-family:var(--display);font-size:1.35rem;font-weight:500">Keranjang masih kosong.</p>
         <p style="margin-top:8px;font-size:0.86rem;color:var(--ink-muted)">Silakan pilih minuman atau biji kopi favorit Anda dari Menu Pilihan CoffeRi.</p>
-        ${store.lastOrder?.items?.length ? '<button type="button" class="lux-btn lux-btn--outline lux-btn--sm" id="reorderLastBtn" style="margin-top:20px">Pesan Ulang Terakhir</button>' : ''}
+        ${store.lastOrder?.items?.length ? '<button type="button" class="lux-btn lux-btn--ghost lux-btn--sm" id="reorderLastBtn" style="margin-top:20px">Pesan Ulang Terakhir</button>' : ''}
       </div>
     `;
-    foot.innerHTML = `<button type="button" class="lux-btn lux-btn--solid" id="cartExploreBtn">Lihat Menu Pilihan</button>`;
+    foot.innerHTML = `<button type="button" class="lux-btn lux-btn--pill" id="cartExploreBtn">Lihat Menu Pilihan</button>`;
     body.querySelector('#reorderLastBtn')?.addEventListener('click', () => {
       if (store.reorderLast()) showToast('Pesanan terakhir dimuat kembali.');
     });
@@ -652,7 +744,7 @@ function renderCart() {
       <span>Subtotal</span>
       <strong style="font-size:1.05rem">${formatRp(subtotal)}</strong>
     </div>
-    <button type="button" class="lux-btn lux-btn--solid" id="goCheckoutBtn">Lanjut ke Checkout →</button>
+    <button type="button" class="lux-btn lux-btn--pill" id="goCheckoutBtn">Lanjut ke Checkout →</button>
   `;
 
   body.querySelectorAll('[data-qty-uid]').forEach((b) => {
@@ -723,7 +815,7 @@ function openCheckoutModal() {
           : `<div class="lux-pay-box">Bayar langsung di kasir atau saat pesanan diterima.</div>`;
 
     const bodyHtml = `
-      ${!status.isOpen ? `<div class="lux-alert">${status.isTempClosed ? 'Kedai sedang tutup sementara.' : `Di luar jam buka WIB — pesanan akan dijadwalkan untuk pukul ${String(status.openH).padStart(2, '0')}.00 WIB berikutnya.`}</div>` : ''}
+      ${!status.isOpen ? `<div class="lux-alert">${status.isTempClosed ? 'Kedai sedang tutup sementara.' : `Di luar jam buka WIB — pesanan dijadwalkan untuk pukul ${String(status.openH).padStart(2, '0')}.00 WIB berikutnya.`}</div>` : ''}
       <div class="lux-chk-grid">
         <div>
           <div class="lux-field">
@@ -791,9 +883,9 @@ function openCheckoutModal() {
 
             <div style="display:flex;gap:8px;margin:16px 0 8px">
               <input type="text" id="chkVoucher" class="lux-input" style="min-height:42px" value="${esc(st.voucherInput)}" placeholder="Kode voucher (opsional)">
-              <button type="button" class="lux-btn lux-btn--outline lux-btn--sm" id="applyVoucherBtn">Pakai</button>
+              <button type="button" class="lux-btn lux-btn--ghost lux-btn--sm" id="applyVoucherBtn">Pakai</button>
             </div>
-            ${st.voucherMsg ? `<p style="font-size:0.78rem;color:var(--olive);margin-bottom:12px">${esc(st.voucherMsg)}</p>` : ''}
+            ${st.voucherMsg ? `<p style="font-size:0.78rem;color:var(--bronze);margin-bottom:12px">${esc(st.voucherMsg)}</p>` : ''}
 
             <div class="lux-summary__row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--hairline)">
               <span>Subtotal</span><strong>${formatRp(subtotal)}</strong>
@@ -806,7 +898,7 @@ function openCheckoutModal() {
               <span>Total</span><strong>${formatRp(grandTotal)}</strong>
             </div>
             <p style="margin-top:12px;font-size:0.74rem;color:var(--ink-muted)">
-              Tanpa wajib daftar akun. Rincian pesanan otomatis tercatat di sistem CoffeRi dan terbuka di WhatsApp kami.
+              Tanpa wajib daftar akun. Pesanan otomatis tercatat di sistem CoffeRi dan terbuka di WhatsApp kami.
             </p>
           </div>
         </div>
@@ -814,8 +906,8 @@ function openCheckoutModal() {
     `;
 
     const footHtml = `
-      <button type="button" class="lux-btn lux-btn--outline lux-btn--sm" id="chkBackBtn">← Keranjang</button>
-      <button type="button" class="lux-btn lux-btn--solid" id="chkSubmitBtn" ${ship.blocked || status.isTempClosed ? 'disabled' : ''}>
+      <button type="button" class="lux-btn lux-btn--ghost lux-btn--sm" id="chkBackBtn">← Keranjang</button>
+      <button type="button" class="lux-btn lux-btn--pill" id="chkSubmitBtn" ${ship.blocked || status.isTempClosed ? 'disabled' : ''}>
         ${status.isTempClosed ? 'Kedai Tutup Sementara' : `Kirim Pesanan · ${formatRp(grandTotal)}`}
       </button>
     `;
@@ -933,13 +1025,13 @@ function openCheckoutModal() {
             bodyHtml: `
               <div style="text-align:center;padding:12px 0">
                 <span class="lux-eyebrow" style="justify-content:center">Terima Kasih</span>
-                <h4 style="font-family:var(--serif);font-size:2rem;font-weight:400;margin-top:12px">${esc(orderNumber)}</h4>
-                <p style="margin-top:10px;font-size:0.9rem;color:var(--ink-soft)">
+                <h4 style="font-family:var(--display);font-size:1.85rem;font-weight:500;margin-top:12px">${esc(orderNumber)}</h4>
+                <p style="margin-top:10px;font-size:0.88rem;color:var(--ink-soft)">
                   Pesanan Anda telah dicatat. Lanjutkan konfirmasi di WhatsApp CoffeRi agar barista kami langsung menyiapkannya.
                 </p>
                 <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
-                  <a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="lux-btn lux-btn--solid">Buka WhatsApp CoffeRi →</a>
-                  <button type="button" class="lux-btn lux-btn--outline lux-btn--sm" id="doneTrackBtn">Lacak Status Pesanan</button>
+                  <a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="lux-btn lux-btn--pill">Buka WhatsApp CoffeRi →</a>
+                  <button type="button" class="lux-btn lux-btn--ghost lux-btn--sm" id="doneTrackBtn">Lacak Status Pesanan</button>
                 </div>
               </div>
             `,
@@ -957,7 +1049,7 @@ function openCheckoutModal() {
   paint();
 }
 
-/* ==================== DISCREET LIVE ORDER TRACKER (FOOTER / ?lacak=) ==================== */
+/* ==================== DISCREET LIVE ORDER TRACKER ==================== */
 const STATUS_LABELS = {
   pending_payment: 'Menunggu Pembayaran',
   diterima: 'Pesanan Diterima',
@@ -975,7 +1067,7 @@ function openTrackerModal(prefillNo = '', prefillWa4 = '') {
 
   function paint() {
     const bodyHtml = `
-      <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:18px">
+      <p style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:18px">
         Masukkan Nomor Pesanan dan 4 digit terakhir nomor WhatsApp Anda untuk melihat status pesanan secara langsung.
       </p>
       <form id="trackForm" style="display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:end">
@@ -987,7 +1079,7 @@ function openTrackerModal(prefillNo = '', prefillWa4 = '') {
           <label for="trWa4">4 Digit WA</label>
           <input type="tel" id="trWa4" class="lux-input" maxlength="4" value="${esc(wa4)}" placeholder="4003" required>
         </div>
-        <button type="submit" class="lux-btn lux-btn--solid" style="grid-column:1 / -1">Periksa Status</button>
+        <button type="submit" class="lux-btn lux-btn--pill" style="grid-column:1 / -1">Periksa Status</button>
       </form>
       ${errorMsg ? `<div class="lux-alert lux-alert--danger" style="margin-top:16px">${esc(errorMsg)}</div>` : ''}
       ${result ? `
@@ -1045,6 +1137,7 @@ function handleUrlParams() {
 /* ==================== BOOTSTRAP ==================== */
 function boot() {
   initPreloader();
+  initHeroStage();
   initTheme();
   initMotion();
   initMenuTabs();
@@ -1071,7 +1164,7 @@ function boot() {
 
   handleUrlParams();
 
-  // Live Supabase sync (keeps prices, stock, 1-click sold-out & hours synced with admin.html!)
+  // Live Supabase sync (prices, stock, 1-click sold-out & hours stay synced with admin.html!)
   syncCatalogFromSupabase((kind) => {
     if (kind === 'products') { renderCatalog(); renderLookbook(); }
     if (kind === 'settings') syncStoreStatusUI();

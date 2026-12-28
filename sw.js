@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cofferi-v13';
+const CACHE_NAME = 'cofferi-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -15,8 +15,12 @@ const CORE_ASSETS = [
   './js/luxury-app.js',
   './js/admin.js',
   './assets/icons/favicon-cofferi.png',
-  './assets/images/logo-cofferi-dark.png',
-  './assets/images/logo-cofferi-light.png',
+  './assets/images/hero-dark-1.webp',
+  './assets/images/hero-dark-2.webp',
+  './assets/images/hero-dark-3.webp',
+  './assets/images/hero-thumb-1.webp',
+  './assets/images/hero-thumb-2.webp',
+  './assets/images/hero-thumb-3.webp',
   './assets/images/qris-placeholder.svg'
 ];
 
