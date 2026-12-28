@@ -1,0 +1,19 @@
+{
+  "name": "CoffeRi — Satu Teguk, Sejuta Cerita",
+  "short_name": "CoffeRi",
+  "description": "Specialty coffee roastery & kedai kopi Nusantara. Pesan biji kopi pilihan, minuman racikan, panduan seduh, dan kuis selera kopi.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#2B1710",
+  "theme_color": "#514240",
+  "lang": "id-ID",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-cofferi.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+/* ============================================================================
+   COFFERI × PORTOFOLIO V7 DESIGN TOKENS
+   Persis menggunakan palet cat Jotun dari kode Portofolio v7:
+   - --sand      : #CFC5B4 (latar polkadot luar & panel hangat)
+   - --paper     : #F1ECE2 (kertas bingkai utama .wrap — turunan terang 1875 Sense)
+   - --sand-soft : #E3DBCC (Jotun 1875 Sense #E6DFCE)
+   - --brown     : #514240 (Jotun 2149 Coffee — tinta utama, border, panel gelap)
+   - --olive     : #646556 (Jotun 8494 Organic Green — panel hijau, tag, panggung)
+   - Termasuk Mode Gelap (:root[data-theme="dark"]) persis extra.css Portofolio v7!
+   ============================================================================ */
+
+:root {
+  --sand: #CFC5B4;
+  --brown: #514240;
+  --olive: #646556;
+  --paper: #F1ECE2;
+  --sand-soft: #E3DBCC;
+  --line: rgba(81, 66, 64, 0.3);
+  --shadow-color: #514240;
+  --accent-warm: #C7822B; /* sentuhan karamel hangat lembut untuk meteran/ikon rasa */
+
+  /* Tipografi: memadukan Anton/Bebas Neue (judul), Figtree/Barlow (isi), Caveat Brush & Allura (aksen) */
+  --display: 'Anton', 'Bebas Neue', Impact, 'Arial Narrow Bold', sans-serif;
+  --body: 'Figtree', 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hand: 'Caveat Brush', cursive;
+  --script: 'Allura', cursive;
+
+  --r-xl: 36px;
+  --r-lg: 28px;
+  --r-md: 18px;
+  --r-sm: 12px;
+  --r-pill: 999px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Mode Gelap — kontras tinggi persis karakter Portofolio v7 */
+:root[data-theme="dark"] {
+  --paper: #1d1817;
+  --sand: #2b2220;
+  --sand-soft: #382d2a;
+  --brown: #f5ecdf;
+  --olive: #a8aa94;
+  --line: rgba(245, 236, 223, 0.34);
+  --shadow-color: #0e0b0a;
+  --accent-warm: #E2A34C;
+  color-scheme: dark;
+}
+
+/* Transisi latar halus; warna teks berubah instan agar kontras selalu 100% tajam */
+html.is-themeing,
+html.is-themeing body,
+html.is-themeing .wrap,
+html.is-themeing .panel {
+  transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}

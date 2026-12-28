@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" fill="none" role="img" aria-label="Placeholder QRIS CoffeRi">
+  <rect width="360" height="440" rx="22" fill="#F1ECE2" stroke="#514240" stroke-width="4"/>
+  <path d="M4 22 C4 12 12 4 22 4 H338 C348 4 356 12 356 22 V74 H4 Z" fill="#514240"/>
+  <path d="M292 4 H338 C348 4 356 12 356 22 V68 Z" fill="#646556"/>
+  <text x="26" y="42" fill="#F1ECE2" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="1.4">QRIS · CoffeRi</text>
+  <text x="26" y="61" fill="#CFC5B4" font-family="sans-serif" font-weight="700" font-size="11">PLACEHOLDER — GANTI DENGAN QRIS ASLI ANDA</text>
+
+  <rect x="65" y="102" width="230" height="230" rx="16" fill="#FFFFFF" stroke="#514240" stroke-width="3" stroke-dasharray="8 6"/>
+  <rect x="85" y="122" width="44" height="44" rx="6" stroke="#514240" stroke-width="5"/>
+  <rect x="97" y="134" width="20" height="20" rx="3" fill="#514240"/>
+  <rect x="231" y="122" width="44" height="44" rx="6" stroke="#514240" stroke-width="5"/>
+  <rect x="243" y="134" width="20" height="20" rx="3" fill="#514240"/>
+  <rect x="85" y="268" width="44" height="44" rx="6" stroke="#514240" stroke-width="5"/>
+  <rect x="97" y="280" width="20" height="20" rx="3" fill="#514240"/>
+
+  <rect x="102" y="182" width="156" height="72" rx="12" fill="#CFC5B4" stroke="#514240" stroke-width="2.5"/>
+  <text x="180" y="210" text-anchor="middle" fill="#514240" font-family="sans-serif" font-weight="800" font-size="14">GAMBAR QRIS</text>
+  <text x="180" y="229" text-anchor="middle" fill="#514240" font-family="sans-serif" font-weight="700" font-size="12">CoffeRi [Placeholder]</text>
+  <text x="180" y="246" text-anchor="middle" fill="#646556" font-family="sans-serif" font-weight="700" font-size="10">Unggah QRIS resmi di data</text>
+
+  <text x="180" y="366" text-anchor="middle" fill="#514240" font-family="sans-serif" font-weight="800" font-size="14">NMID: [ISI NMID QRIS COFFERI]</text>
+  <text x="180" y="388" text-anchor="middle" fill="#514240" font-family="sans-serif" font-weight="600" font-size="11.5">Ganti path gambar di data/cofferi-data.js</text>
+  <text x="180" y="408" text-anchor="middle" fill="#646556" font-family="sans-serif" font-weight="700" font-size="11">Tahap 1: Verifikasi mutasi manual via WhatsApp</text>
+</svg>
