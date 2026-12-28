@@ -147,3 +147,161 @@
 .qr-badge-card { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; }
 @media (min-width: 640px) { .qr-badge-card { grid-template-columns: 175px 1fr; } }
 .qr-visual-box { background: #fff; padding: 12px; border-radius: 14px; border: 3px solid var(--brown); text-align: center; color: #514240; }
+
+
+/* ==================== TAHAP 2: TRACKER, VERIFIED REVIEWS, AUTH & TEMP CLOSED ==================== */
+.temp-closed-banner {
+  background: #8e3326;
+  color: #F1ECE2;
+  border: 2.5px solid var(--brown);
+  border-radius: var(--r-md);
+  padding: 11px 16px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nav-tahap2-btn {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 2px solid var(--brown);
+  background: var(--sand-soft);
+  color: var(--brown);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s, color 0.16s;
+}
+.nav-tahap2-btn:hover {
+  background: var(--brown);
+  color: var(--paper);
+}
+@media (min-width: 720px) {
+  .nav-tahap2-btn { display: inline-flex; }
+}
+
+.tracker-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: end;
+}
+@media (min-width: 540px) {
+  .tracker-form { grid-template-columns: 1fr 140px auto; }
+}
+.tracker-card {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 2.5px solid var(--brown);
+  background: var(--sand-soft);
+}
+.tracker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tracker-steps {
+  list-style: none;
+  margin: 16px 0 6px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.tracker-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  opacity: 0.45;
+}
+.tracker-step.is-done { opacity: 1; }
+.tracker-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--brown);
+  background: var(--paper);
+  color: var(--brown);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+.tracker-step.is-done .tracker-dot {
+  background: var(--olive);
+  color: #F1ECE2;
+  border-color: var(--brown);
+}
+.tracker-step.is-current .tracker-dot {
+  background: var(--brown);
+  color: var(--paper);
+  box-shadow: 0 0 0 4px rgba(100, 101, 86, 0.28);
+}
+
+.reviews-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--line);
+}
+.reviews-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.review-form-box {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid var(--brown);
+  background: var(--sand-soft);
+}
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.review-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--sand-soft);
+}
+.verified-chip {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--olive);
+  color: #F1ECE2;
+  font-size: 0.65rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+.review-reply {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-left: 3px solid var(--olive);
+  background: var(--paper);
+  border-radius: 6px;
+  font-size: 0.78rem;
+}

@@ -15,6 +15,26 @@ import { COFFERI_CONFIG, COFFERI_PRODUCTS } from '../data/cofferi-data.js';
 import { store, formatRp, showToast } from './store.js';
 import { getStoreOpenStatus } from './interactive.js';
 import { quickAddProduct } from './catalog.js';
+import { createServerOrder } from './supabase-client.js';
+import { openOrderTrackerModal, getCachedAuthState } from './buyer-tahap2.js';
+
+function loadMidtransSnapScript(clientKey, isProduction) {
+  return new Promise((resolve) => {
+    if (window.snap && typeof window.snap.pay === 'function') { resolve(true); return; }
+    if (!clientKey) { resolve(false); return; }
+    const existing = document.getElementById('midtransSnapScript');
+    if (existing) { resolve(Boolean(window.snap)); return; }
+    const s = document.createElement('script');
+    s.id = 'midtransSnapScript';
+    s.src = isProduction
+      ? 'https://app.midtrans.com/snap/snap.js'
+      : 'https://app.sandbox.midtrans.com/snap/snap.js';
+    s.setAttribute('data-client-key', clientKey);
+    s.onload = () => resolve(Boolean(window.snap));
+    s.onerror = () => resolve(false);
+    document.head.appendChild(s);
+  });
+}
 
 let modalCtrl = null;
 export function setCheckoutModalController(ctrl) {
@@ -215,12 +235,13 @@ export function openCheckoutModal() {
   }
 
   const storeStatus = getStoreOpenStatus();
+  const profile = getCachedAuthState()?.profile || {};
   const state = {
     mode: store.tableNumber ? 'meja' : (totals.hasDrinks ? 'antar' : 'antar'),
     schedule: storeStatus.isOpen ? 'Secepatnya (20–35 menit)' : 'Besok · 08.30 WIB (Hari Buka Berikutnya)',
-    name: '',
-    wa: '',
-    address: '',
+    name: profile.full_name || '',
+    wa: profile.phone_wa || '',
+    address: profile.default_address || '',
     tableNo: store.tableNumber || '',
     zoneId: 'zona-1',
     courierId: 'jne',
@@ -308,7 +329,16 @@ export function openCheckoutModal() {
         ];
 
     let paymentDetailHtml = '';
-    if (state.payment === 'qris') {
+    if (state.payment === 'midtrans') {
+      paymentDetailHtml = `
+        <div class="payment-detail-box">
+          <strong>Pembayaran Otomatis Midtrans (QRIS · VA Bank · GoPay · ShopeePay)</strong>
+          <p style="margin:6px 0 0;font-size:0.8rem;opacity:0.86">
+            Total harga dihitung dan diverifikasi langsung di server Supabase Edge Function, lalu diteruskan ke <strong>Midtrans Snap (${COFFERI_CONFIG.midtransIsProduction ? 'Produksi' : 'Mode Sandbox'})</strong>. Status pesanan otomatis berubah menjadi <em>Diterima</em> begitu pembayaran sukses.
+          </p>
+        </div>
+      `;
+    } else if (state.payment === 'qris') {
       paymentDetailHtml = `
         <div class="payment-detail-box">
           <strong>Pembayaran QRIS CoffeRi</strong>
@@ -432,6 +462,7 @@ export function openCheckoutModal() {
           <div class="form-block">
             <label>Metode Pembayaran</label>
             <div class="opt-pills">
+              <button type="button" class="opt-pill ${state.payment === 'midtrans' ? 'is-selected' : ''}" data-pay="midtrans">Bayar Otomatis (Midtrans)</button>
               <button type="button" class="opt-pill ${state.payment === 'qris' ? 'is-selected' : ''}" data-pay="qris">QRIS</button>
               <button type="button" class="opt-pill ${state.payment === 'bank' ? 'is-selected' : ''}" data-pay="bank">Transfer Bank</button>
               <button type="button" class="opt-pill ${state.payment === 'ewallet' ? 'is-selected' : ''}" data-pay="ewallet">E-Wallet</button>
@@ -481,10 +512,14 @@ export function openCheckoutModal() {
       </div>
     `;
 
+    const submitLabel = state.payment === 'midtrans'
+      ? `Bayar Otomatis via Midtrans · ${formatRp(grandTotal)}`
+      : `${storeStatus.isOpen ? 'Kirim Pesanan & Simpan ke Server' : 'Jadwalkan Pesanan'} · ${formatRp(grandTotal)}`;
+
     const footHtml = `
       <button type="button" class="btn btn--outline btn--sm" id="chkBackCartBtn">← Ubah Keranjang</button>
-      <button type="button" class="btn btn--primary" id="submitWaOrderBtn" ${ship.blocked ? 'disabled' : ''}>
-        ${storeStatus.isOpen ? 'Kirim Pesanan via WhatsApp' : 'Jadwalkan Pesanan via WhatsApp'} · ${formatRp(grandTotal)}
+      <button type="button" class="btn btn--primary" id="submitWaOrderBtn" ${ship.blocked || storeStatus.isTempClosed ? 'disabled' : ''}>
+        ${storeStatus.isTempClosed ? 'Kedai Tutup Sementara' : submitLabel}
       </button>
     `;
 
@@ -540,17 +575,103 @@ export function openCheckoutModal() {
           openCartDrawer();
         });
 
-        footEl.querySelector('#submitWaOrderBtn')?.addEventListener('click', () => {
+        footEl.querySelector('#submitWaOrderBtn')?.addEventListener('click', async () => {
           syncInputs();
           if (!state.name.trim()) { showToast('Mohon isi nama pemesan.'); bodyEl.querySelector('#chkName')?.focus(); return; }
           if (!state.wa.trim() || state.wa.replace(/\D/g, '').length < 9) { showToast('Mohon isi nomor WhatsApp aktif.'); bodyEl.querySelector('#chkWa')?.focus(); return; }
           if (state.mode === 'antar' && !state.address.trim()) { showToast('Mohon isi alamat lengkap pengiriman.'); bodyEl.querySelector('#chkAddress')?.focus(); return; }
           if (state.mode === 'meja' && !state.tableNo.trim()) { showToast('Mohon isi nomor meja.'); bodyEl.querySelector('#chkTable')?.focus(); return; }
-          if (ship.blocked) return;
+          if (ship.blocked || storeStatus.isTempClosed) return;
 
-          const orderNumber = generateOrderNumber();
+          const submitBtn = footEl.querySelector('#submitWaOrderBtn');
+          const origBtnText = submitBtn?.textContent || '';
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Memverifikasi harga di server...'; }
+
+          const waDigits = state.wa.replace(/\D/g, '');
+          const waLast4 = waDigits.slice(-4);
+          const payload = {
+            customer_name: state.name.trim(),
+            customer_wa: state.wa.trim(),
+            customer_address: state.address.trim(),
+            fulfillment_mode: state.mode,
+            table_number: state.tableNo.trim(),
+            schedule_label: state.schedule,
+            zone_or_courier_id: hasDrinks ? state.zoneId : state.courierId,
+            voucher_code: state.appliedVoucher?.code || '',
+            payment_method: state.payment,
+            payment_channel: state.payment === 'ewallet' ? state.ewallet : state.payment,
+            items: store.cart.map((it) => ({
+              product_id: it.productId,
+              qty: it.qty,
+              variant_label: it.variantLabel,
+              options: it.options || {},
+              note: it.note || ''
+            }))
+          };
+
+          let serverRes = null;
+          try {
+            serverRes = await createServerOrder(payload);
+          } catch {
+            serverRes = null;
+          }
+
+          if (state.payment === 'midtrans') {
+            if (!serverRes || !serverRes.ok) {
+              if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origBtnText; }
+              showToast(serverRes?.error || 'Midtrans belum aktif. Pilih QRIS / Transfer / COD via WhatsApp.');
+              return;
+            }
+            const ord = serverRes.order;
+            const mt = serverRes.midtrans;
+            store.saveLastOrder({
+              orderNumber: ord.order_number,
+              waLast4,
+              createdAt: new Date().toISOString(),
+              total: ord.grand_total,
+              items: store.cart.map((x) => ({ ...x }))
+            });
+            store.clearCart();
+
+            const snapReady = await loadMidtransSnapScript(mt?.client_key || COFFERI_CONFIG.midtransClientKey, Boolean(mt?.is_production));
+            if (snapReady && window.snap && mt?.snap_token) {
+              modalCtrl.close();
+              window.snap.pay(mt.snap_token, {
+                onSuccess: () => { showToast('Pembayaran Midtrans berhasil! Pesananmu langsung diproses.'); openOrderTrackerModal(ord.order_number, waLast4); },
+                onPending: () => { showToast('Menunggu penyelesaian pembayaran Midtrans.'); openOrderTrackerModal(ord.order_number, waLast4); },
+                onError: () => { showToast('Pembayaran gagal. Kamu bisa coba lagi dari menu Lacak Pesanan.'); openOrderTrackerModal(ord.order_number, waLast4); },
+                onClose: () => { openOrderTrackerModal(ord.order_number, waLast4); }
+              });
+              return;
+            }
+            if (mt?.redirect_url) {
+              window.open(mt.redirect_url, '_blank', 'noopener,noreferrer');
+            }
+            openOrderTrackerModal(ord.order_number, waLast4);
+            return;
+          }
+
+          // Non-Midtrans (QRIS / Bank / E-Wallet / COD): server-recorded + WhatsApp confirmation
+          if (serverRes && serverRes.ok === false && serverRes.status === 400) {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origBtnText; }
+            showToast(serverRes.error || 'Pesanan ditolak oleh validasi server.');
+            return;
+          }
+
+          const isSyncedServer = Boolean(serverRes && serverRes.ok && serverRes.order);
+          const finalOrder = isSyncedServer ? serverRes.order : null;
+          const orderNumber = finalOrder ? finalOrder.order_number : generateOrderNumber();
+          const finalSubtotal = finalOrder ? finalOrder.subtotal : subtotal;
+          const finalShipFee = finalOrder ? finalOrder.shipping_fee : ship.fee;
+          const finalShipLabel = finalOrder ? finalOrder.shipping_label : ship.label;
+          const finalDiscount = finalOrder ? finalOrder.discount_amount : discount;
+          const finalTotal = finalOrder ? finalOrder.grand_total : grandTotal;
+
           const modeLabel = state.mode === 'ambil' ? 'Ambil Sendiri' : (state.mode === 'meja' ? `Makan di Tempat (${state.tableNo})` : 'Diantar');
           const payLabel = state.payment === 'qris' ? 'QRIS CoffeRi' : (state.payment === 'bank' ? 'Transfer Bank' : (state.payment === 'ewallet' ? `E-Wallet (${state.ewallet})` : 'Bayar di Tempat (COD/Kasir)'));
+          const trackUrl = window.location.origin && window.location.origin !== 'null'
+            ? `${window.location.origin}${window.location.pathname}?lacak=${orderNumber}`
+            : '';
 
           const lines = [
             `Halo *CoffeRi*! Saya ingin memesan:`,
@@ -560,10 +681,10 @@ export function openCheckoutModal() {
               `${i + 1}. *${it.name}* (${it.qty}×)\n   Racikan/Varian: ${it.variantLabel}\n   Subtotal: ${formatRp(it.unitPrice * it.qty)}${it.note ? `\n   Catatan: ${it.note}` : ''}`
             ),
             `--------------------------------`,
-            `Subtotal: ${formatRp(subtotal)}`,
-            `Ongkir (${ship.label}): ${formatRp(ship.fee)}`,
-            ...(discount > 0 ? [`Diskon (${state.appliedVoucher.code}): -${formatRp(discount)}`] : []),
-            `*TOTAL BAYAR: ${formatRp(grandTotal)}*`,
+            `Subtotal: ${formatRp(finalSubtotal)}`,
+            `Ongkir (${finalShipLabel}): ${formatRp(finalShipFee)}`,
+            ...(finalDiscount > 0 ? [`Diskon (${finalOrder?.voucher_code || state.appliedVoucher?.code || 'Promo'}): -${formatRp(finalDiscount)}`] : []),
+            `*TOTAL BAYAR: ${formatRp(finalTotal)}*`,
             `--------------------------------`,
             `Nama: ${state.name.trim()}`,
             `WhatsApp: ${state.wa.trim()}`,
@@ -571,39 +692,46 @@ export function openCheckoutModal() {
             `Jadwal: ${state.schedule}`,
             ...(state.mode === 'antar' ? [`Alamat: ${state.address.trim()}`] : []),
             `Pembayaran: ${payLabel}`,
+            ...(isSyncedServer && trackUrl ? [`Lacak Live: ${trackUrl}`] : []),
             `Mohon konfirmasi pesanan ini ya. Terima kasih!`
           ];
 
           const waText = lines.join('\n');
           const waHref = `https://wa.me/${COFFERI_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
 
-          // Simpan snapshot untuk tombol "Pesan Lagi"
           store.saveLastOrder({
             orderNumber,
+            waLast4,
             createdAt: new Date().toISOString(),
-            total: grandTotal,
+            total: finalTotal,
             items: store.cart.map((x) => ({ ...x }))
           });
 
-          // Buka WA + tampilkan struk ringkasan konfirmasi di modal
           window.open(waHref, '_blank', 'noopener,noreferrer');
 
           modalCtrl.open({
-            title: `Pesanan Siap Dikirim · ${orderNumber}`,
+            title: `Pesanan Tercatat · ${orderNumber}`,
             size: 'sm',
             bodyHtml: `
               <div class="alert-box alert-box--green">
                 <strong>Nomor Pesanan: ${orderNumber}</strong><br>
-                Rincian sudah disiapkan untuk WhatsApp CoffeRi dan disimpan agar lain kali kamu bisa klik <strong>"Pesan Lagi"</strong> sekali ketuk.
+                ${isSyncedServer
+                  ? 'Pesananmu sudah tercatat langsung di sistem kasir <strong>CoffeRi (Supabase)</strong> dengan harga terverifikasi server! Pantau statusnya secara langsung atau lanjutkan kirim bukti bayar lewat WhatsApp.'
+                  : 'Mode offline aktif: rincian pesanan sudah siap dikirim lewat WhatsApp CoffeRi.'}
               </div>
-              <pre style="white-space:pre-wrap;background:var(--jotun-sense);padding:14px;border-radius:12px;border:2px solid var(--border-soft);font-family:var(--font-body);font-size:0.84rem;max-height:260px;overflow-y:auto">${waText.replace(/</g, '&lt;')}</pre>
+              <pre style="white-space:pre-wrap;background:var(--sand-soft);padding:14px;border-radius:12px;border:2px solid var(--line);font-family:var(--body);font-size:0.84rem;max-height:240px;overflow-y:auto">${waText.replace(/</g, '&lt;')}</pre>
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
-                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="flex:1">Buka WhatsApp Sekarang</a>
+                ${isSyncedServer ? `<button type="button" class="btn btn--olive" style="flex:1" id="openLiveTrackAfterOrderBtn">Lacak Status Live</button>` : ''}
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="flex:1">Buka WhatsApp</a>
                 <button type="button" class="btn btn--outline btn--sm" id="copyReceiptBtn">Salin Struk</button>
               </div>
             `,
             footHtml: `<button type="button" class="btn btn--dark btn--sm" id="finishClearCartBtn">Selesai &amp; Kosongkan Keranjang</button>`,
             onReady: (bEl, fEl) => {
+              bEl.querySelector('#openLiveTrackAfterOrderBtn')?.addEventListener('click', () => {
+                store.clearCart();
+                openOrderTrackerModal(orderNumber, waLast4);
+              });
               bEl.querySelector('#copyReceiptBtn')?.addEventListener('click', () => {
                 navigator.clipboard?.writeText(waText).catch(() => {});
                 showToast('Struk pesanan disalin!');

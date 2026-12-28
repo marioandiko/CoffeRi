@@ -8,7 +8,7 @@
 
 import { store, showToast } from './store.js';
 import { initPreloader, initHero, initThemeToggle, initScrollAnimations } from './animations.js';
-import { initCatalog, setCatalogModalController, openBeanQrPage, openFavoritesModal, openProductDetail } from './catalog.js';
+import { initCatalog, setCatalogModalController, openBeanQrPage, openFavoritesModal, openProductDetail, refreshCatalogUI } from './catalog.js';
 import {
   initRoastLab,
   initKenaliRacikan,
@@ -16,7 +16,9 @@ import {
   initNusantaraMap,
   initContentSections,
   openTasteQuiz,
-  setInteractiveModalController
+  setInteractiveModalController,
+  updateStoreClockUI,
+  syncPromoBannerUI
 } from './interactive.js';
 import {
   initCartEvents,
@@ -25,6 +27,13 @@ import {
   openServiceModal,
   setCheckoutModalController
 } from './checkout.js';
+import { syncCatalogFromSupabase } from './supabase-client.js';
+import {
+  setTahap2ModalController,
+  openOrderTrackerModal,
+  openBuyerAuthModal,
+  refreshAuthIndicator
+} from './buyer-tahap2.js';
 
 /* ==================== UNIVERSAL ACCESSIBLE MODAL CONTROLLER ==================== */
 const modalBackdrop = document.getElementById('modalBackdrop');
@@ -130,6 +139,14 @@ document.getElementById('mobileNavCartBtn')?.addEventListener('click', () => {
   closeMobileNav();
   openCartDrawer();
 });
+document.getElementById('mobileNavTrackBtn')?.addEventListener('click', () => {
+  closeMobileNav();
+  openOrderTrackerModal();
+});
+document.getElementById('mobileNavAuthBtn')?.addEventListener('click', () => {
+  closeMobileNav();
+  openBuyerAuthModal();
+});
 
 /* ==================== DINE-IN TABLE QR (?meja=XX) & BEAN QR (?bean=slug) ==================== */
 function activateTableMode(tableNum) {
@@ -169,6 +186,11 @@ function handleUrlParams() {
   if (produk) {
     setTimeout(() => openProductDetail(produk), 350);
   }
+
+  const lacak = params.get('lacak');
+  if (lacak) {
+    setTimeout(() => openOrderTrackerModal(lacak, ''), 350);
+  }
 }
 
 /* ==================== GLOBAL TRIGGER BINDINGS ==================== */
@@ -177,6 +199,8 @@ function bindGlobalTriggers() {
     document.getElementById(id)?.addEventListener('click', openTasteQuiz);
   });
 
+  document.getElementById('openTrackBtn')?.addEventListener('click', () => openOrderTrackerModal());
+  document.getElementById('openAuthBtn')?.addEventListener('click', () => openBuyerAuthModal());
   document.getElementById('openB2bBtn')?.addEventListener('click', () => openServiceModal('b2b'));
   document.getElementById('openResellerBtn')?.addEventListener('click', () => openServiceModal('reseller'));
   document.getElementById('openReserveBtn')?.addEventListener('click', () => openServiceModal('reserve'));
@@ -186,6 +210,8 @@ function bindGlobalTriggers() {
     btn.addEventListener('click', () => {
       const m = btn.dataset.openModal;
       if (m === 'quiz') openTasteQuiz();
+      else if (m === 'track') openOrderTrackerModal();
+      else if (m === 'auth') openBuyerAuthModal();
       else openServiceModal(m);
     });
   });
@@ -199,6 +225,7 @@ function boot() {
   setCatalogModalController(modalController);
   setInteractiveModalController(modalController);
   setCheckoutModalController(modalController);
+  setTahap2ModalController(modalController);
 
   initPreloader();
   initHero();
@@ -213,6 +240,22 @@ function boot() {
   bindGlobalTriggers();
   initScrollAnimations();
   handleUrlParams();
+
+  // Live Supabase sync (katalog, stok/habis 1-klik, voucher, jam buka, tutup sementara, auth)
+  syncCatalogFromSupabase((kind) => {
+    if (kind === 'products') refreshCatalogUI();
+    if (kind === 'settings') {
+      updateStoreClockUI();
+      syncPromoBannerUI();
+    }
+  }).then((res) => {
+    if (res?.synced) {
+      refreshCatalogUI();
+      updateStoreClockUI();
+      syncPromoBannerUI();
+    }
+  });
+  refreshAuthIndicator();
 
   store.track('page_view', window.location.pathname);
 

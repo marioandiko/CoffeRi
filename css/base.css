@@ -211,23 +211,27 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .jump {
   display: none;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-wrap: nowrap;
+  gap: 2px;
 }
 @media (min-width: 960px) {
   .jump { display: flex; }
 }
 .jump a {
   min-height: 44px;
-  padding: 0 13px;
+  padding: 0 9px;
   display: inline-flex;
   align-items: center;
   border-radius: var(--r-pill);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: background 0.16s, color 0.16s;
+}
+@media (min-width: 1260px) {
+  .jump a { padding: 0 11px; font-size: 0.72rem; }
 }
 .jump a:hover,
 .jump a.is-active {
@@ -287,7 +291,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-@media (min-width: 1180px) {
+@media (min-width: 1360px) {
   .status-chip { display: inline-flex; }
 }
 .status-dot {

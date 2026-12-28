@@ -38,24 +38,47 @@ export function getStoreOpenStatus() {
     const now = new Date();
     const fmt = new Intl.DateTimeFormat('en-GB', {
       timeZone: COFFERI_CONFIG.hours.timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
       hour: '2-digit',
       minute: '2-digit',
       hour12: false
     });
     const parts = fmt.formatToParts(now);
+    const yr = parts.find((p) => p.type === 'year')?.value || '2026';
+    const mo = parts.find((p) => p.type === 'month')?.value || '01';
+    const da = parts.find((p) => p.type === 'day')?.value || '01';
+    const todayWib = `${yr}-${mo}-${da}`;
     const hour = Number(parts.find((p) => p.type === 'hour')?.value || 12);
     const minute = Number(parts.find((p) => p.type === 'minute')?.value || 0);
-    const isOpen = hour >= COFFERI_CONFIG.hours.openHour && hour < COFFERI_CONFIG.hours.closeHour;
     const hh = String(hour).padStart(2, '0');
     const mm = String(minute).padStart(2, '0');
+
+    if (COFFERI_CONFIG.isTempClosed) {
+      return {
+        isOpen: false,
+        isTempClosed: true,
+        timeLabel: `${hh}.${mm} WIB`,
+        statusText: 'Tutup Sementara',
+        reason: COFFERI_CONFIG.tempClosedReason || 'Kedai CoffeRi sedang tutup sementara.',
+        nextOpenText: COFFERI_CONFIG.tempClosedReason || 'Kedai sedang tutup sementara'
+      };
+    }
+
+    const holidays = Array.isArray(COFFERI_CONFIG.holidays) ? COFFERI_CONFIG.holidays : [];
+    const isHoliday = holidays.includes(todayWib);
+    const isOpen = !isHoliday && hour >= COFFERI_CONFIG.hours.openHour && hour < COFFERI_CONFIG.hours.closeHour;
     return {
       isOpen,
+      isTempClosed: false,
+      isHoliday,
       timeLabel: `${hh}.${mm} WIB`,
-      statusText: isOpen ? 'Buka Sekarang' : 'Sedang Tutup',
+      statusText: isHoliday ? 'Libur Hari Ini' : (isOpen ? 'Buka Sekarang' : 'Sedang Tutup'),
       nextOpenText: `Buka kembali besok pukul ${String(COFFERI_CONFIG.hours.openHour).padStart(2, '0')}.00 WIB`
     };
   } catch {
-    return { isOpen: true, timeLabel: 'WIB', statusText: 'Buka Sekarang', nextOpenText: '08.00 WIB' };
+    return { isOpen: true, isTempClosed: false, timeLabel: 'WIB', statusText: 'Buka Sekarang', nextOpenText: '08.00 WIB' };
   }
 }
 
@@ -65,14 +88,44 @@ export function updateStoreClockUI() {
   const navText = document.getElementById('navStatusText');
   const locBadge = document.getElementById('locStatusBadge');
   const locClock = document.getElementById('locWibClock');
+  const tempBanner = document.getElementById('tempClosedBanner');
+  const tempText = document.getElementById('tempClosedText');
 
   if (navDot) navDot.classList.toggle('is-closed', !st.isOpen);
   if (navText) navText.textContent = `${st.statusText} · ${st.timeLabel}`;
   if (locBadge) {
-    locBadge.textContent = st.isOpen ? '● Sedang Buka (WIB)' : '● Sedang Tutup · Terima Jadwal Besok';
+    locBadge.textContent = st.isTempClosed
+      ? `● Tutup Sementara · ${st.reason}`
+      : (st.isOpen ? '● Sedang Buka (WIB)' : `● ${st.statusText} · Terima Jadwal Besok`);
     locBadge.className = `bubble-tag ${st.isOpen ? 'bubble-tag--olive' : 'bubble-tag--brown'}`;
   }
-  if (locClock) locClock.textContent = `Waktu Kedai: ${st.timeLabel}`;
+  if (locClock) locClock.textContent = `Waktu Kedai: ${st.timeLabel} · ${COFFERI_CONFIG.hours.display}`;
+  if (tempBanner && tempText) {
+    tempBanner.hidden = !st.isTempClosed;
+    if (st.isTempClosed) tempText.textContent = `Tutup Sementara: ${st.reason}`;
+  }
+}
+
+export function syncPromoBannerUI() {
+  const titleEl = document.querySelector('.promo-ribbon h3');
+  const subEl = document.querySelector('.promo-ribbon p');
+  const chipsEl = document.getElementById('promoVoucherStrip');
+  if (titleEl && COFFERI_CONFIG.promoBannerTitle) titleEl.textContent = COFFERI_CONFIG.promoBannerTitle;
+  if (subEl && COFFERI_CONFIG.promoBannerSubtitle) subEl.textContent = COFFERI_CONFIG.promoBannerSubtitle;
+  if (chipsEl && Array.isArray(COFFERI_CONFIG.vouchers)) {
+    chipsEl.innerHTML = COFFERI_CONFIG.vouchers.map((v) => `
+      <button type="button" class="voucher-chip" data-copy-voucher="${v.code}" title="${v.label}">
+        <span>${v.code}</span>
+        <small>Salin</small>
+      </button>
+    `).join('');
+    chipsEl.querySelectorAll('[data-copy-voucher]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(btn.dataset.copyVoucher).catch(() => {});
+        showToast(`Kode voucher ${btn.dataset.copyVoucher} disalin!`);
+      });
+    });
+  }
 }
 
 /**

@@ -16,6 +16,7 @@ import {
 } from '../data/cofferi-data.js';
 import { store, formatRp, showToast } from './store.js';
 import { bindCardTilt, triggerCartShake } from './animations.js';
+import { mountProductReviewsInModal } from './buyer-tahap2.js';
 
 const FLAVOR_ICONS = {
   cocoa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M5 9h14M5 15h14M12 3v18"/></svg>',
@@ -426,13 +427,16 @@ export function quickAddProduct(productId) {
 
   let unitPrice = p.price;
   let variantLabel = p.categoryLabel;
+  let options = {};
   if (p.category === 'kopi-kemasan' && p.sizes) {
     const defSize = p.sizes.find((s) => s.id === '250g') || p.sizes[0];
     unitPrice = defSize.price;
     variantLabel = `${defSize.label} · Biji Utuh`;
+    options = { sizeId: defSize.id, grindId: 'biji-utuh' };
   } else if (p.category === 'minuman' && p.defaultDrink) {
     const d = p.defaultDrink;
     variantLabel = `${d.temp === 'panas' ? 'Panas' : 'Dingin'} · Reguler · Gula ${d.sugar}`;
+    options = { ...d };
   }
 
   store.addToCart({
@@ -442,6 +446,7 @@ export function quickAddProduct(productId) {
     image: p.images[0],
     unitPrice,
     variantLabel,
+    options,
     signature: `${p.id}::${variantLabel}`,
     qty: 1
   });
@@ -485,7 +490,9 @@ export function openProductDetail(productId) {
     if (isDrink) {
       let total = p.price;
       total += COFFERI_DRINK_OPTIONS.sizes.find((x) => x.id === state.size)?.delta || 0;
-      total += COFFERI_DRINK_OPTIONS.milks.find((x) => x.id === state.milk)?.delta || 0;
+      const rawMilkDelta = COFFERI_DRINK_OPTIONS.milks.find((x) => x.id === state.milk)?.delta || 0;
+      const milkDelta = (p.defaultDrink?.milk === 'none' && state.milk === 'none') ? 0 : rawMilkDelta;
+      total += milkDelta;
       total += COFFERI_DRINK_OPTIONS.shots.find((x) => x.id === state.shot)?.delta || 0;
       state.toppings.forEach((tid) => {
         total += COFFERI_DRINK_OPTIONS.toppings.find((x) => x.id === tid)?.delta || 0;
@@ -702,6 +709,7 @@ export function openProductDetail(productId) {
 
           ${customizerHtml}
           ${pairingsHtml}
+          <div id="pdReviewsSlot"></div>
         </div>
       </div>
     `;
@@ -780,6 +788,11 @@ export function openProductDetail(productId) {
         footEl.querySelector('#pdAddBtn')?.addEventListener('click', () => {
           if (isOut) return;
           const variantLabel = buildVariantLabel();
+          const options = isBean
+            ? { sizeId: state.beanSizeId, grindId: state.grindId }
+            : (isDrink
+                ? { temp: state.temp, size: state.size, sugar: state.sugar, ice: state.ice, milk: state.milk, shot: state.shot, toppings: [...state.toppings] }
+                : {});
           store.addToCart({
             productId: p.id,
             name: p.name,
@@ -787,6 +800,7 @@ export function openProductDetail(productId) {
             image: p.images[0],
             unitPrice: calcUnitPrice(),
             variantLabel,
+            options,
             signature: `${p.id}::${variantLabel}`,
             qty: state.qty
           });
@@ -794,6 +808,8 @@ export function openProductDetail(productId) {
           showToast(`${state.qty}× ${p.name} ditambahkan ke keranjang!`);
           modalController.close();
         });
+
+        mountProductReviewsInModal(bodyEl, p);
       }
     });
   }
@@ -1117,4 +1133,9 @@ export function initCatalog() {
       renderCatalog();
     }
   });
+}
+
+export function refreshCatalogUI() {
+  renderBentoLookbook();
+  renderCatalog();
 }

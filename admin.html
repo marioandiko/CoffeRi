@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin CoffeRi — Pemilik &amp; Kasir</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="./assets/icons/favicon-cofferi.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css?v=9">
+  <link rel="stylesheet" href="./css/base.css?v=9">
+  <link rel="stylesheet" href="./css/modals.css?v=9">
+  <link rel="stylesheet" href="./css/admin.css?v=9">
+</head>
+<body>
+  <div class="admin-wrap">
+    <header class="admin-header">
+      <div class="admin-brand">
+        <a href="./index.html" aria-label="Kembali ke website CoffeRi">
+          <img src="./assets/images/logo-cofferi-cat-dark.png" alt="Logo CoffeRi" class="brand-logo--dark" width="76" height="36">
+          <img src="./assets/images/logo-cofferi-cat-light.png" alt="Logo CoffeRi" class="brand-logo--light" width="76" height="36">
+        </a>
+        <div>
+          <h1>Panel Admin CoffeRi</h1>
+          <small>Database Live · Realtime · Owner &amp; Kasir</small>
+        </div>
+      </div>
+
+      <div class="admin-header__actions">
+        <span class="role-pill" id="adminRoleBadge" hidden>Belum Masuk</span>
+        <button type="button" class="btn btn--outline btn--sm" id="adminSoundToggleBtn" hidden title="Bunyi notifikasi pesanan masuk">🔔 Bunyi Aktif</button>
+        <button type="button" class="icon-btn" id="adminThemeBtn" aria-label="Ganti mode terang atau gelap" title="Mode Terang / Gelap">☾</button>
+        <a href="./index.html" class="btn btn--outline btn--sm">← Web Pembeli</a>
+        <button type="button" class="btn btn--primary btn--sm" id="adminLogoutBtn" hidden>Keluar</button>
+      </div>
+    </header>
+
+    <!-- AUTH / ROLE GATE -->
+    <section id="adminAuthGate" class="admin-gate" aria-label="Masuk Panel Admin">
+      <h2>Masuk Staf CoffeRi</h2>
+      <p style="margin:0 0 14px;font-size:0.88rem">
+        Masuk aman tanpa kata sandi lewat <strong>Kode OTP Email Supabase</strong>. Hak akses <strong>Pemilik (Owner)</strong> dan <strong>Kasir</strong> dipisahkan langsung di tingkat database (PostgreSQL RLS).
+      </p>
+      <div id="adminGateFeedback"></div>
+      <div id="adminGateBody"></div>
+    </section>
+
+    <!-- MAIN DASHBOARD (Visible only for Owner / Cashier) -->
+    <main id="adminApp" hidden>
+      <nav class="admin-tabs" id="adminTabs" aria-label="Menu Panel Admin">
+        <button type="button" class="admin-tab is-active" data-tab="orders">Pesanan Live <span id="tabOrdersCount"></span></button>
+        <button type="button" class="admin-tab" data-tab="stock">Habis 1-Klik &amp; Stok</button>
+        <button type="button" class="admin-tab owner-only" data-tab="products">Kelola Produk &amp; Foto</button>
+        <button type="button" class="admin-tab owner-only" data-tab="vouchers">Voucher &amp; Banner</button>
+        <button type="button" class="admin-tab owner-only" data-tab="settings">Jam Buka, Libur &amp; Midtrans</button>
+        <button type="button" class="admin-tab owner-only" data-tab="reports">Laporan, Jam Ramai &amp; Excel</button>
+        <button type="button" class="admin-tab owner-only" data-tab="reviews">Ulasan &amp; Staf</button>
+      </nav>
+
+      <div id="adminTabContent"></div>
+    </main>
+  </div>
+
+  <!-- Thermal Receipt Print Container (58mm/80mm) -->
+  <div id="printReceiptArea" aria-hidden="true"></div>
+
+  <!-- Universal Modal (for Edit Product / Create Voucher) -->
+  <div class="modal-backdrop" id="adminModalBackdrop" hidden>
+    <div class="modal-dialog modal-dialog--lg" id="adminModalDialog" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="modal-head">
+        <h3 id="adminModalTitle">Edit</h3>
+        <button type="button" class="icon-btn" id="closeAdminModalBtn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="adminModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./js/admin.js?v=9"></script>
+</body>
+</html>
