@@ -11,6 +11,7 @@ const KEYS = {
   favorites: 'cofferi_favs_v1',
   compare: 'cofferi_compare_v1',
   lastOrder: 'cofferi_last_order_v1',
+  quizMatches: 'cofferi_quiz_matches_v1',
   analytics: 'cofferi_analytics_v1'
 };
 
@@ -36,6 +37,7 @@ export const store = {
   favorites: safeRead(KEYS.favorites, []),
   compare: safeRead(KEYS.compare, []),
   lastOrder: safeRead(KEYS.lastOrder, null),
+  quizMatches: safeRead(KEYS.quizMatches, {}),
   tableNumber: null,
   listeners: new Set(),
 
@@ -49,6 +51,7 @@ export const store = {
     safeWrite(KEYS.favorites, this.favorites);
     safeWrite(KEYS.compare, this.compare);
     safeWrite(KEYS.lastOrder, this.lastOrder);
+    safeWrite(KEYS.quizMatches, this.quizMatches);
     this.listeners.forEach((fn) => fn(event, this));
   },
 
@@ -143,6 +146,11 @@ export const store = {
     this.compare.push(productId);
     this.notify('compare-change');
     return { ok: true, added: true };
+  },
+
+  saveQuizMatches(matchesObj) {
+    this.quizMatches = matchesObj || {};
+    this.notify('quiz-match');
   },
 
   clearCompare() {

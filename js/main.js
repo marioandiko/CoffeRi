@@ -8,8 +8,9 @@
 
 import { store, showToast } from './store.js';
 import { initPreloader, initHero, initThemeToggle, initScrollAnimations } from './animations.js';
-import { initCatalog, setCatalogModalController, openBeanQrPage, openFavoritesModal } from './catalog.js';
+import { initCatalog, setCatalogModalController, openBeanQrPage, openFavoritesModal, openProductDetail } from './catalog.js';
 import {
+  initRoastLab,
   initKenaliRacikan,
   initBrewGuide,
   initNusantaraMap,
@@ -163,6 +164,11 @@ function handleUrlParams() {
   if (bean) {
     setTimeout(() => openBeanQrPage(bean), 350);
   }
+
+  const produk = params.get('produk');
+  if (produk) {
+    setTimeout(() => openProductDetail(produk), 350);
+  }
 }
 
 /* ==================== GLOBAL TRIGGER BINDINGS ==================== */
@@ -198,6 +204,7 @@ function boot() {
   initHero();
   initThemeToggle();
   initCatalog();
+  initRoastLab();
   initKenaliRacikan();
   initBrewGuide();
   initNusantaraMap();

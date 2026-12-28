@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cofferi-v5';
+const CACHE_NAME = 'cofferi-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   './css/base.css',
   './css/sections.css',
   './css/modals.css',
+  './css/flagship.css',
   './data/cofferi-data.js',
   './js/store.js',
   './js/animations.js',

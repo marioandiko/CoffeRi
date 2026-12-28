@@ -182,6 +182,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 22,
     images: ['./assets/images/menu-gula-aren.webp', './assets/images/prod-aren-latte.webp'],
     shortDesc: 'Signature terlaris CoffeRi: perpaduan espresso Robusta Empat Lawang kebun sendiri, susu lembut super smooth, dan sirup gula aren pekat yang pas di setiap tegukan.',
+    sensory: { body: 4, choco: 4, acid: 1, sweet: 5, caffeine: 3 },
     pairings: ['butter-croissant', 'almond-brownies'],
     defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '75%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
     quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['manis', 'cokelat'], milk: ['ya'], strength: ['ringan', 'sedang'] }
@@ -213,6 +214,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 21,
     images: ['./assets/images/menu-cappuccino.webp', './assets/images/prod-espresso-cup.webp'],
     shortDesc: 'Racikan klasik Cappuccino ala CoffeRi dengan karakter bold Robusta Empat Lawang yang lembut berpadu foam susu tebal bertabur cokelat.',
+    sensory: { body: 4, choco: 5, acid: 1, sweet: 3, caffeine: 4 },
     pairings: ['butter-croissant'],
     defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '50%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
     quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['cokelat', 'manis'], milk: ['ya'], strength: ['sedang', 'kuat'] }
@@ -244,6 +246,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 20,
     images: ['./assets/images/menu-coffee-latte.webp', './assets/images/prod-espresso-cup.webp'],
     shortDesc: 'Lapisan espresso dan susu creamy yang harmonis, lembut, dan cocok jadi teman santai maupun fokus kerja seharian.',
+    sensory: { body: 3, choco: 3, acid: 1, sweet: 4, caffeine: 3 },
     pairings: ['butter-croissant', 'almond-brownies'],
     defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '50%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
     quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['manis', 'kacang'], milk: ['ya'], strength: ['ringan', 'sedang'] }
@@ -275,6 +278,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 19,
     images: ['./assets/images/menu-americano.webp', './assets/images/prod-black-mug.webp'],
     shortDesc: 'Kopi hitam jernih super smooth dengan aroma cokelat alami pegunungan Empat Lawang dan keasaman rendah sehingga aman di lambung.',
+    sensory: { body: 4, choco: 5, acid: 1, sweet: 2, caffeine: 5 },
     pairings: ['almond-brownies', 'butter-croissant'],
     defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '0%', ice: 'normal', milk: 'none', shot: 'normal', toppings: [] },
     quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['cokelat', 'kacang'], milk: ['tidak'], strength: ['kuat', 'sedang'] }
@@ -306,6 +310,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 21,
     images: ['./assets/images/menu-matcha-latte.webp', './assets/images/prod-matcha.webp'],
     shortDesc: 'Favorit non-kopi CoffeRi: matcha hijau autentik berpadu susu lembut pilihanmu — bisa tambah espresso jadi Dirty Matcha atau ganti Oat Milk!',
+    sensory: { body: 3, choco: 2, acid: 1, sweet: 4, caffeine: 2 },
     pairings: ['butter-croissant', 'almond-brownies'],
     defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '50%', ice: 'normal', milk: 'fresh', shot: 'normal', toppings: [] },
     quizProfile: { brew: ['siap-minum'], taste: ['manis', 'buah'], milk: ['ya'], strength: ['ringan', 'sedang'] }
@@ -336,6 +341,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 14,
     images: ['./assets/images/prod-espresso-cup.webp', './assets/images/hero-burlap-cup.webp'],
     shortDesc: 'Inti sari Robusta Empat Lawang dengan crema tebal dan karakter cokelat pekat — pembakar semangat harian ramah di kantong.',
+    sensory: { body: 5, choco: 5, acid: 1, sweet: 2, caffeine: 5 },
     pairings: ['butter-croissant', 'almond-brownies'],
     defaultDrink: { temp: 'panas', size: 'reguler', sugar: '0%', ice: 'tanpa', milk: 'none', shot: 'normal', toppings: [] },
     quizProfile: { brew: ['siap-minum', 'espresso'], taste: ['cokelat', 'kacang'], milk: ['tidak'], strength: ['kuat'] }
@@ -366,6 +372,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 18,
     images: ['./assets/images/prod-matcha.webp', './assets/images/menu-matcha-latte.webp'],
     shortDesc: 'Matcha murni tanpa susu untuk rasa teh hijau yang jernih, segar, dan menenangkan pikiran saat mencari ide.',
+    sensory: { body: 2, choco: 1, acid: 2, sweet: 2, caffeine: 2 },
     pairings: ['butter-croissant'],
     defaultDrink: { temp: 'dingin', size: 'reguler', sugar: '25%', ice: 'normal', milk: 'none', shot: 'normal', toppings: [] },
     quizProfile: { brew: ['siap-minum', 'cold-brew'], taste: ['buah', 'manis'], milk: ['tidak'], strength: ['ringan'] }
@@ -405,6 +412,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 23,
     images: ['./assets/images/prod-empat-lawang.webp', './assets/images/kebun-empat-lawang.webp', './assets/images/stage-roast.webp'],
     shortDesc: 'Kebanggaan utama CoffeRi hasil panen kebun sendiri di Empat Lawang, Sumatra Selatan. Body pekat, aroma cokelat alami, dan rendah asam sehingga aman di lambung.',
+    sensory: { body: 5, choco: 5, acid: 1, sweet: 3, caffeine: 5 },
     pairings: ['butter-croissant', 'moka-pot-matte'],
     quizProfile: { brew: ['tubruk', 'espresso', 'french-press'], taste: ['cokelat', 'kacang'], milk: ['ya', 'tidak', 'bebas'], strength: ['kuat', 'sedang'] }
   },
@@ -441,6 +449,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 12,
     images: ['./assets/images/prod-gayo.webp', './assets/images/stage-roast.webp', './assets/images/nusantara-farm.webp'],
     shortDesc: 'Body penuh dengan manis cokelat hitam dan sentuhan rempah khas Gayo. Sangat serasi untuk espresso maupun kopi susu.',
+    sensory: { body: 4, choco: 5, acid: 2, sweet: 4, caffeine: 4 },
     pairings: ['butter-croissant', 'v60-dripper-kit'],
     quizProfile: { brew: ['espresso', 'tubruk', 'french-press'], taste: ['cokelat', 'manis'], milk: ['ya', 'bebas'], strength: ['sedang', 'kuat'] }
   },
@@ -476,6 +485,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 15,
     images: ['./assets/images/prod-kepahiang.webp', './assets/images/kebun-empat-lawang.webp', './assets/images/nusantara-farm.webp'],
     shortDesc: 'Kebanggaan pegunungan Bengkulu dengan proses Red Honey yang menghadirkan manis gula aren alami dan body lembut.',
+    sensory: { body: 3, choco: 4, acid: 3, sweet: 5, caffeine: 3 },
     pairings: ['butter-croissant', 'moka-pot-matte'],
     quizProfile: { brew: ['v60', 'tubruk', 'cold-brew'], taste: ['manis', 'cokelat'], milk: ['ya', 'tidak', 'bebas'], strength: ['sedang'] }
   },
@@ -511,6 +521,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 9,
     images: ['./assets/images/prod-toraja.webp', './assets/images/stage-grind.webp', './assets/images/nusantara-farm.webp'],
     shortDesc: 'Rasa bersih dan seimbang dengan karakter kacang panggang, kakao, serta aftertaste manis yang bertahan lama.',
+    sensory: { body: 4, choco: 4, acid: 2, sweet: 3, caffeine: 4 },
     pairings: ['almond-brownies', 'v60-dripper-kit'],
     quizProfile: { brew: ['v60', 'french-press', 'tubruk'], taste: ['kacang', 'cokelat'], milk: ['tidak', 'bebas'], strength: ['sedang', 'kuat'] }
   },
@@ -546,6 +557,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 16,
     images: ['./assets/images/prod-kintamani.webp', './assets/images/stage-roast.webp', './assets/images/nusantara-farm.webp'],
     shortDesc: 'Segar dari kebun tumpang sari jeruk di lereng Gunung Batur. Ringan, harum bunga, dan cerah seperti teh buah.',
+    sensory: { body: 2, choco: 2, acid: 5, sweet: 4, caffeine: 3 },
     pairings: ['butter-croissant', 'v60-dripper-kit'],
     quizProfile: { brew: ['v60', 'cold-brew'], taste: ['buah', 'manis'], milk: ['tidak'], strength: ['ringan', 'sedang'] }
   },
@@ -581,6 +593,7 @@ export const COFFERI_PRODUCTS = [
     createdOrder: 7,
     images: ['./assets/images/prod-flores.webp', './assets/images/stage-pack.webp', './assets/images/nusantara-farm.webp'],
     shortDesc: 'Tumbuh di tanah vulkanik Gunung Inerie. Lembut, nutty, dan rendah keasaman — cocok dinikmati setiap pagi.',
+    sensory: { body: 4, choco: 4, acid: 2, sweet: 4, caffeine: 4 },
     pairings: ['almond-brownies', 'moka-pot-matte'],
     quizProfile: { brew: ['french-press', 'tubruk', 'espresso'], taste: ['cokelat', 'kacang'], milk: ['ya', 'bebas'], strength: ['sedang', 'kuat'] }
   },
@@ -1171,5 +1184,67 @@ export const COFFERI_FAQ = [
   {
     q: 'Bagaimana aturan tukar atau retur jika pesanan rusak / salah racikan?',
     a: 'Hubungi WhatsApp CoffeRi (+62 822-8215-4003) maksimal 2 jam (minuman) atau 2×24 jam (ekspedisi) disertai foto/video. Pesanan salah/rusak akan kami ganti baru tanpa biaya tambahan.'
+  }
+];
+
+/**
+ * TELEMETRI ROAST EXPLORER LAB (ALA ONYX COFFEE LAB)
+ */
+export const COFFERI_ROAST_PROFILES = [
+  {
+    id: 'light',
+    val: 18,
+    temp: 196,
+    name: 'Light Roast · First Crack',
+    color: '#A77946',
+    body: 42,
+    acidity: 88,
+    sweetness: 74,
+    aroma: 'Jeruk Sitrus, Madu Bunga, Teh Buah Cerah',
+    desc: 'Diangkat tepat setelah First Crack untuk mempertahankan karakter floral & buah asli kebun dataran tinggi.',
+    beanId: 'bali-kintamani',
+    beanName: 'Bali Kintamani Natural'
+  },
+  {
+    id: 'medium',
+    val: 46,
+    temp: 203,
+    name: 'Medium Roast · Karamel Seimbang',
+    color: '#7B4E31',
+    body: 68,
+    acidity: 54,
+    sweetness: 88,
+    aroma: 'Gula Merah, Kacang Panggang, Kakao Lembut',
+    desc: 'Keseimbangan manis gula alami dan aroma kakao bersih — ideal untuk V60, French Press, dan Cold Brew.',
+    beanId: 'kepahiang-gold',
+    beanName: 'Kepahiang Highland Honey'
+  },
+  {
+    id: 'empat-lawang',
+    val: 72,
+    temp: 208,
+    name: 'Medium-Dark · Empat Lawang Sweet Spot',
+    color: '#513123',
+    body: 92,
+    acidity: 22,
+    sweetness: 80,
+    aroma: 'Cokelat Hitam Murni, Kacang Panggang, Rendah Asam',
+    desc: 'Titik sangrai signature CoffeRi untuk Robusta Empat Lawang kebun sendiri: body tebal, cokelat pekat, aman bagi lambung.',
+    beanId: 'robusta-empat-lawang',
+    beanName: 'Robusta Empat Lawang (Kebun Sendiri)'
+  },
+  {
+    id: 'bold',
+    val: 96,
+    temp: 215,
+    name: 'Dark Bold · Intense Espresso',
+    color: '#2B1812',
+    body: 98,
+    acidity: 12,
+    sweetness: 62,
+    aroma: 'Dark Cocoa Intens, Karamel Panggang, Crema Tebal',
+    desc: 'Ekstraksi maksimal bagi pecinta kopi pekat dan base kopi susu gula aren yang aromanya tetap menembus susu.',
+    beanId: 'gayo-highland',
+    beanName: 'Aceh Gayo Highland'
   }
 ];

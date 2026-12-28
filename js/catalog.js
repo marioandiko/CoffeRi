@@ -67,6 +67,165 @@ function badgeClass(badge) {
   return 'pbadge--baru';
 }
 
+/**
+ * 5-Axis SVG Sensory Radar Chart (Onyx Coffee Lab / Fellow style!)
+ */
+function renderSensoryRadarSvg(sensory) {
+  if (!sensory) return '';
+  const axes = [
+    { key: 'body', label: 'Body' },
+    { key: 'choco', label: 'Cokelat' },
+    { key: 'sweet', label: 'Manis' },
+    { key: 'acid', label: 'Asam' },
+    { key: 'caffeine', label: 'Kafein' }
+  ];
+  const cx = 80;
+  const cy = 80;
+  const maxR = 46;
+
+  const pt = (idx, r) => {
+    const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / axes.length;
+    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+  };
+
+  const rings = [0.33, 0.66, 1].map((scale) => {
+    const pts = axes.map((_, i) => pt(i, maxR * scale).map((v) => v.toFixed(1)).join(',')).join(' ');
+    return `<polygon points="${pts}" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>`;
+  }).join('');
+
+  const spokes = axes.map((_, i) => {
+    const [x, y] = pt(i, maxR);
+    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>`;
+  }).join('');
+
+  const dataPts = axes.map((a, i) => {
+    const val = Math.max(1, Math.min(5, Number(sensory[a.key] || 3)));
+    return pt(i, (val / 5) * maxR).map((v) => v.toFixed(1)).join(',');
+  }).join(' ');
+
+  const labels = axes.map((a, i) => {
+    const [x, y] = pt(i, maxR + 17);
+    return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor">${a.label}</text>`;
+  }).join('');
+
+  return `
+    <svg class="sensory-radar-svg" viewBox="0 0 160 160" role="img" aria-label="Grafik profil sensori 5 sumbu">
+      ${rings}
+      ${spokes}
+      <polygon points="${dataPts}" fill="var(--olive)" fill-opacity="0.34" stroke="var(--brown)" stroke-width="2.2" stroke-linejoin="round"/>
+      ${labels}
+    </svg>
+  `;
+}
+
+/**
+ * Live Visual Cup Builder SVG inside Drink Customizer Modal!
+ */
+function renderLiveCustomCupSvg(product, state) {
+  const isMatcha = product.id.includes('matcha');
+  const isHot = state.temp === 'panas';
+  const isLarge = state.size === 'large';
+  const hasMilk = state.milk !== 'none';
+  const milkColor = state.milk === 'oat' ? '#E4D5BE' : (state.milk === 'almond' ? '#ECE1D0' : '#F6EFE4');
+  const baseColor = isMatcha ? '#4F6D3A' : '#3E251B';
+  const cupTopY = isLarge ? 26 : 36;
+  const cupHeight = 114 - cupTopY;
+  const extraShots = state.shot === 'extra-2' ? 18 : (state.shot === 'extra-1' ? 10 : 0);
+  const baseH = hasMilk ? Math.min(cupHeight * 0.6, 26 + extraShots) : cupHeight * 0.84;
+  const milkH = hasMilk ? Math.max(14, cupHeight * 0.82 - baseH) : 0;
+
+  const steamSvg = isHot
+    ? `<path d="M28 22 C24 14, 32 10, 28 3" stroke="var(--olive)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+       <path d="M44 20 C40 12, 48 8, 44 2" stroke="var(--brown)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+       <path d="M58 22 C54 14, 62 10, 58 4" stroke="var(--olive)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+    : `<rect x="26" y="${cupTopY + 10}" width="12" height="12" rx="3" fill="#FFFFFF" fill-opacity="0.58" stroke="var(--brown)" stroke-opacity="0.3" transform="rotate(-12 32 ${cupTopY + 16})"/>
+       <rect x="46" y="${cupTopY + 14}" width="12" height="12" rx="3" fill="#FFFFFF" fill-opacity="0.55" stroke="var(--brown)" stroke-opacity="0.3" transform="rotate(14 52 ${cupTopY + 20})"/>`;
+
+  const jellySvg = state.toppings.includes('jelly')
+    ? `<rect x="25" y="102" width="10" height="9" rx="2" fill="#1D110C"/><rect x="38" y="103" width="11" height="8" rx="2" fill="#2A1710"/><rect x="52" y="102" width="10" height="9" rx="2" fill="#1D110C"/>`
+    : '';
+  const foamSvg = state.toppings.includes('seasalt') || state.toppings.includes('whip')
+    ? `<ellipse cx="44" cy="${cupTopY + 10}" rx="26" ry="9" fill="#FFFDF8" stroke="var(--brown)" stroke-width="1.5"/>`
+    : '';
+  const caramelSvg = state.toppings.includes('caramel')
+    ? `<path d="M22 ${cupTopY + 12} Q33 ${cupTopY + 20} 44 ${cupTopY + 12} T66 ${cupTopY + 14}" fill="none" stroke="#C7822B" stroke-width="3.2" stroke-linecap="round"/>`
+    : '';
+
+  return `
+    <svg viewBox="0 0 92 124" role="img" aria-label="Pratinjau visual cangkir racikan">
+      <defs>
+        <clipPath id="liveCupClip">
+          <path d="M18 ${cupTopY} H70 L64 112 C63 116 58 118 52 118 H36 C30 118 25 116 24 112 Z"/>
+        </clipPath>
+      </defs>
+      ${steamSvg}
+      <g clip-path="url(#liveCupClip)">
+        ${hasMilk ? `<rect x="16" y="${118 - milkH - baseH}" width="56" height="${milkH + 4}" fill="${milkColor}"/>` : ''}
+        <rect x="16" y="${118 - baseH}" width="56" height="${baseH + 4}" fill="${baseColor}"/>
+        ${jellySvg}
+        ${foamSvg}
+        ${caramelSvg}
+      </g>
+      <path d="M18 ${cupTopY} H70 L64 112 C63 116 58 118 52 118 H36 C30 118 25 116 24 112 Z" fill="none" stroke="var(--brown)" stroke-width="3"/>
+      <path d="M24 ${cupTopY + 8} L28 106" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+      ${isHot ? `<path d="M69 ${cupTopY + 14} H78 C84 ${cupTopY + 14} 86 ${cupTopY + 24} 84 ${cupTopY + 34} C82 ${cupTopY + 42} 76 ${cupTopY + 46} 66 ${cupTopY + 46}" fill="none" stroke="var(--brown)" stroke-width="3" stroke-linecap="round"/>` : `<line x1="52" y1="10" x2="46" y2="${cupTopY + 20}" stroke="var(--brown)" stroke-width="3.5" stroke-linecap="round"/>`}
+    </svg>
+  `;
+}
+
+export function shareProduct(product) {
+  const url = window.location.origin && window.location.origin !== 'null'
+    ? `${window.location.origin}${window.location.pathname}?produk=${product.slug}`
+    : `?produk=${product.slug}`;
+  const shareText = `Coba ${product.name} dari CoffeRi — ${product.shortDesc}`;
+  if (navigator.share) {
+    navigator.share({ title: `${product.name} · CoffeRi`, text: shareText, url }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(`${shareText}\n${url}`).catch(() => {});
+    showToast(`Tautan menu ${product.name} disalin! Siap dibagikan ke WhatsApp.`);
+  }
+}
+
+function renderBentoLookbook() {
+  const wrap = document.getElementById('bentoLookbook');
+  if (!wrap) return;
+  const heroP = getProductById('kopi-gula-aren');
+  const subs = ['cappuccino-cofferi', 'artisan-caffe-latte', 'americano-nusantara', 'matcha-latte']
+    .map((id) => getProductById(id))
+    .filter(Boolean);
+  if (!heroP) return;
+
+  wrap.innerHTML = `
+    <article class="bento-hero" data-bento-detail="${heroP.id}" role="button" tabindex="0" aria-label="Buka detail ${heroP.name}">
+      <img src="${heroP.images[0]}" alt="${heroP.name} — poster resmi CoffeRi" width="760" height="1074" loading="lazy">
+      <div class="bento-hero__veil">
+        <span class="pbadge pbadge--terlaris" style="border-color:#F1ECE2">Signature #1 · Poster Resmi</span>
+        <h3 class="bento-hero__title">${heroP.name}</h3>
+        <p style="font-size:0.86rem;opacity:0.9;max-width:44ch">${heroP.shortDesc}</p>
+        <div class="bento-hero__actions">
+          <button type="button" class="btn btn--olive btn--sm" data-bento-detail="${heroP.id}">Racik · ${formatRp(heroP.price)}</button>
+          <button type="button" class="btn btn--ghost-light btn--sm" data-bento-share="${heroP.id}">Bagikan Menu</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="bento-subgrid">
+      ${subs.map((p) => `
+        <article class="bento-tile" data-bento-detail="${p.id}" role="button" tabindex="0" aria-label="Lihat detail ${p.name}">
+          <img src="${p.images[0]}" alt="${p.name} — poster resmi CoffeRi" width="760" height="1074" loading="lazy">
+          <div class="bento-tile__cap">
+            <strong>${p.name.replace(' CoffeRi', '')}</strong>
+            <div class="bento-tile__row">
+              <span>${formatRp(p.price)}</span>
+              <span style="text-decoration:underline">Racik →</span>
+            </div>
+          </div>
+        </article>
+      `).join('')}
+    </div>
+  `;
+}
+
 function renderProductCard(product, { compact = false } = {}) {
   const isOut = product.stock <= 0 || product.badge === 'Habis';
   const isFav = store.isFavorite(product.id);
@@ -94,6 +253,7 @@ function renderProductCard(product, { compact = false } = {}) {
         <img src="${product.images[0]}" alt="${product.name} — ${product.originFull}" loading="lazy" width="600" height="750">
         <div class="pcard__badges">
           ${product.badge ? `<span class="pbadge ${badgeClass(product.badge)}">${product.badge}</span>` : ''}
+          ${store.quizMatches && store.quizMatches[product.id] ? `<span class="pbadge pbadge--match">★ ${store.quizMatches[product.id]}% Cocok</span>` : ''}
         </div>
         <button type="button" class="pcard__fav ${isFav ? 'is-fav' : ''}" data-action="fav" data-id="${product.id}" aria-label="${isFav ? 'Hapus dari favorit' : 'Simpan ke favorit'}" aria-pressed="${isFav}">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
@@ -176,6 +336,8 @@ function getFilteredProducts() {
 }
 
 export function renderCatalog() {
+  renderBentoLookbook();
+
   // Featured strip (3 andalan utama: Kopi Gula Aren poster, Robusta Empat Lawang Kebun Sendiri, Matcha Latte poster)
   const featuredEl = document.getElementById('featuredGrid');
   if (featuredEl) {
@@ -492,8 +654,27 @@ export function openProductDetail(productId) {
             <button type="button" class="btn btn--outline btn--sm" id="pdFavBtn">
               ${isFav ? '♥ Tersimpan di Favorit' : '♡ Simpan ke Favorit'}
             </button>
+            <button type="button" class="btn btn--outline btn--sm" id="pdShareBtn">Bagikan Menu</button>
             ${isBean ? `<button type="button" class="btn btn--olive btn--sm" id="pdQrBtn">Halaman QR Kemasan</button>` : ''}
           </div>
+          ${p.sensory ? `
+            <div class="sensory-card">
+              ${renderSensoryRadarSvg(p.sensory)}
+              <div style="font-size:0.8rem">
+                <strong style="display:block;font-family:var(--display);font-size:1.15rem;letter-spacing:0.03em;text-transform:uppercase;margin-bottom:4px">Profil Sensori 5 Sumbu</strong>
+                <div style="opacity:0.88">Body ${p.sensory.body}/5 · Cokelat ${p.sensory.choco}/5 · Manis ${p.sensory.sweet}/5 · Keasaman ${p.sensory.acid}/5 · Kafein ${p.sensory.caffeine}/5</div>
+              </div>
+            </div>
+          ` : ''}
+          ${isDrink ? `
+            <div class="live-cup-preview" aria-live="polite">
+              ${renderLiveCustomCupSvg(p, state)}
+              <div style="font-size:0.8rem">
+                <strong style="display:block;font-family:var(--display);font-size:1.15rem;text-transform:uppercase">Pratinjau Cangkir Live</strong>
+                <div style="opacity:0.88;margin-top:2px">${buildVariantLabel()}</div>
+              </div>
+            </div>
+          ` : ''}
         </div>
 
         <div>
@@ -582,6 +763,10 @@ export function openProductDetail(productId) {
           renderModalContent();
         });
 
+        bodyEl.querySelector('#pdShareBtn')?.addEventListener('click', () => {
+          shareProduct(p);
+        });
+
         bodyEl.querySelector('#pdQrBtn')?.addEventListener('click', () => {
           openBeanQrPage(p.id);
         });
@@ -646,6 +831,7 @@ export function openCompareModal() {
           <tr><th>Proses</th>${items.map((p) => `<td><span class="bubble-tag">${p.process}</span></td>`).join('')}</tr>
           <tr><th>Tingkat Sangrai</th>${items.map((p) => `<td>${p.roastLevel} <div class="roast-dots" style="margin-top:4px">${renderRoastDots(p.roastScore)}</div></td>`).join('')}</tr>
           <tr><th>Catatan Rasa</th>${items.map((p) => `<td>${(p.flavorNotes || []).map((n) => n.name).join(', ')}</td>`).join('')}</tr>
+          <tr><th>Profil Sensori</th>${items.map((p) => `<td>${p.sensory ? renderSensoryRadarSvg(p.sensory) : '-'}</td>`).join('')}</tr>
           <tr><th>Cara Seduh Cocok</th>${items.map((p) => `<td>${(p.brewMethods || []).join(', ')}</td>`).join('')}</tr>
           <tr><th>Harga 250g</th>${items.map((p) => `<td><strong>${formatRp(p.price)}</strong></td>`).join('')}</tr>
           <tr>
@@ -914,8 +1100,20 @@ export function initCatalog() {
     });
   });
 
+  document.getElementById('bentoLookbook')?.addEventListener('click', (e) => {
+    const shareBtn = e.target.closest('[data-bento-share]');
+    if (shareBtn) {
+      e.stopPropagation();
+      const prod = getProductById(shareBtn.dataset.bentoShare);
+      if (prod) shareProduct(prod);
+      return;
+    }
+    const card = e.target.closest('[data-bento-detail]');
+    if (card) openProductDetail(card.dataset.bentoDetail);
+  });
+
   store.subscribe((ev) => {
-    if (ev === 'fav-change' || ev === 'compare-change') {
+    if (ev === 'fav-change' || ev === 'compare-change' || ev === 'quiz-match') {
       renderCatalog();
     }
   });

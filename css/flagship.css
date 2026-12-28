@@ -1,0 +1,593 @@
+/* ============================================================================
+   COFFERI FLAGSHIP INTERNATIONAL LAYER — AWWWARDS × ONYX LAB × PORTOFOLIO V7
+   - Interactive 3D Fanned Card Deck on Hero + Cat Mascot Greeting Bubble
+   - Editorial Kinetic Marquee Ticker
+   - Asymmetric Signature Poster Bento Lookbook (5 Real Posters)
+   - Interactive Roast Curve Telemetry SVG & Draggable Roast Lab
+   - 5-Axis SVG Sensory Radar Chart + Live Visual Cup Builder
+   - Double-Walled Illustrated SVG Glass Mug + Animated Nusantara Flight Arcs
+   ============================================================================ */
+
+/* ==================== 1. CAT EMBLEM INTERACTIVE GREETING ==================== */
+.title__emblem {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+}
+.cat-emblem-btn {
+  background: none;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 22px;
+  transition: transform 0.25s var(--ease);
+}
+.cat-emblem-btn:hover {
+  transform: translateY(-3px) scale(1.025);
+}
+.cat-emblem-btn:active {
+  transform: scale(0.97);
+}
+.cat-greet-bubble {
+  position: absolute;
+  top: -10px;
+  right: -18px;
+  max-width: 220px;
+  padding: 7px 13px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--brown);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  box-shadow: 3px 3px 0 var(--olive);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  z-index: 8;
+}
+.cat-greet-bubble.is-on {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 560px) {
+  .cat-greet-bubble {
+    position: static;
+    margin-bottom: 6px;
+    max-width: 90%;
+  }
+}
+
+/* ==================== 2. HERO 3D FANNED CARD DECK ==================== */
+.deck3d-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 295px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 0 8px 6px;
+  perspective: 1100px;
+  z-index: 4;
+}
+@media (max-width: 560px) {
+  .deck3d-wrap {
+    min-height: 265px;
+    justify-content: center;
+    padding-left: 0;
+  }
+}
+
+.deck3d-card {
+  position: absolute;
+  width: min(286px, 78%);
+  margin: 0;
+  padding: 9px 9px 0;
+  background: var(--paper);
+  color: var(--brown);
+  border: 3px solid var(--brown);
+  border-radius: 16px;
+  box-shadow: 7px 7px 0 rgba(29, 24, 23, 0.34);
+  cursor: pointer;
+  transform-origin: center bottom;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    box-shadow 0.35s ease,
+    filter 0.45s ease;
+  user-select: none;
+}
+.deck3d-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  object-position: center 44%;
+  border-radius: 8px;
+  border: 2px solid var(--brown);
+  display: block;
+}
+.deck3d-card figcaption {
+  padding: 8px 4px 10px;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Layered 3D depth slots */
+.deck3d-card[data-pos="0"] {
+  z-index: 4;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(-2.5deg) scale(1);
+}
+.deck3d-card[data-pos="0"]:hover {
+  transform: translate3d(0, -6px, 18px) rotate(-0.8deg) scale(1.02);
+  box-shadow: 10px 12px 0 rgba(29, 24, 23, 0.38);
+}
+.deck3d-card[data-pos="1"] {
+  z-index: 3;
+  opacity: 0.94;
+  filter: brightness(0.95);
+  transform: translate3d(34px, 10px, -40px) rotate(4.5deg) scale(0.93);
+}
+.deck3d-card[data-pos="2"] {
+  z-index: 2;
+  opacity: 0.84;
+  filter: brightness(0.88);
+  transform: translate3d(62px, 18px, -80px) rotate(9.5deg) scale(0.86);
+}
+.deck3d-card[data-pos="3"] {
+  z-index: 1;
+  opacity: 0.65;
+  filter: brightness(0.8);
+  transform: translate3d(82px, 24px, -120px) rotate(13deg) scale(0.8);
+}
+@media (max-width: 560px) {
+  .deck3d-card[data-pos="1"] { transform: translate3d(18px, 8px, -30px) rotate(3.5deg) scale(0.94); }
+  .deck3d-card[data-pos="2"] { transform: translate3d(32px, 14px, -60px) rotate(7deg) scale(0.88); }
+  .deck3d-card[data-pos="3"] { opacity: 0; pointer-events: none; }
+}
+
+/* Delicate SVG rising steam above front card */
+.deck-steam {
+  position: absolute;
+  top: -28px;
+  left: 36%;
+  width: 68px;
+  height: 52px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.deck3d-card[data-pos="0"] .deck-steam { opacity: 0.72; }
+.deck-steam path {
+  fill: none;
+  stroke: #F1ECE2;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: steamWave 3.2s ease-in-out infinite;
+}
+.deck-steam path:nth-child(2) { animation-delay: 1s; }
+.deck-steam path:nth-child(3) { animation-delay: 2s; }
+@keyframes steamWave {
+  0% { stroke-dashoffset: 48; opacity: 0; transform: translateY(8px); }
+  45% { opacity: 0.85; }
+  100% { stroke-dashoffset: -48; opacity: 0; transform: translateY(-10px); }
+}
+
+/* ==================== 3. KINETIC EDITORIAL MARQUEE TICKER ==================== */
+.ticker {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  border: 2.5px solid var(--brown);
+  background: var(--brown);
+  color: var(--paper);
+  padding: 11px 0;
+  box-shadow: 4px 4px 0 var(--olive);
+}
+@media (max-width: 560px) {
+  .ticker { padding: 9px 0; }
+  .ticker__item { font-size: 0.92rem; }
+}
+:root[data-theme="dark"] .ticker {
+  background: #362a27;
+  color: #f5ecdf;
+}
+.ticker__track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: tickerScroll 34s linear infinite;
+}
+.ticker:hover .ticker__track { animation-play-state: paused; }
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker__star {
+  color: var(--sand);
+  font-size: 0.9rem;
+}
+@keyframes tickerScroll {
+  to { transform: translateX(-50%); }
+}
+
+/* ==================== 4. SIGNATURE POSTER BENTO LOOKBOOK ==================== */
+.bento-lookbook {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 880px) {
+  .bento-lookbook {
+    grid-template-columns: 1.08fr 1.25fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+}
+
+.bento-hero {
+  position: relative;
+  border-radius: 22px;
+  border: 3px solid var(--brown);
+  box-shadow: 6px 6px 0 var(--shadow-color);
+  overflow: hidden;
+  min-height: 430px;
+  background: #231713;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+.bento-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  transition: transform 0.65s var(--ease);
+}
+.bento-hero:hover img { transform: scale(1.045); }
+.bento-hero__veil {
+  position: relative;
+  z-index: 2;
+  padding: 58px 20px 18px;
+  background: linear-gradient(0deg, rgba(29, 24, 23, 0.94) 0%, rgba(29, 24, 23, 0.62) 60%, transparent 100%);
+  color: #F1ECE2;
+}
+.bento-hero__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 8px 0 6px;
+}
+.bento-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bento-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.bento-tile {
+  position: relative;
+  border-radius: 18px;
+  border: 2.5px solid var(--brown);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #231713;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.bento-tile:hover {
+  transform: translate(-2px, -4px);
+  box-shadow: 6px 8px 0 var(--olive);
+}
+.bento-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  transition: transform 0.55s var(--ease);
+}
+.bento-tile:hover img { transform: scale(1.06); }
+.bento-tile__cap {
+  position: relative;
+  z-index: 2;
+  padding: 36px 12px 11px;
+  background: linear-gradient(0deg, rgba(29, 24, 23, 0.94) 0%, rgba(29, 24, 23, 0.52) 65%, transparent 100%);
+  color: #F1ECE2;
+}
+.bento-tile__cap strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.bento-tile__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #E3DBCC;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .bento-hero {
+    min-height: 465px;
+  }
+  .bento-hero__veil {
+    padding: 34px 15px 15px;
+    background: linear-gradient(0deg, rgba(29, 24, 23, 0.95) 0%, rgba(29, 24, 23, 0.56) 54%, transparent 100%);
+  }
+  .bento-hero__veil p {
+    font-size: 0.8rem !important;
+    line-height: 1.4;
+  }
+  .bento-subgrid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding: 2px 2px 8px;
+    scrollbar-width: thin;
+  }
+  .bento-tile {
+    flex: 0 0 218px;
+    scroll-snap-align: start;
+  }
+}
+
+/* ==================== 5. INTERACTIVE ROAST CURVE TELEMETRY LAB ==================== */
+.roast-lab {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 22px;
+  border: 2.5px solid rgba(241, 236, 226, 0.35);
+  background: rgba(0, 0, 0, 0.22);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 880px) {
+  .roast-lab {
+    grid-template-columns: 1.12fr 0.88fr;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+.roast-curve-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: rgba(29, 24, 23, 0.55);
+  border: 1.5px solid rgba(241, 236, 226, 0.2);
+}
+
+.roast-slider-wrap {
+  margin-top: 12px;
+}
+.roast-slider {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, #A9824E 0%, #7C4F32 35%, #513224 68%, #24140F 100%);
+  outline: none;
+  accent-color: #F1ECE2;
+  cursor: pointer;
+}
+.roast-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+@media (min-width: 540px) {
+  .roast-presets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.roast-preset-btn {
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1.8px solid rgba(241, 236, 226, 0.35);
+  background: rgba(241, 236, 226, 0.08);
+  color: #F1ECE2;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.roast-preset-btn.is-active {
+  background: #F1ECE2;
+  color: #2B2220;
+  border-color: #F1ECE2;
+}
+
+.roast-readout-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(241, 236, 226, 0.1);
+  border: 2px solid rgba(241, 236, 226, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.roast-live-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.roast-live-bean {
+  width: 58px;
+  height: 72px;
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+.roast-meter-bars {
+  display: grid;
+  gap: 8px;
+}
+.roast-bar-row {
+  display: grid;
+  grid-template-columns: 78px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.roast-bar-track {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: rgba(241, 236, 226, 0.18);
+  overflow: hidden;
+}
+.roast-bar-fill {
+  height: 100%;
+  background: #E3DBCC;
+  border-radius: var(--r-pill);
+  transition: width 0.35s var(--ease);
+}
+
+/* ==================== 6. SENSORY RADAR & LIVE VISUAL CUP BUILDER ==================== */
+.sensory-card {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--sand-soft);
+  border: 2px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: center;
+}
+@media (min-width: 480px) {
+  .sensory-card { grid-template-columns: 150px 1fr; }
+}
+.sensory-radar-svg {
+  width: 146px;
+  height: 146px;
+  margin-inline: auto;
+  display: block;
+}
+
+.live-cup-preview {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--sand-soft);
+  border: 2px solid var(--brown);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.live-cup-preview svg {
+  width: 78px;
+  height: 98px;
+  flex: none;
+}
+
+/* Quiz Match Winner Ribbon on Product Card */
+.pbadge--match {
+  background: #3d6b4a;
+  color: #F1ECE2;
+  border-color: #F1ECE2;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+/* ==================== 7. DOUBLE-WALLED SVG BARISTA GLASS (KENALI RACIKANMU) ==================== */
+.racikan-svg-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.barista-glass-svg {
+  width: 176px;
+  height: 214px;
+  display: block;
+  filter: drop-shadow(5px 7px 0 rgba(81, 66, 64, 0.16));
+}
+.barista-temp-toggle {
+  display: inline-flex;
+  border: 2px solid var(--brown);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--sand-soft);
+}
+.barista-temp-toggle button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--brown);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.barista-temp-toggle button.is-active {
+  background: var(--brown);
+  color: var(--paper);
+}
+
+/* ==================== 8. ANIMATED NUSANTARA FLIGHT ARCS ==================== */
+.map-arc {
+  fill: none;
+  stroke: var(--brown);
+  stroke-width: 2;
+  stroke-opacity: 0.32;
+  stroke-dasharray: 6 6;
+  transition: stroke-opacity 0.3s, stroke-width 0.3s;
+}
+.map-arc.is-active {
+  stroke: var(--brown);
+  stroke-width: 3.2;
+  stroke-opacity: 0.92;
+  stroke-dasharray: 7 5;
+  animation: arcFlow 1.4s linear infinite;
+}
+@keyframes arcFlow {
+  to { stroke-dashoffset: -24; }
+}

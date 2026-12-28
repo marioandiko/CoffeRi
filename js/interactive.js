@@ -19,9 +19,10 @@ import {
   COFFERI_COLLAGE,
   COFFERI_ARTICLES,
   COFFERI_IG_GALLERY,
-  COFFERI_FAQ
+  COFFERI_FAQ,
+  COFFERI_ROAST_PROFILES
 } from '../data/cofferi-data.js';
-import { formatRp, showToast } from './store.js';
+import { store, formatRp, showToast } from './store.js';
 import { openProductDetail, openBeanQrPage, quickAddProduct, getProductById } from './catalog.js';
 
 let modalCtrl = null;
@@ -75,11 +76,99 @@ export function updateStoreClockUI() {
 }
 
 /**
- * 1. KENALI RACIKANMU — ANIMATED SIDE-VIEW LAYERED GLASS CUP
+ * 0. INTERACTIVE ROAST CURVE TELEMETRY & EXPLORER LAB (ALA ONYX COFFEE LAB)
+ */
+export function initRoastLab() {
+  const slider = document.getElementById('roastLabSlider');
+  const presets = Array.from(document.querySelectorAll('#roastPresetBtns [data-roast-val]'));
+  const curveActive = document.getElementById('roastCurveActive');
+  const dot = document.getElementById('roastMarkerDot');
+  const halo = document.getElementById('roastMarkerHalo');
+  const beanFill = document.getElementById('roastLiveBeanFill');
+  const tempEl = document.getElementById('roastLabTemp');
+  const nameEl = document.getElementById('roastLabName');
+  const descEl = document.getElementById('roastLabDesc');
+  const aromaEl = document.getElementById('roastLabAroma');
+  const bBody = document.getElementById('roastBarBody');
+  const vBody = document.getElementById('roastValBody');
+  const bAcid = document.getElementById('roastBarAcid');
+  const vAcid = document.getElementById('roastValAcid');
+  const bSweet = document.getElementById('roastBarSweet');
+  const vSweet = document.getElementById('roastValSweet');
+  const beanName = document.getElementById('roastLabBeanName');
+  const beanBtn = document.getElementById('roastLabBeanBtn');
+
+  if (!slider || !COFFERI_ROAST_PROFILES?.length) return;
+
+  let activeBeanId = 'robusta-empat-lawang';
+  const totalLen = curveActive && typeof curveActive.getTotalLength === 'function' ? curveActive.getTotalLength() : 420;
+  if (curveActive) {
+    curveActive.style.strokeDasharray = `${totalLen}`;
+  }
+
+  function pickProfile(val) {
+    let best = COFFERI_ROAST_PROFILES[0];
+    let minDiff = Infinity;
+    COFFERI_ROAST_PROFILES.forEach((p) => {
+      const diff = Math.abs(p.val - val);
+      if (diff < minDiff) { minDiff = diff; best = p; }
+    });
+    return best;
+  }
+
+  function updateLab(rawVal) {
+    const val = Math.max(0, Math.min(100, Number(rawVal)));
+    const p = pickProfile(val);
+    activeBeanId = p.beanId;
+
+    // Interpolate live temperature & move marker cleanly along the actual SVG Bezier path
+    const liveTemp = Math.round(190 + (val / 100) * 26);
+    const frac = 0.25 + (val / 100) * 0.72;
+    if (curveActive && typeof curveActive.getPointAtLength === 'function') {
+      const lenAt = frac * totalLen;
+      const pt = curveActive.getPointAtLength(lenAt);
+      curveActive.style.strokeDashoffset = `${Math.max(0, totalLen - lenAt)}`;
+      dot?.setAttribute('cx', pt.x.toFixed(1));
+      dot?.setAttribute('cy', pt.y.toFixed(1));
+      halo?.setAttribute('cx', pt.x.toFixed(1));
+      halo?.setAttribute('cy', pt.y.toFixed(1));
+    }
+
+    if (beanFill) beanFill.setAttribute('fill', p.color);
+    if (tempEl) tempEl.textContent = `${liveTemp}°C`;
+    if (nameEl) nameEl.textContent = p.name;
+    if (descEl) descEl.textContent = p.desc;
+    if (aromaEl) aromaEl.textContent = p.aroma;
+    if (bBody) bBody.style.width = `${p.body}%`;
+    if (vBody) vBody.textContent = `${p.body}%`;
+    if (bAcid) bAcid.style.width = `${p.acidity}%`;
+    if (vAcid) vAcid.textContent = `${p.acidity}%`;
+    if (bSweet) bSweet.style.width = `${p.sweetness}%`;
+    if (vSweet) vSweet.textContent = `${p.sweetness}%`;
+    if (beanName) beanName.textContent = p.beanName;
+
+    presets.forEach((btn) => btn.classList.toggle('is-active', Number(btn.dataset.roastVal) === p.val));
+  }
+
+  slider.addEventListener('input', (e) => updateLab(e.target.value));
+  presets.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      slider.value = btn.dataset.roastVal;
+      updateLab(btn.dataset.roastVal);
+    });
+  });
+  beanBtn?.addEventListener('click', () => openProductDetail(activeBeanId));
+
+  updateLab(slider.value || 72);
+}
+
+/**
+ * 1. KENALI RACIKANMU — DOUBLE-WALLED ILLUSTRATED SVG BARISTA GLASS + HOT/ICED TOGGLE
  */
 export function initKenaliRacikan() {
   const tabsEl = document.getElementById('racikanTabs');
-  const cupEl = document.getElementById('racikanCupShell');
+  const svgMount = document.getElementById('racikanSvgMount');
+  const tempToggle = document.getElementById('racikanTempToggle');
   const legendEl = document.getElementById('racikanLegend');
   const nameEl = document.getElementById('racikanName');
   const taglineEl = document.getElementById('racikanTagline');
@@ -89,9 +178,10 @@ export function initKenaliRacikan() {
   const orderBtn = document.getElementById('racikanOrderBtn');
   const replayBtn = document.getElementById('racikanReplayBtn');
 
-  if (!tabsEl || !cupEl) return;
+  if (!tabsEl || !svgMount) return;
 
   let currentRecipe = COFFERI_RECIPES[0];
+  let glassTemp = 'hot';
   let timers = [];
 
   tabsEl.innerHTML = COFFERI_RECIPES.map((r, i) => `
@@ -111,10 +201,61 @@ export function initKenaliRacikan() {
     if (ratioEl) ratioEl.textContent = recipe.ratio;
     if (strengthEl) strengthEl.textContent = recipe.strength;
 
-    // Render empty layers first (0%), then animate filling sequentially bottom-to-top!
-    cupEl.innerHTML = recipe.layers.map((layer, idx) => `
-      <div class="cup-layer" data-layer-idx="${idx}" style="background:${layer.color};height:0%" title="${layer.label}"></div>
-    `).join('');
+    // Build double-walled illustrated SVG glass (interior y: 48..190 => height 142)
+    const innerTop = 50;
+    const innerBottom = 190;
+    const innerH = innerBottom - innerTop;
+    let cursorY = innerBottom;
+    const rectsData = recipe.layers.map((layer) => {
+      const h = (layer.pct / 100) * innerH;
+      const y = cursorY - h;
+      cursorY = y;
+      return { ...layer, y, h };
+    });
+
+    const isCapp = recipe.id === 'cappuccino';
+    const topVisual = glassTemp === 'hot'
+      ? `<g opacity="0.72">
+           <path d="M56 38 C50 26, 62 18, 56 6" fill="none" stroke="var(--olive)" stroke-width="3" stroke-linecap="round"/>
+           <path d="M78 35 C72 22, 84 14, 78 4" fill="none" stroke="var(--brown)" stroke-width="3" stroke-linecap="round"/>
+           <path d="M100 38 C94 26, 106 18, 100 8" fill="none" stroke="var(--olive)" stroke-width="2.6" stroke-linecap="round"/>
+         </g>`
+      : `<g opacity="0.65">
+           <rect x="44" y="62" width="22" height="22" rx="5" fill="#FFFFFF" stroke="var(--brown)" stroke-opacity="0.35" stroke-width="1.5" transform="rotate(-14 55 73)"/>
+           <rect x="76" y="68" width="22" height="22" rx="5" fill="#FFFFFF" stroke="var(--brown)" stroke-opacity="0.35" stroke-width="1.5" transform="rotate(12 87 79)"/>
+           <line x1="108" y1="16" x2="92" y2="92" stroke="var(--brown)" stroke-width="5" stroke-linecap="round"/>
+         </g>`;
+
+    const cocoaDust = isCapp
+      ? `<g fill="#4B2E22" opacity="0.7"><circle cx="58" cy="${cursorY + 5}" r="1.8"/><circle cx="72" cy="${cursorY + 7}" r="2"/><circle cx="84" cy="${cursorY + 4}" r="1.7"/><circle cx="96" cy="${cursorY + 7}" r="1.9"/><circle cx="65" cy="${cursorY + 9}" r="1.5"/></g>`
+      : '';
+
+    svgMount.innerHTML = `
+      <svg class="barista-glass-svg" viewBox="0 0 180 215" role="img" aria-label="Ilustrasi lapisan ${recipe.name}">
+        <defs>
+          <clipPath id="baristaInnerClip">
+            <path d="M32 48 H126 L118 168 C117 183 105 192 90 192 H68 C53 192 41 183 40 168 Z"/>
+          </clipPath>
+        </defs>
+        ${topVisual}
+        <!-- Glass interior background -->
+        <path d="M32 48 H126 L118 168 C117 183 105 192 90 192 H68 C53 192 41 183 40 168 Z" fill="rgba(255,255,255,0.45)"/>
+        <!-- Animated layers -->
+        <g clip-path="url(#baristaInnerClip)">
+          ${rectsData.map((l, idx) => `
+            <rect data-svg-layer="${idx}" x="28" y="${innerBottom}" width="104" height="0" fill="${l.color}" style="transition: y 0.65s cubic-bezier(.2,.8,.2,1), height 0.65s cubic-bezier(.2,.8,.2,1)"/>
+          `).join('')}
+          ${cocoaDust}
+          <!-- Specular double-wall glass reflection -->
+          <path d="M40 58 L46 168" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="5" stroke-linecap="round"/>
+          <path d="M116 58 L111 154" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- Outer double-walled glass outline + handle -->
+        <path d="M26 44 H132 L123 170 C122 189 107 199 90 199 H68 C51 199 36 189 35 170 Z" fill="none" stroke="var(--brown)" stroke-width="4"/>
+        <path d="M32 48 H126 L118 168 C117 183 105 192 90 192 H68 C53 192 41 183 40 168 Z" fill="none" stroke="var(--brown)" stroke-opacity="0.35" stroke-width="1.6"/>
+        <path d="M130 68 H146 C158 68 164 78 164 94 C164 114 156 128 142 128 H126" fill="none" stroke="var(--brown)" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+    `;
 
     legendEl.innerHTML = recipe.layers.map((layer, idx) => `
       <div class="racikan-legend-item" data-leg-idx="${idx}">
@@ -123,13 +264,16 @@ export function initKenaliRacikan() {
       </div>
     `).join('');
 
-    recipe.layers.forEach((layer, idx) => {
+    rectsData.forEach((l, idx) => {
       const t = setTimeout(() => {
-        const layerEl = cupEl.querySelector(`[data-layer-idx="${idx}"]`);
+        const rEl = svgMount.querySelector(`[data-svg-layer="${idx}"]`);
         const legEl = legendEl.querySelector(`[data-leg-idx="${idx}"]`);
-        if (layerEl) layerEl.style.height = `${layer.pct}%`;
+        if (rEl) {
+          rEl.setAttribute('y', String(l.y.toFixed(1)));
+          rEl.setAttribute('height', String((l.h + 1).toFixed(1)));
+        }
         if (legEl) legEl.classList.add('is-shown');
-      }, 90 + idx * 240);
+      }, 90 + idx * 230);
       timers.push(t);
     });
   }
@@ -145,6 +289,14 @@ export function initKenaliRacikan() {
       t.setAttribute('aria-selected', String(active));
     });
     renderRecipe(found);
+  });
+
+  tempToggle?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rtemp]');
+    if (!b) return;
+    glassTemp = b.dataset.rtemp;
+    tempToggle.querySelectorAll('button').forEach((x) => x.classList.toggle('is-active', x === b));
+    renderRecipe(currentRecipe);
   });
 
   replayBtn?.addEventListener('click', () => renderRecipe(currentRecipe));
@@ -316,6 +468,7 @@ export function initBrewGuide() {
  */
 export function initNusantaraMap() {
   const pinsGroup = document.getElementById('mapPinsGroup');
+  const arcsGroup = document.getElementById('mapArcsGroup');
   const pillsWrap = document.getElementById('originPills');
   const imgEl = document.getElementById('originImg');
   const regionEl = document.getElementById('originRegionTag');
@@ -330,6 +483,16 @@ export function initNusantaraMap() {
   if (!pinsGroup || !pillsWrap) return;
 
   let activeOrigin = COFFERI_ORIGINS[0];
+
+  // Render animated curved origin arcs radiating from Empat Lawang (Kebun Sendiri)
+  const homeOrigin = COFFERI_ORIGINS[0];
+  if (arcsGroup && homeOrigin) {
+    arcsGroup.innerHTML = COFFERI_ORIGINS.slice(1).map((o) => {
+      const mx = (homeOrigin.x + o.x) / 2;
+      const my = Math.min(homeOrigin.y, o.y) - 44;
+      return `<path class="map-arc" data-arc-id="${o.id}" d="M${homeOrigin.x},${homeOrigin.y} Q${mx.toFixed(1)},${my.toFixed(1)} ${o.x},${o.y}"/>`;
+    }).join('');
+  }
 
   // Render SVG clickable pins (with clean non-overlapping label positions for Sumatra origins)
   pinsGroup.innerHTML = COFFERI_ORIGINS.map((o, idx) => {
@@ -368,6 +531,7 @@ export function initNusantaraMap() {
     activeOrigin = found;
 
     pinsGroup.querySelectorAll('.map-pin').forEach((g) => g.classList.toggle('is-active', g.dataset.originId === id));
+    arcsGroup?.querySelectorAll('.map-arc').forEach((p) => p.classList.toggle('is-active', id === homeOrigin.id || p.dataset.arcId === id));
     pillsWrap.querySelectorAll('.cat-tab').forEach((b) => {
       const act = b.dataset.originId === id;
       b.classList.toggle('is-active', act);
@@ -481,9 +645,12 @@ export function openTasteQuiz() {
       });
     } else {
       const recs = computeRecommendations();
+      const matchMap = {};
+      recs.forEach(({ product, match }) => { matchMap[product.id] = match; });
+      store.saveQuizMatches(matchMap);
       const bodyHtml = `
         <div class="alert-box alert-box--green">
-          <strong>Ini 3 kopi CoffeRi yang paling cocok dengan seleramu!</strong> Bisa langsung dimasukkan ke keranjang atau atur dulu racikan &amp; gilingannya.
+          <strong>Ini 3 kopi CoffeRi yang paling cocok dengan seleramu!</strong> Lencana <em>★ Cocok Untukmu</em> sekarang juga otomatis tampil di kartu katalog menu.
         </div>
         <div style="display:flex;flex-direction:column;gap:12px">
           ${recs.map(({ product: p, match }, idx) => `

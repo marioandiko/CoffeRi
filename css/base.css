@@ -251,14 +251,17 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 @media (max-width: 440px) {
   .sticky-nav {
     padding: 6px 8px;
-    gap: 6px;
+    gap: 4px;
+  }
+  .sticky-nav__brand-mob {
+    padding-left: 2px;
   }
   .sticky-nav__brand-mob img {
     height: 18px !important;
   }
-  .sticky-nav__right { gap: 5px; }
-  .nav-fav-btn { display: none; }
-  .nav-cart-btn { padding: 0 11px; }
+  .sticky-nav__right { gap: 4px; }
+  .sticky-nav .nav-fav-btn { display: none; }
+  .sticky-nav .nav-cart-btn { padding: 0 10px; }
 }
 @media (min-width: 960px) {
   .sticky-nav__brand-mob { display: none; }

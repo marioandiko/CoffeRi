@@ -30,10 +30,11 @@
   <!-- Instant Dark Mode restore (persis kode Portofolio v7) -->
   <script>try{if(localStorage.getItem('cofferi_tema')==='gelap')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 
-  <link rel="stylesheet" href="./css/tokens.css?v=5">
-  <link rel="stylesheet" href="./css/base.css?v=5">
-  <link rel="stylesheet" href="./css/sections.css?v=5">
-  <link rel="stylesheet" href="./css/modals.css?v=5">
+  <link rel="stylesheet" href="./css/tokens.css?v=7">
+  <link rel="stylesheet" href="./css/base.css?v=7">
+  <link rel="stylesheet" href="./css/sections.css?v=7">
+  <link rel="stylesheet" href="./css/modals.css?v=7">
+  <link rel="stylesheet" href="./css/flagship.css?v=7">
 
   <script type="application/ld+json">
   {
@@ -165,13 +166,16 @@
       </div>
     </div>
 
-    <!-- ==================== JUDUL BESAR (.title — PERSIS PORTOFOLIO V7 + LOGO KUCING COFFERI) ==================== -->
+    <!-- ==================== JUDUL BESAR (.title — PORTOFOLIO V7 + INTERACTIVE CAT LOGO) ==================== -->
     <section class="title" aria-labelledby="judul">
       <span class="title__circle" aria-hidden="true"></span>
       <span class="title__burst" aria-hidden="true"><svg width="46" height="46"><use href="#ico-bean"/></svg></span>
       <div class="title__emblem">
-        <img src="./assets/images/logo-cofferi-cat-dark.png" alt="Logo Resmi Kucing CoffeRi" class="brand-logo--dark" width="190" height="104">
-        <img src="./assets/images/logo-cofferi-cat-light.png" alt="Logo Resmi Kucing CoffeRi" class="brand-logo--light" width="190" height="104">
+        <p class="cat-greet-bubble" id="catGreetBubble" aria-live="polite">Segar dari Kebun Empat Lawang!</p>
+        <button type="button" class="cat-emblem-btn" id="catEmblemBtn" aria-label="Sapa maskot kucing CoffeRi">
+          <img src="./assets/images/logo-cofferi-cat-dark.png" alt="Logo Resmi Kucing CoffeRi" class="brand-logo--dark" width="190" height="104">
+          <img src="./assets/images/logo-cofferi-cat-light.png" alt="Logo Resmi Kucing CoffeRi" class="brand-logo--light" width="190" height="104">
+        </button>
       </div>
       <h1 id="judul" class="sr-only">CoffeRi</h1>
       <p class="tags">Coffee for Fellowship, Energy, and Relaxing Ideas</p>
@@ -209,7 +213,7 @@
           </div>
         </div>
 
-        <!-- Panggung Kanan Polaroid Berpita Selotip (Persis .stage Portofolio v7) -->
+        <!-- Panggung Kanan 3D Fanned Polaroid Deck (Flagship Interactive) -->
         <div class="stage">
           <div class="stage__panel" id="heroVisualCard">
             <div class="stamp" aria-hidden="true">
@@ -218,18 +222,37 @@
               <span>Kebun Sendiri</span>
             </div>
 
-            <div class="stage__photo-wrap">
-              <figure class="stage__photo">
+            <div class="deck3d-wrap" id="heroDeck3d" aria-label="Tumpukan foto 3D CoffeRi — klik untuk memutar">
+              <figure class="deck3d-card" data-idx="0" data-pos="0">
+                <svg class="deck-steam" viewBox="0 0 80 60" aria-hidden="true"><path d="M22 52 C14 36, 30 24, 20 8"/><path d="M40 54 C32 34, 48 22, 38 4"/><path d="M58 50 C50 36, 66 26, 56 10"/></svg>
                 <span class="tape tape--l" aria-hidden="true"></span>
                 <span class="tape tape--r" aria-hidden="true"></span>
-                <img id="heroMainImg" src="./assets/images/hero-burlap-cup.webp" alt="Karung goni menumpahkan biji kopi sangrai di samping cangkir espresso beruap CoffeRi" width="1344" height="756" fetchpriority="high">
-                <figcaption id="heroCaptionTitle">Karung Goni &amp; Espresso · CoffeRi</figcaption>
+                <img src="./assets/images/hero-burlap-cup.webp" alt="Karung goni menumpahkan biji kopi sangrai di samping cangkir espresso beruap CoffeRi" width="1344" height="756" fetchpriority="high">
+                <figcaption>Karung Goni &amp; Espresso · CoffeRi</figcaption>
+              </figure>
+              <figure class="deck3d-card" data-idx="1" data-pos="1">
+                <span class="tape tape--l" aria-hidden="true"></span>
+                <span class="tape tape--r" aria-hidden="true"></span>
+                <img src="./assets/images/kebun-empat-lawang.webp" alt="Ceri kopi matang dari kebun sendiri CoffeRi di Empat Lawang" width="1280" height="661" loading="lazy">
+                <figcaption>Kebun Sendiri · Empat Lawang</figcaption>
+              </figure>
+              <figure class="deck3d-card" data-idx="2" data-pos="2">
+                <span class="tape tape--l" aria-hidden="true"></span>
+                <span class="tape tape--r" aria-hidden="true"></span>
+                <img src="./assets/images/menu-gula-aren.webp" alt="Poster resmi Kopi Gula Aren CoffeRi Super Smooth" width="760" height="1074" loading="lazy">
+                <figcaption>Kopi Gula Aren · Super Smooth</figcaption>
+              </figure>
+              <figure class="deck3d-card" data-idx="3" data-pos="3">
+                <span class="tape tape--l" aria-hidden="true"></span>
+                <span class="tape tape--r" aria-hidden="true"></span>
+                <img src="./assets/images/prod-empat-lawang.webp" alt="Kemasan Robusta Empat Lawang Kebun Sendiri 250g berlogo kucing" width="900" height="900" loading="lazy">
+                <figcaption>Robusta Empat Lawang · 250G</figcaption>
               </figure>
             </div>
 
-            <svg class="orbit" viewBox="0 0 120 120" aria-hidden="true">
+            <svg class="orbit" id="heroOrbitSeal" viewBox="0 0 120 120" aria-hidden="true">
               <defs><path id="lingkar-cofferi" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-              <g class="orbit__ring"><text><textPath href="#lingkar-cofferi" textLength="272" lengthAdjust="spacing">ROBUSTA EMPAT LAWANG • KEBUN SENDIRI •</textPath></text></g>
+              <g class="orbit__ring" id="orbitRingGroup"><text><textPath href="#lingkar-cofferi" textLength="272" lengthAdjust="spacing">ROBUSTA EMPAT LAWANG • KEBUN SENDIRI •</textPath></text></g>
               <use href="#ico-bean" x="42" y="42" width="36" height="36"/>
             </svg>
 
@@ -249,12 +272,28 @@
         </div>
 
         <ul class="stats" aria-label="Ringkasan CoffeRi">
-          <li><b>100%</b><span>Kebun sendiri<br>Empat Lawang</span></li>
-          <li><b>20</b><span>Pilihan kopi,<br>matcha &amp; alat</span></li>
-          <li><b>6</b><span>Dataran tinggi<br>Nusantara</span></li>
-          <li><b>0</b><span>Wajib daftar<br>pesan via WA</span></li>
+          <li><b data-count="100" data-suffix="%">100%</b><span>Kebun sendiri<br>Empat Lawang</span></li>
+          <li><b data-count="20">20</b><span>Pilihan kopi,<br>matcha &amp; alat</span></li>
+          <li><b data-count="6">6</b><span>Dataran tinggi<br>Nusantara</span></li>
+          <li><b data-count="0">0</b><span>Wajib daftar<br>pesan via WA</span></li>
         </ul>
       </section>
+
+      <!-- ==================== KINETIC EDITORIAL MARQUEE TICKER ==================== -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span class="ticker__item"><span class="ticker__star">★</span> 100% ROBUSTA EMPAT LAWANG KEBUN SENDIRI</span>
+          <span class="ticker__item"><span class="ticker__star">★</span> COFFEE FOR FELLOWSHIP, ENERGY &amp; RELAXING IDEAS</span>
+          <span class="ticker__item"><span class="ticker__star">★</span> ROASTED FRESH WEEKLY</span>
+          <span class="ticker__item"><span class="ticker__star">★</span> AROMA COKELAT ALAMI &amp; RENDAH ASAM</span>
+          <span class="ticker__item"><span class="ticker__star">★</span> GRATIS ONGKIR MIN. RP 150.000</span>
+          <span class="ticker__item"><span class="ticker__star">★</span> 100% ROBUSTA EMPAT LAWANG KEBUN SENDIRI</span>
+          <span class="ticker__item"><span class="ticker__star">★</span> COFFEE FOR FELLOWSHIP, ENERGY &amp; RELAXING IDEAS</span>
+          <span class="ticker__item"><span class="ticker__star">★</span> ROASTED FRESH WEEKLY</span>
+          <span class="ticker__item"><span class="ticker__star">★</span> AROMA COKELAT ALAMI &amp; RENDAH ASAM</span>
+          <span class="ticker__item"><span class="ticker__star">★</span> GRATIS ONGKIR MIN. RP 150.000</span>
+        </div>
+      </div>
 
       <!-- ==================== KOLASE FOTO BERJALAN 2 BARIS (PERSIS TEMA.CSS) ==================== -->
       <section class="collage" aria-label="Kolase foto kopi CoffeRi">
@@ -312,16 +351,85 @@
             </button>
           </div>
         </div>
+
+        <!-- INTERACTIVE ROAST CURVE TELEMETRY & EXPLORER LAB (ALA ONYX COFFEE LAB) -->
+        <div class="roast-lab" id="roastLab" aria-label="Roast Explorer Lab Interaktif">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+              <strong style="font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:0.04em;text-transform:uppercase">Interactive Roast Curve Telemetry</strong>
+              <span class="hand-accent" style="font-size:1.05rem">Geser untuk eksplorasi profil sangrai</span>
+            </div>
+            <svg class="roast-curve-svg" viewBox="0 0 460 175" role="img" aria-label="Kurva suhu sangrai kopi CoffeRi">
+              <g stroke="#F1ECE2" stroke-opacity="0.14" stroke-width="1">
+                <line x1="42" y1="28" x2="438" y2="28"/><line x1="42" y1="68" x2="438" y2="68"/>
+                <line x1="42" y1="108" x2="438" y2="108"/><line x1="42" y1="146" x2="438" y2="146"/>
+              </g>
+              <g fill="#E3DBCC" font-family="Figtree,sans-serif" font-size="10" font-weight="700" opacity="0.8">
+                <text x="8" y="32">220°C</text><text x="8" y="72">205°C</text><text x="8" y="112">185°C</text><text x="8" y="150">155°C</text>
+                <text x="58" y="164">Drying</text><text x="158" y="164">Maillard</text><text x="262" y="164">First Crack</text><text x="364" y="164">Development</text>
+              </g>
+              <!-- Roast curve path -->
+              <path id="roastCurveBase" d="M46,144 C112,138 168,108 232,78 C295,48 355,34 432,26" fill="none" stroke="#E3DBCC" stroke-opacity="0.32" stroke-width="3" stroke-dasharray="6 5"/>
+              <path id="roastCurveActive" d="M46,144 C112,138 168,108 232,78 C295,48 355,34 432,26" fill="none" stroke="#E2A34C" stroke-width="4" stroke-linecap="round"/>
+              <!-- Sweet spot indicator -->
+              <circle id="roastMarkerHalo" cx="335" cy="41" r="13" fill="#E2A34C" opacity="0.28"/>
+              <circle id="roastMarkerDot" cx="335" cy="41" r="6.5" fill="#F1ECE2" stroke="#2B2220" stroke-width="2.5"/>
+            </svg>
+
+            <div class="roast-slider-wrap">
+              <label for="roastLabSlider" class="sr-only">Geser tingkat sangrai</label>
+              <input type="range" id="roastLabSlider" class="roast-slider" min="0" max="100" value="72">
+              <div class="roast-presets" id="roastPresetBtns">
+                <button type="button" class="roast-preset-btn" data-roast-val="18">Light · 196°C</button>
+                <button type="button" class="roast-preset-btn" data-roast-val="46">Medium · 203°C</button>
+                <button type="button" class="roast-preset-btn is-active" data-roast-val="72">Empat Lawang · 208°C</button>
+                <button type="button" class="roast-preset-btn" data-roast-val="96">Bold · 215°C</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="roast-readout-card" aria-live="polite">
+            <div class="roast-live-head">
+              <svg class="roast-live-bean" viewBox="0 0 60 76" aria-hidden="true">
+                <ellipse id="roastLiveBeanFill" cx="30" cy="38" rx="23" ry="32" fill="#513123" stroke="#F1ECE2" stroke-width="3" transform="rotate(-14 30 38)"/>
+                <path d="M26 10 C19 30, 41 44, 34 66" fill="none" stroke="#E3DBCC" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div style="font-family:var(--display);font-size:2.1rem;line-height:1" id="roastLabTemp">208°C</div>
+                <strong id="roastLabName" style="font-size:0.9rem;display:block">Medium-Dark · Empat Lawang Sweet Spot</strong>
+              </div>
+            </div>
+            <p id="roastLabDesc" style="font-size:0.84rem;opacity:0.92"></p>
+            <div style="font-size:0.8rem;font-weight:700;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.2)">
+              Aroma: <span id="roastLabAroma">Cokelat Hitam Murni, Kacang Panggang, Rendah Asam</span>
+            </div>
+            <div class="roast-meter-bars">
+              <div class="roast-bar-row"><span>Body</span><div class="roast-bar-track"><div class="roast-bar-fill" id="roastBarBody" style="width:92%"></div></div><span id="roastValBody">92%</span></div>
+              <div class="roast-bar-row"><span>Keasaman</span><div class="roast-bar-track"><div class="roast-bar-fill" id="roastBarAcid" style="width:22%"></div></div><span id="roastValAcid">22%</span></div>
+              <div class="roast-bar-row"><span>Manis</span><div class="roast-bar-track"><div class="roast-bar-fill" id="roastBarSweet" style="width:80%"></div></div><span id="roastValSweet">80%</span></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed rgba(241,236,226,0.28)">
+              <small>Cocok: <strong id="roastLabBeanName">Robusta Empat Lawang</strong></small>
+              <button type="button" class="btn btn--olive btn--sm" id="roastLabBeanBtn">Lihat Biji Ini</button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- ==================== PANEL 02: PRODUK ANDALAN & PROMO (PANEL SAND NOTCHED) ==================== -->
+      <!-- ==================== PANEL 02: SIGNATURE POSTER LOOKBOOK & PROMO (PANEL SAND NOTCHED) ==================== -->
       <section class="panel panel--sand panel--notched" id="andalan" aria-labelledby="andalanTitle">
         <div class="panel__head">
           <span class="secno">02</span>
-          <h2 id="andalanTitle">Produk Andalan &amp; Promo</h2>
+          <h2 id="andalanTitle">Signature Lookbook &amp; Promo</h2>
           <span class="panel__rule" aria-hidden="true"></span>
           <button type="button" class="btn btn--olive btn--sm" id="openSamplerQuickBtn">Paket Coba 3 Kopi</button>
         </div>
+        <p class="panel__sub">
+          Etalase kampanye 5 minuman resmi CoffeRi (klik untuk langsung racik atau bagikan ke teman) beserta promo voucher aktif hari ini.
+        </p>
+
+        <!-- Asymmetric Editorial Bento Lookbook (5 Official Posters) -->
+        <div class="bento-lookbook" id="bentoLookbook" style="margin-bottom:22px"></div>
 
         <div class="promo-ribbon" aria-label="Promo aktif CoffeRi">
           <div>
@@ -436,9 +544,12 @@
 
         <div class="racikan-grid">
           <div class="racikan-stage">
-            <div class="glass-cup-box" aria-hidden="true">
-              <div class="cup-shell" id="racikanCupShell"></div>
-              <div class="cup-handle"></div>
+            <div class="racikan-svg-stage">
+              <div id="racikanSvgMount" aria-hidden="true"></div>
+              <div class="barista-temp-toggle" id="racikanTempToggle" role="group" aria-label="Mode suhu tampilan gelas">
+                <button type="button" class="is-active" data-rtemp="hot">Panas (Uap)</button>
+                <button type="button" data-rtemp="iced">Dingin (Es)</button>
+              </div>
             </div>
             <div class="racikan-legend" id="racikanLegend" aria-live="polite"></div>
           </div>
@@ -555,6 +666,7 @@
               <path class="map-island" d="M674,176 L696,172 L704,214 L682,218 Z"/>
               <path class="map-island" d="M680,256 L726,254 L728,270 L682,272 Z"/>
               <path class="map-island" d="M756,214 L806,204 L858,224 L936,246 L948,306 L888,314 L828,292 L784,264 L752,238 Z"/>
+              <g id="mapArcsGroup"></g>
               <g id="mapPinsGroup"></g>
             </svg>
             <div class="origin-pills-mobile" id="originPills" role="tablist" aria-label="Pilih asal kopi Nusantara"></div>
@@ -876,6 +988,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script type="module" src="./js/main.js?v=5"></script>
+  <script type="module" src="./js/main.js?v=7"></script>
 </body>
 </html>

@@ -61,7 +61,7 @@
 .pairing-item img { width: 52px; height: 52px; border-radius: 9px; object-fit: cover; flex: none; border: 1.5px solid var(--brown); }
 .pairing-item__info { flex: 1; min-width: 0; }
 .pairing-item__info strong { display: block; font-size: 0.82rem; line-height: 1.2; }
-.pairing-item__info small { font-size: 0.75rem; font-weight: 700; color: var(--olive); }
+.pairing-item__info small { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: 700; color: var(--olive); white-space: nowrap; }
 
 /* Cart Drawer */
 .drawer-backdrop { position: fixed; inset: 0; z-index: 2100; background: rgba(29, 24, 23, 0.7); backdrop-filter: blur(4px); display: flex; justify-content: flex-end; }

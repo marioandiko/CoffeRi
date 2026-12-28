@@ -1,9 +1,10 @@
 /**
  * ============================================================================
- * COFFERI × PORTOFOLIO V7 ANIMATIONS
+ * COFFERI FLAGSHIP ANIMATIONS — AWWWARDS MOTION ENGINE
  * - Preloader cangkir 0-100% (<= 2 detik + tombol Lewati)
- * - Polaroid Hero Stage Switcher + Biji Melayang Kursor
- * - GSAP ScrollTrigger "Dari Biji ke Cangkir" + Reveal Halus
+ * - Hero 3D Fanned Card Deck + Interactive Cat Mascot Greetings
+ * - Scroll-Scrubbed Orbit Seal + Animated Stat Counters
+ * - GSAP ScrollTrigger "Dari Biji ke Cangkir" + Magnetic Desktop Buttons
  * - Mode Gelap / Terang (persis Portofolio v7) + Scroll Progress + Dock Top
  * ============================================================================
  */
@@ -12,27 +13,11 @@ import { showToast } from './store.js';
 
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const HERO_STAGE_PHOTOS = [
-  {
-    src: './assets/images/hero-burlap-cup.webp',
-    alt: 'Karung goni menumpahkan biji kopi sangrai di samping cangkir espresso beruap CoffeRi',
-    caption: 'Karung Goni & Espresso · CoffeRi'
-  },
-  {
-    src: './assets/images/kebun-empat-lawang.webp',
-    alt: 'Ceri kopi matang dari kebun sendiri CoffeRi di Empat Lawang, Sumatra Selatan',
-    caption: 'Kebun Sendiri · Empat Lawang'
-  },
-  {
-    src: './assets/images/menu-gula-aren.webp',
-    alt: 'Poster resmi Kopi Gula Aren CoffeRi Super Smooth',
-    caption: 'Kopi Gula Aren · Signature CoffeRi'
-  },
-  {
-    src: './assets/images/prod-empat-lawang.webp',
-    alt: 'Kemasan Robusta Empat Lawang Kebun Sendiri CoffeRi 250g berlogo kucing',
-    caption: 'Robusta Empat Lawang · 250G'
-  }
+const CAT_GREETINGS = [
+  'Meow! Segar dari Kebun Empat Lawang!',
+  'Coffee for Fellowship, Energy & Relaxing Ideas',
+  'Rendah asam & cokelat alami — aman di lambung!',
+  'Coba Kopi Gula Aren Super Smooth yuk!'
 ];
 
 export function initPreloader() {
@@ -60,17 +45,17 @@ export function initPreloader() {
 
   skipBtn?.addEventListener('click', dismiss);
 
-  const duration = 1400;
+  const duration = 1350;
   const start = performance.now();
 
   function step(now) {
     if (finished) return;
-    const progress = Math.min(1, (now - start) / duration);
+    const progress = Math.max(0, Math.min(1, (now - start) / duration));
     const pct = Math.round(progress * 100);
     if (pctEl) pctEl.textContent = `${pct}%`;
     if (barFill) barFill.style.width = `${pct}%`;
 
-    const h = Math.round(progress * 66);
+    const h = Math.max(0, Math.round(progress * 66));
     const y = 108 - h;
     if (liquid) {
       liquid.setAttribute('y', String(y));
@@ -79,7 +64,7 @@ export function initPreloader() {
     if (crema) crema.setAttribute('y', String(Math.max(40, y - 5)));
 
     if (progress < 1) requestAnimationFrame(step);
-    else setTimeout(dismiss, 160);
+    else setTimeout(dismiss, 140);
   }
 
   requestAnimationFrame(step);
@@ -87,40 +72,95 @@ export function initPreloader() {
 }
 
 export function initHero() {
+  // 1. Cat Mascot Greeting Bubble (signature Portfolio v7 playful soul!)
+  const catBtn = document.getElementById('catEmblemBtn');
+  const catBubble = document.getElementById('catGreetBubble');
+  let greetIdx = 0;
+  let bubbleTimer = null;
+
+  if (catBtn && catBubble) {
+    const showGreeting = () => {
+      catBubble.textContent = CAT_GREETINGS[greetIdx % CAT_GREETINGS.length];
+      greetIdx += 1;
+      catBubble.classList.add('is-on');
+      if (bubbleTimer) clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => catBubble.classList.remove('is-on'), 2800);
+    };
+    catBtn.addEventListener('click', showGreeting);
+  }
+
+  // 2. Interactive 3D Fanned Card Deck
   const hero = document.getElementById('heroSection');
-  const mainImg = document.getElementById('heroMainImg');
-  const capTitle = document.getElementById('heroCaptionTitle');
+  const deck = document.getElementById('heroDeck3d');
+  const cards = Array.from(document.querySelectorAll('#heroDeck3d .deck3d-card'));
   const dots = Array.from(document.querySelectorAll('#heroDots .stage__dot'));
   const prevBtn = document.getElementById('heroPrevBtn');
   const nextBtn = document.getElementById('heroNextBtn');
 
+  const total = cards.length || 4;
   let activeIdx = 0;
+  let autoTimer = null;
 
   function applySlide(idx) {
-    activeIdx = (idx + HERO_STAGE_PHOTOS.length) % HERO_STAGE_PHOTOS.length;
-    const s = HERO_STAGE_PHOTOS[activeIdx];
-    if (mainImg) {
-      mainImg.src = s.src;
-      mainImg.alt = s.alt;
-    }
-    if (capTitle) capTitle.textContent = s.caption;
+    activeIdx = ((idx % total) + total) % total;
+    cards.forEach((card, i) => {
+      const pos = (i - activeIdx + total) % total;
+      card.setAttribute('data-pos', String(pos));
+    });
     dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
   }
 
-  dots.forEach((b) => b.addEventListener('click', () => applySlide(Number(b.dataset.slide))));
-  prevBtn?.addEventListener('click', () => applySlide(activeIdx - 1));
-  nextBtn?.addEventListener('click', () => applySlide(activeIdx + 1));
+  dots.forEach((b) => b.addEventListener('click', () => {
+    applySlide(Number(b.dataset.slide));
+    restartAuto();
+  }));
+  prevBtn?.addEventListener('click', () => { applySlide(activeIdx - 1); restartAuto(); });
+  nextBtn?.addEventListener('click', () => { applySlide(activeIdx + 1); restartAuto(); });
 
-  // Subtle floating coffee beans cursor parallax (desktop only)
-  if (!prefersReduced && hero && window.matchMedia('(pointer: fine)').matches) {
-    const beans = Array.from(document.querySelectorAll('#floatingBeansLayer .float-bean'));
-    hero.addEventListener('mousemove', (e) => {
-      const r = hero.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      beans.forEach((b) => {
-        const d = Number(b.dataset.depth || 0.04);
-        b.style.transform = `translate3d(${nx * 700 * d}px, ${ny * 500 * d}px, 0) rotate(${nx * 16}deg)`;
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const pos = Number(card.getAttribute('data-pos'));
+      if (pos === 0) applySlide(activeIdx + 1);
+      else applySlide(Number(card.dataset.idx));
+      restartAuto();
+    });
+  });
+
+  function restartAuto() {
+    if (prefersReduced) return;
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = setInterval(() => applySlide(activeIdx + 1), 6200);
+  }
+  if (deck && !prefersReduced) {
+    deck.addEventListener('mouseenter', () => { if (autoTimer) clearInterval(autoTimer); });
+    deck.addEventListener('mouseleave', restartAuto);
+    restartAuto();
+  }
+
+  // 3. Cursor-reactive floating beans + subtle magnetic buttons (desktop fine pointer)
+  if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+    if (hero) {
+      const beans = Array.from(document.querySelectorAll('#floatingBeansLayer .float-bean'));
+      hero.addEventListener('mousemove', (e) => {
+        const r = hero.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        beans.forEach((b) => {
+          const d = Number(b.dataset.depth || 0.04);
+          b.style.transform = `translate3d(${nx * 700 * d}px, ${ny * 500 * d}px, 0) rotate(${nx * 16}deg)`;
+        });
+      });
+    }
+
+    document.querySelectorAll('.hero__ctas .btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) * 0.14;
+        const dy = (e.clientY - r.top - r.height / 2) * 0.18;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
       });
     });
   }
@@ -161,7 +201,7 @@ export function initThemeToggle() {
       showToast('Mode Gelap aktif.');
     }
     syncIcon();
-    setTimeout(() => document.documentElement.classList.remove('is-themeing'), 240);
+    setTimeout(() => document.documentElement.classList.remove('is-themeing'), 260);
   };
 
   btns.forEach((b) => b.addEventListener('click', toggle));
@@ -170,17 +210,47 @@ export function initThemeToggle() {
 export function initScrollAnimations() {
   const progressBar = document.getElementById('scrollProgress');
   const topBtn = document.getElementById('dockTopBtn');
+  const orbitSeal = document.getElementById('heroOrbitSeal');
 
   window.addEventListener('scroll', () => {
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     const p = docH > 0 ? Math.min(1, window.scrollY / docH) : 0;
     if (progressBar) progressBar.style.transform = `scaleX(${p})`;
     if (topBtn) topBtn.classList.toggle('is-on', window.scrollY > 420);
+    // Scroll-driven extra spin on orbit seal
+    if (orbitSeal && !prefersReduced) {
+      orbitSeal.style.transform = `rotate(${(window.scrollY * 0.14).toFixed(1)}deg)`;
+    }
   }, { passive: true });
 
   topBtn?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   });
+
+  // Animated Stat Counters
+  if (!prefersReduced) {
+    const statEls = Array.from(document.querySelectorAll('.stats b[data-count]'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        io.unobserve(el);
+        const target = Number(el.dataset.count || 0);
+        const suffix = el.dataset.suffix || '';
+        if (target === 0) { el.textContent = `0${suffix}`; return; }
+        const t0 = performance.now();
+        const dur = 850;
+        const tick = (now) => {
+          const k = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - k, 3);
+          el.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.4 });
+    statEls.forEach((el) => io.observe(el));
+  }
 
   // Scrollytelling "Dari Biji ke Cangkir"
   const stepBtns = Array.from(document.querySelectorAll('.journey-step'));
@@ -232,7 +302,7 @@ export function initScrollAnimations() {
       window.gsap.from(el, {
         y: 26,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.62,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: { trigger: el, start: 'top 90%', once: true }
