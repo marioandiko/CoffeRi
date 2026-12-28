@@ -185,6 +185,7 @@
   background: var(--brown);
   color: var(--paper);
 }
+.nav-tahap2-btn > * { pointer-events: none; }
 @media (min-width: 720px) {
   .nav-tahap2-btn { display: inline-flex; }
 }
@@ -304,4 +305,139 @@
   background: var(--paper);
   border-radius: 6px;
   font-size: 0.78rem;
+}
+
+
+/* ==================== TAHAP 3: LOYALTY 9+1, GIFT CARD, GROUP ORDER & SUBS ==================== */
+.t3-promo-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (min-width: 640px) {
+  .t3-promo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.t3-promo-pill {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--brown);
+  background: var(--sand-soft);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.t3-promo-pill.is-live {
+  background: var(--olive);
+  color: #F1ECE2;
+}
+.t3-card {
+  padding: 15px;
+  border-radius: 18px;
+  border: 2.5px solid var(--brown);
+  background: var(--sand-soft);
+  margin-bottom: 12px;
+}
+.t3-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .t3-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.stamp-cell {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 2px dashed var(--brown);
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--brown);
+}
+.stamp-cell.is-filled {
+  border-style: solid;
+  background: var(--olive);
+  color: #F1ECE2;
+  font-size: 1.25rem;
+}
+.stamp-cell.is-free {
+  border-style: solid;
+  background: var(--brown);
+  color: var(--paper);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+.t3-code-box {
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px dashed var(--brown);
+  background: var(--paper);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+.gift-visual-card {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 2.5px solid var(--brown);
+  background: var(--brown);
+  color: #F1ECE2;
+  box-shadow: 5px 5px 0 var(--olive);
+}
+.t3-group-add-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 680px) {
+  .t3-group-add-grid { grid-template-columns: 140px 1.4fr 74px 1fr auto; }
+}
+.club-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+@media (min-width: 640px) {
+  .club-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .club-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.club-card {
+  padding: 18px;
+  border-radius: 20px;
+  border: 2.5px solid var(--brown);
+  background: var(--paper);
+  color: var(--brown);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.club-card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.club-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  opacity: 0.88;
+  flex: 1;
 }

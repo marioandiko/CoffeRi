@@ -102,6 +102,13 @@ export async function syncCatalogFromSupabase(onLiveUpdate = null) {
       if (Array.isArray(s.couriers) && s.couriers.length) COFFERI_CONFIG.couriers = s.couriers;
       COFFERI_CONFIG.midtransClientKey = s.midtrans_client_key || '';
       COFFERI_CONFIG.midtransIsProduction = Boolean(s.midtrans_is_production);
+      COFFERI_CONFIG.happyHour = {
+        enabled: s.happy_hour_enabled !== false,
+        start: Number(s.happy_hour_start ?? 14),
+        end: Number(s.happy_hour_end ?? 17),
+        discountPct: Number(s.happy_hour_discount_pct ?? 15)
+      };
+      COFFERI_CONFIG.newBuyerDiscount = Number(s.new_buyer_discount_amount ?? 10000);
     }
 
     if (Array.isArray(vouchersRes.data)) {
@@ -271,14 +278,16 @@ export async function signOutUser() {
   await sb.auth.signOut();
 }
 
-export async function updateMyProfile({ full_name, phone_wa, default_address }) {
+export async function updateMyProfile({ full_name, phone_wa, default_address, birth_date }) {
   const sb = await getSupabase();
   if (!sb) throw new Error('Koneksi server belum tersedia.');
   const { data: uData } = await sb.auth.getUser();
   if (!uData?.user) throw new Error('Belum login.');
+  const patch = { full_name, phone_wa, default_address };
+  if (birth_date !== undefined) patch.birth_date = birth_date || null;
   const { data, error } = await sb
     .from('profiles')
-    .update({ full_name, phone_wa, default_address })
+    .update(patch)
     .eq('id', uData.user.id)
     .select('*')
     .single();

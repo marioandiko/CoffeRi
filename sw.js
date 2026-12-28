@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cofferi-v9';
+const CACHE_NAME = 'cofferi-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,8 @@ const CORE_ASSETS = [
   './js/store.js',
   './js/supabase-client.js',
   './js/buyer-tahap2.js',
+  './js/tahap3.js',
+  './js/i18n.js',
   './js/animations.js',
   './js/catalog.js',
   './js/interactive.js',

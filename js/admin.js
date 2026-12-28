@@ -37,6 +37,8 @@ const state = {
   analytics: null,
   reviews: [],
   staffList: [],
+  giftCards: [],
+  subscriptions: [],
   recentOrderIds: new Set()
 };
 
@@ -259,18 +261,22 @@ async function loadProducts() {
 async function loadOwnerExtras() {
   if (state.role !== 'owner') return;
   const sb = await getSupabase();
-  const [vRes, sRes, aRes, rRes, pRes] = await Promise.all([
+  const [vRes, sRes, aRes, rRes, pRes, gcRes, subRes] = await Promise.all([
     sb.from('vouchers').select('*').order('created_at', { ascending: false }),
     sb.from('store_settings').select('*').eq('id', 1).maybeSingle(),
     sb.rpc('owner_sales_analytics', { p_days: state.reportDays }),
     sb.from('reviews').select('*, products(name)').order('created_at', { ascending: false }).limit(50),
-    sb.from('profiles').select('id, email, full_name, phone_wa, role, created_at').order('created_at', { ascending: false }).limit(100)
+    sb.from('profiles').select('id, email, full_name, phone_wa, role, created_at').order('created_at', { ascending: false }).limit(100),
+    sb.from('gift_cards').select('*').order('created_at', { ascending: false }).limit(60),
+    sb.from('subscriptions').select('*').order('created_at', { ascending: false }).limit(60)
   ]);
   state.vouchers = vRes.data || [];
   state.settings = sRes.data || null;
   state.analytics = aRes.data || null;
   state.reviews = rRes.data || [];
   state.staffList = pRes.data || [];
+  state.giftCards = gcRes.data || [];
+  state.subscriptions = subRes.data || [];
 }
 
 /* ==================== RENDER TABS ==================== */
@@ -283,6 +289,7 @@ function renderActiveTab() {
   else if (state.activeTab === 'vouchers' && state.role === 'owner') renderVouchersTab(host);
   else if (state.activeTab === 'settings' && state.role === 'owner') renderSettingsTab(host);
   else if (state.activeTab === 'reports' && state.role === 'owner') renderReportsTab(host);
+  else if (state.activeTab === 'retention' && state.role === 'owner') renderRetentionTab(host);
   else if (state.activeTab === 'reviews' && state.role === 'owner') renderReviewsAndStaffTab(host);
 }
 
@@ -985,6 +992,115 @@ function renderReportsTab(host) {
   host.querySelector('#exportExcelBtn')?.addEventListener('click', exportReportToExcel);
 }
 
+/* --- TAB 8: RETENSI, HAPPY HOUR, KARTU HADIAH & LANGGANAN (OWNER ONLY) --- */
+function renderRetentionTab(host) {
+  const s = state.settings || {};
+  host.innerHTML = `
+    <div class="admin-panel-card">
+      <h3>Promo Happy Hour (WIB) &amp; Pembeli Baru</h3>
+      <form id="retentionPromoForm" class="admin-form-grid">
+        <div class="form-block" style="margin:0;grid-column:1/-1">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input type="checkbox" id="hhEnabled" ${s.happy_hour_enabled !== false ? 'checked' : ''} style="width:20px;height:20px">
+            <strong>Aktifkan Promo Happy Hour Otomatis (khusus minuman)</strong>
+          </label>
+        </div>
+        <div class="form-block" style="margin:0"><label>Mulai Jam (WIB)</label><input type="number" id="hhStart" class="field-input" min="0" max="23" value="${Number(s.happy_hour_start ?? 14)}"></div>
+        <div class="form-block" style="margin:0"><label>Selesai Jam (WIB)</label><input type="number" id="hhEnd" class="field-input" min="1" max="24" value="${Number(s.happy_hour_end ?? 17)}"></div>
+        <div class="form-block" style="margin:0"><label>Diskon Happy Hour (%)</label><input type="number" id="hhPct" class="field-input" min="0" max="50" value="${Number(s.happy_hour_discount_pct ?? 15)}"></div>
+        <div class="form-block" style="margin:0"><label>Potongan Pembeli Baru (Rp, min. Rp 30rb)</label><input type="number" id="nbAmt" class="field-input" min="0" value="${Number(s.new_buyer_discount_amount ?? 10000)}"></div>
+        <div style="grid-column:1/-1"><button type="submit" class="btn btn--primary btn--sm">Simpan Promo Retensi</button></div>
+      </form>
+    </div>
+
+    <div class="admin-panel-card">
+      <h3>Kartu Hadiah Digital (${state.giftCards.length})</h3>
+      ${state.giftCards.length ? `
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Kode</th><th>Pengirim → Penerima</th><th>Saldo</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>
+              ${state.giftCards.map((g) => `
+                <tr>
+                  <td><strong>${esc(g.code)}</strong></td>
+                  <td>${esc(g.sender_name)} → <strong>${esc(g.recipient_name)}</strong></td>
+                  <td>${formatRp(g.balance)} / ${formatRp(g.initial_amount)}</td>
+                  <td><span class="pbadge ${g.status === 'active' ? 'pbadge--match' : 'pbadge--musiman'}">${esc(g.status)}</span></td>
+                  <td>
+                    ${g.status === 'pending_payment' ? `<button type="button" class="btn btn--olive btn--sm" data-activate-gc="${esc(g.code)}">✓ Aktifkan Saldo</button>` : '—'}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : `<p style="margin:0;opacity:0.78">Belum ada permintaan kartu hadiah digital.</p>`}
+    </div>
+
+    <div class="admin-panel-card">
+      <h3>Langganan Biji Kopi 1–4 Minggu (${state.subscriptions.length})</h3>
+      ${state.subscriptions.length ? `
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Kode &amp; Pelanggan</th><th>Biji &amp; Gilingan</th><th>Jadwal</th><th>Kirim Berikut</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>
+              ${state.subscriptions.map((sub) => `
+                <tr>
+                  <td><strong>${esc(sub.sub_code)}</strong><div style="font-size:0.74rem">${esc(sub.customer_name)} · ${esc(sub.customer_wa)}</div></td>
+                  <td>${esc(sub.product_name)} (${esc(sub.size_id)} · ${esc(sub.grind_id)})</td>
+                  <td>Tiap ${sub.interval_weeks} mgg · ${formatRp(sub.price_per_delivery)}</td>
+                  <td><strong>${esc(sub.next_delivery_date)}</strong></td>
+                  <td><span class="pbadge ${sub.status === 'active' ? 'pbadge--match' : 'pbadge--musiman'}">${esc(sub.status)}</span></td>
+                  <td style="white-space:nowrap">
+                    ${sub.status !== 'cancelled' ? `<button type="button" class="btn btn--outline btn--sm" data-adm-sub-skip="${esc(sub.sub_code)}">⏭ Geser Jadwal</button>` : '—'}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : `<p style="margin:0;opacity:0.78">Belum ada pelanggan berlangganan biji kopi.</p>`}
+    </div>
+  `;
+
+  host.querySelector('#retentionPromoForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const sb = await getSupabase();
+    const { error } = await sb.from('store_settings').update({
+      happy_hour_enabled: host.querySelector('#hhEnabled').checked,
+      happy_hour_start: parseInt(host.querySelector('#hhStart').value || '14', 10),
+      happy_hour_end: parseInt(host.querySelector('#hhEnd').value || '17', 10),
+      happy_hour_discount_pct: parseInt(host.querySelector('#hhPct').value || '15', 10),
+      new_buyer_discount_amount: parseInt(host.querySelector('#nbAmt').value || '10000', 10)
+    }).eq('id', 1);
+    if (error) { showToast(error.message); return; }
+    await loadOwnerExtras();
+    showToast('Pengaturan Happy Hour & Pembeli Baru tersimpan live!');
+  });
+
+  host.querySelectorAll('[data-activate-gc]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const sb = await getSupabase();
+      const { error } = await sb.from('gift_cards').update({ status: 'active' }).eq('code', b.dataset.activateGc);
+      if (error) { showToast(error.message); return; }
+      await loadOwnerExtras();
+      renderRetentionTab(host);
+      showToast(`Kartu Hadiah ${b.dataset.activateGc} kini AKTIF dan bisa dipakai checkout!`);
+    });
+  });
+
+  host.querySelectorAll('[data-adm-sub-skip]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const sb = await getSupabase();
+      const { error } = await sb.rpc('manage_subscription', { p_sub_code: b.dataset.admSubSkip, p_wa_last4: '', p_action: 'skip' });
+      if (error) { showToast(error.message); return; }
+      await loadOwnerExtras();
+      renderRetentionTab(host);
+      showToast('Jadwal kirim langganan digeser ke siklus berikutnya.');
+    });
+  });
+}
+
 /* --- TAB 7: ULASAN PEMBELI ASLI & MANAJEMEN STAF (OWNER ONLY) --- */
 function renderReviewsAndStaffTab(host) {
   const staff = state.staffList.filter((u) => u.role === 'owner' || u.role === 'cashier');
@@ -1245,7 +1361,7 @@ function bootAdmin() {
     tab.addEventListener('click', async () => {
       state.activeTab = tab.dataset.tab;
       document.querySelectorAll('#adminTabs .admin-tab').forEach((t) => t.classList.toggle('is-active', t.dataset.tab === state.activeTab));
-      if (state.activeTab === 'reports' || state.activeTab === 'vouchers' || state.activeTab === 'settings' || state.activeTab === 'reviews') {
+      if (['reports', 'vouchers', 'settings', 'reviews', 'retention'].includes(state.activeTab)) {
         await loadOwnerExtras();
       }
       renderActiveTab();

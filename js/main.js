@@ -34,6 +34,12 @@ import {
   openBuyerAuthModal,
   refreshAuthIndicator
 } from './buyer-tahap2.js';
+import {
+  setTahap3ModalController,
+  openLoyaltyHubModal,
+  setActiveReferralCode
+} from './tahap3.js';
+import { applyLanguage, toggleLanguage, getLang } from './i18n.js';
 
 /* ==================== UNIVERSAL ACCESSIBLE MODAL CONTROLLER ==================== */
 const modalBackdrop = document.getElementById('modalBackdrop');
@@ -147,6 +153,14 @@ document.getElementById('mobileNavAuthBtn')?.addEventListener('click', () => {
   closeMobileNav();
   openBuyerAuthModal();
 });
+document.getElementById('mobileNavClubBtn')?.addEventListener('click', () => {
+  closeMobileNav();
+  openLoyaltyHubModal('member');
+});
+document.getElementById('mobileNavLangBtn')?.addEventListener('click', () => {
+  const next = toggleLanguage();
+  showToast(next === 'en' ? 'Language switched to English.' : 'Bahasa diubah ke Indonesia.');
+});
 
 /* ==================== DINE-IN TABLE QR (?meja=XX) & BEAN QR (?bean=slug) ==================== */
 function activateTableMode(tableNum) {
@@ -191,6 +205,22 @@ function handleUrlParams() {
   if (lacak) {
     setTimeout(() => openOrderTrackerModal(lacak, ''), 350);
   }
+
+  const ref = params.get('ref');
+  if (ref) {
+    setActiveReferralCode(ref);
+    showToast(`Kode referral ${ref.toUpperCase()} aktif! Potongan berlaku saat checkout.`);
+  }
+
+  const hadiah = params.get('hadiah');
+  if (hadiah) {
+    setTimeout(() => openLoyaltyHubModal('gift', { giftCode: hadiah }), 350);
+  }
+
+  const grup = params.get('grup');
+  if (grup) {
+    setTimeout(() => openLoyaltyHubModal('group', { groupCode: grup }), 350);
+  }
 }
 
 /* ==================== GLOBAL TRIGGER BINDINGS ==================== */
@@ -201,6 +231,14 @@ function bindGlobalTriggers() {
 
   document.getElementById('openTrackBtn')?.addEventListener('click', () => openOrderTrackerModal());
   document.getElementById('openAuthBtn')?.addEventListener('click', () => openBuyerAuthModal());
+  document.getElementById('heroClubBtn')?.addEventListener('click', () => openLoyaltyHubModal('member'));
+  document.getElementById('langToggleBtn')?.addEventListener('click', () => {
+    const next = toggleLanguage();
+    showToast(next === 'en' ? 'Language switched to English.' : 'Bahasa diubah ke Indonesia.');
+  });
+  document.querySelectorAll('[data-open-club]').forEach((btn) => {
+    btn.addEventListener('click', () => openLoyaltyHubModal(btn.dataset.openClub || 'member'));
+  });
   document.getElementById('openB2bBtn')?.addEventListener('click', () => openServiceModal('b2b'));
   document.getElementById('openResellerBtn')?.addEventListener('click', () => openServiceModal('reseller'));
   document.getElementById('openReserveBtn')?.addEventListener('click', () => openServiceModal('reserve'));
@@ -226,6 +264,7 @@ function boot() {
   setInteractiveModalController(modalController);
   setCheckoutModalController(modalController);
   setTahap2ModalController(modalController);
+  setTahap3ModalController(modalController);
 
   initPreloader();
   initHero();
@@ -239,6 +278,7 @@ function boot() {
   initCartEvents();
   bindGlobalTriggers();
   initScrollAnimations();
+  applyLanguage(getLang());
   handleUrlParams();
 
   // Live Supabase sync (katalog, stok/habis 1-klik, voucher, jam buka, tutup sementara, auth)

@@ -17,6 +17,14 @@ import { getStoreOpenStatus } from './interactive.js';
 import { quickAddProduct } from './catalog.js';
 import { createServerOrder } from './supabase-client.js';
 import { openOrderTrackerModal, getCachedAuthState } from './buyer-tahap2.js';
+import {
+  getHappyHourStatus,
+  getActiveGiftCardCode,
+  setActiveGiftCardCode,
+  getActiveReferralCode,
+  getActiveGroupCode,
+  setActiveGroupCode
+} from './tahap3.js';
 
 function loadMidtransSnapScript(clientKey, isProduction) {
   return new Promise((resolve) => {
@@ -248,6 +256,10 @@ export function openCheckoutModal() {
     voucherInput: '',
     appliedVoucher: null,
     voucherMsg: '',
+    giftCardInput: getActiveGiftCardCode(),
+    referralInput: getActiveReferralCode(),
+    redeemStamp: false,
+    redeemPoints: 0,
     payment: 'qris',
     ewallet: 'GoPay'
   };
@@ -491,7 +503,7 @@ export function openCheckoutModal() {
 
             <!-- Voucher -->
             <div class="form-block">
-              <label for="chkVoucher">Kode Voucher (COFFERI10 / NGOPIHEMAT / GRATISONGKIR)</label>
+              <label for="chkVoucher">Kode Voucher (COFFERI10 / NGOPIHEMAT / GRATISONGKIR / BDAY-...)</label>
               <div style="display:flex;gap:8px">
                 <input type="text" id="chkVoucher" class="field-input" value="${escapeAttr(state.voucherInput)}" placeholder="Ketik kode voucher">
                 <button type="button" class="btn btn--dark btn--sm" id="applyVoucherBtn">Pakai</button>
@@ -499,10 +511,45 @@ export function openCheckoutModal() {
               ${state.voucherMsg ? `<small style="display:block;margin-top:6px;font-weight:700;color:${state.appliedVoucher ? 'var(--jotun-green)' : '#B9382C'}">${state.voucherMsg}</small>` : ''}
             </div>
 
+            <!-- Tahap 3: Kartu Hadiah, Referral & Stempel/Poin -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+              <div class="form-block" style="margin:0">
+                <label for="chkGiftCard">Kartu Hadiah (GIFT-...)</label>
+                <input type="text" id="chkGiftCard" class="field-input" value="${escapeAttr(state.giftCardInput)}" placeholder="GIFT-XXXXXX">
+              </div>
+              <div class="form-block" style="margin:0">
+                <label for="chkReferral">Kode Referral Teman</label>
+                <input type="text" id="chkReferral" class="field-input" value="${escapeAttr(state.referralInput)}" placeholder="CFR-XXXXXX">
+              </div>
+            </div>
+
+            ${(profile.stamps_count >= 9 && hasDrinks) || profile.points_balance >= 50 ? `
+              <div style="padding:10px;border-radius:12px;border:1.5px solid var(--brown);background:var(--paper);margin-bottom:10px;font-size:0.8rem">
+                ${profile.stamps_count >= 9 && hasDrinks ? `
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:6px">
+                    <input type="checkbox" id="chkRedeemStamp" ${state.redeemStamp ? 'checked' : ''}>
+                    <strong>Pakai 9 Stempel (Gratis 1 Minuman s.d. Rp 26.000)</strong>
+                  </label>
+                ` : ''}
+                ${profile.points_balance >= 50 ? `
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                    <input type="checkbox" id="chkRedeemPts" ${state.redeemPoints > 0 ? 'checked' : ''}>
+                    <strong>Tukar ${Math.floor(profile.points_balance / 50) * 50} Poin (−${formatRp(Math.floor(profile.points_balance / 50) * 5000)})</strong>
+                  </label>
+                ` : ''}
+              </div>
+            ` : ''}
+
+            ${getHappyHourStatus().isActive && hasDrinks ? `
+              <div class="alert-box alert-box--green" style="margin-bottom:8px;padding:8px 10px;font-size:0.78rem">
+                ⚡ <strong>Happy Hour WIB Aktif!</strong> Diskon ${getHappyHourStatus().discountPct}% minuman otomatis diterapkan oleh server saat kirim pesanan.
+              </div>
+            ` : ''}
+
             <div class="summary-row"><span>Subtotal</span><strong>${formatRp(subtotal)}</strong></div>
             <div class="summary-row"><span>Ongkir (${ship.label})</span><strong>${ship.blocked ? 'Luar Jangkauan' : formatRp(ship.fee)}</strong></div>
             ${discount > 0 ? `<div class="summary-row" style="color:var(--jotun-green)"><span>Diskon Voucher (${state.appliedVoucher.code})</span><strong>−${formatRp(discount)}</strong></div>` : ''}
-            <div class="summary-row summary-row--total"><span>Total Bayar</span><span>${formatRp(grandTotal)}</span></div>
+            <div class="summary-row summary-row--total"><span>Estimasi Total Bayar</span><span>${formatRp(grandTotal)}</span></div>
 
             <p style="margin:10px 0 0;font-size:0.75rem;color:var(--jotun-coffee)">
               Data nama, WhatsApp, dan alamat hanya dipakai untuk memproses pesananmu sesuai UU PDP. Tim CoffeRi memverifikasi ulang rincian &amp; mutasi di WhatsApp.
@@ -538,6 +585,14 @@ export function openCheckoutModal() {
           if (tbl) state.tableNo = tbl.value;
           const vInp = bodyEl.querySelector('#chkVoucher');
           if (vInp) state.voucherInput = vInp.value;
+          const gcInp = bodyEl.querySelector('#chkGiftCard');
+          if (gcInp) state.giftCardInput = gcInp.value;
+          const rfInp = bodyEl.querySelector('#chkReferral');
+          if (rfInp) state.referralInput = rfInp.value;
+          const stCb = bodyEl.querySelector('#chkRedeemStamp');
+          if (stCb) state.redeemStamp = stCb.checked;
+          const ptCb = bodyEl.querySelector('#chkRedeemPts');
+          if (ptCb) state.redeemPoints = ptCb.checked ? Math.floor((profile.points_balance || 0) / 50) * 50 : 0;
         };
 
         bodyEl.querySelectorAll('[data-mode]').forEach((b) => {
@@ -597,7 +652,12 @@ export function openCheckoutModal() {
             table_number: state.tableNo.trim(),
             schedule_label: state.schedule,
             zone_or_courier_id: hasDrinks ? state.zoneId : state.courierId,
-            voucher_code: state.appliedVoucher?.code || '',
+            voucher_code: state.appliedVoucher?.code || state.voucherInput.trim().toUpperCase(),
+            gift_card_code: state.giftCardInput.trim().toUpperCase(),
+            referral_code: state.referralInput.trim().toUpperCase(),
+            group_order_code: getActiveGroupCode(),
+            redeem_stamp: state.redeemStamp,
+            redeem_points: state.redeemPoints,
             payment_method: state.payment,
             payment_channel: state.payment === 'ewallet' ? state.ewallet : state.payment,
             items: store.cart.map((it) => ({
@@ -706,6 +766,8 @@ export function openCheckoutModal() {
             total: finalTotal,
             items: store.cart.map((x) => ({ ...x }))
           });
+          if (finalOrder?.gift_card_code) setActiveGiftCardCode('');
+          if (getActiveGroupCode()) setActiveGroupCode('');
 
           window.open(waHref, '_blank', 'noopener,noreferrer');
 
